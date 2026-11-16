@@ -1179,8 +1179,8 @@ Rows (trades over the whole file / a year / Sharpe / before-cost Sharpe / Sharpe
   rebound_24h  hold 24h                         1,268 /  -7.8% / -0.19 / -0.02 / -0.37 / -0.26
   rebound_mkt  24h, only if BTC crashed too       761 /  +1.9% / +0.20 / +0.32 / +0.09 / +0.18   <- winner
 (crash hour = down >= 2% and >= 4x the coin's usual hourly move)
-Shuffle test: see logs/clockshock_explore.txt for the luck number; FAIL on
-Sharpe (0.20 < 0.7) and on the first half (-33.0%) regardless.
+Shuffle test (200 runs, best judged row): shuffled best +0.16 median, +0.90 at
+95% -> p 0.433. FAIL on every leg except double costs.
 Read: (1) the 21:00-23:00 UTC effect is still there before costs (Sharpe +0.64
 on the top-10 basket) but it is a few hundredths of a percent an hour against
 0.20% a day of costs: only someone trading at ~zero cost, or already trading at
