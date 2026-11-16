@@ -1,0 +1,38 @@
+TRADES (five years)
+  381 trades in 54 coins, about 76 a year; 36% made money
+  average winner +27.6% (held 25 days, typical); average loser -9.8% (held 10 days)
+  best trade +320%, worst -37%; the 10 best trades are 113% of the sum of all trade returns; average of the rest -0.47%
+  best coins (sum of trade returns): SOLUSDT +442% (36), XRPUSDT +338% (29), ZECUSDT +205% (8), SUIUSDT +164% (12), DOGEUSDT +136% (24)
+  worst coins: ADAUSDT -76% (15), ARBUSDT -71% (9), WLDUSDT -66% (3), ENAUSDT -59% (4), FTMUSDT -54% (5)
+  examples of the best trades: SOLUSDT 2023-10-17 79d +320%; XRPUSDT 2024-11-08 44d +304%; DOGEUSDT 2024-10-18 54d +189%; ZECUSDT 2026-08-18 43d +174%
+
+WORST DROPS
+  -36%: from 2024-03-14, low on 2024-09-16, back to even 2024-11-13 (244 days)
+  -33%: from 2021-11-09, low on 2023-01-05, back to even 2023-11-15 (736 days)
+  -28%: from 2025-07-23, low on 2026-08-01, not yet recovered at the end of the data
+  -16%: from 2024-12-09, low on 2025-04-18, back to even 2025-05-13 (155 days)
+
+MONTHS: 60; 38% up; best +54%, worst -15%; time with nothing held: 24% of hours
+
+COSTS (five years): 0.00% a side -> +19.8% a year   0.10% a side -> +18.0% a year   0.20% a side -> +16.2% a year   0.35% a side -> +13.6% a year   0.50% a side -> +11.1% a year
+
+NEIGHBOURING SETTINGS (description only; five years / held-back year)
+  buy 10-day high, sell 5-day low:   +9.0% a year, Sharpe +0.43, worst -39%   | held-back year +1.2%
+  buy 15-day high, sell 8-day low:  +18.2% a year, Sharpe +0.69, worst -36%   | held-back year +8.0%
+  buy 20-day high, sell 10-day low:  +18.0% a year, Sharpe +0.69, worst -36%   | held-back year +7.9%
+  buy 30-day high, sell 15-day low:   +6.2% a year, Sharpe +0.35, worst -47%   | held-back year +1.4%
+  buy 40-day high, sell 20-day low:   -3.2% a year, Sharpe +0.07, worst -56%   | held-back year -7.3%
+  buy 55-day high, sell 20-day low:   +1.1% a year, Sharpe +0.19, worst -45%   | held-back year -2.6%
+  same rule, every order a full day late:  +10.1% a year, Sharpe +0.46, worst -42%
+  the other trend row from MAJORS (above its 50-day average):   +3.7% a year, Sharpe +0.31, worst -66%
+
+LUCK, time-shift test, five years: real Sharpe +0.69; shifted runs +0.16 typical, +0.68 at the 95% mark; chance of this by luck 0.055
+
+LUCK, time-shift test, held-back year: real Sharpe +0.45; shifted runs -0.41 typical, +1.10 at the 95% mark; chance of this by luck 0.204
+
+monthly correlation with Bitcoin: +0.65
+EQUITY {"index": ["2021-11", "2021-12", "2022-01", "2022-02", "2022-03", "2022-04", "2022-05", "2022-06", "2022-07", "2022-08", "2022-09", "2022-10", "2022-11", "2022-12", "2023-01", "2023-02", "2023-03", "2023-04", "2023-05", "2023-06", "2023-07", "2023-08", "2023-09", "2023-10", "2023-11", "2023-12", "2024-01", "2024-02", "2024-03", "2024-04", "2024-05", "2024-06", "2024-07", "2024-08", "2024-09", "2024-10", "2024-11", "2024-12", "2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"], "breakout": [0.961, 0.885, 0.834, 0.828, 0.929, 0.934, 0.889, 0.856, 0.924, 0.88, 0.856, 0.869, 0.743, 0.71, 0.978, 0.911, 0.922, 0.861, 0.834, 0.804, 0.788, 0.767, 0.766, 0.822, 1.011, 1.323, 1.272, 1.393, 1.387, 1.205, 1.282, 1.18, 1.156, 1.018, 1.181, 1.206, 1.855, 1.867, 1.875, 1.818, 1.699, 1.787, 1.886, 1.839, 2.28, 2.202, 2.121, 2.12, 2.195, 2.165, 2.076, 2.07, 1.916, 1.943, 1.942, 1.84, 1.828, 2.124, 2.426, 2.287], "hold": [1.039, 0.872, 0.572, 0.577, 0.67, 0.59, 0.223, 0.157, 0.206, 0.175, 0.175, 0.178, 0.144, 0.112, 0.176, 0.166, 0.186, 0.182, 0.166, 0.153, 0.159, 0.128, 0.128, 0.15, 0.178, 0.248, 0.221, 0.273, 0.345, 0.248, 0.313, 0.258, 0.254, 0.213, 0.251, 0.276, 0.497, 0.467, 0.495, 0.355, 0.304, 0.332, 0.364, 0.346, 0.435, 0.445, 0.445, 0.359, 0.303, 0.283, 0.24, 0.192, 0.191, 0.198, 0.198, 0.151, 0.152, 0.17, 0.215, 0.182], "btc": [0.928, 0.753, 0.632, 0.705, 0.742, 0.613, 0.519, 0.325, 0.381, 0.327, 0.317, 0.335, 0.278, 0.268, 0.374, 0.373, 0.459, 0.472, 0.44, 0.492, 0.472, 0.418, 0.436, 0.559, 0.608, 0.681, 0.685, 0.982, 1.139, 0.972, 1.08, 1.005, 1.037, 0.946, 1.017, 1.13, 1.545, 1.507, 1.657, 1.369, 1.338, 1.526, 1.695, 1.737, 1.879, 1.755, 1.851, 1.778, 1.469, 1.429, 1.281, 1.079, 1.1, 1.23, 1.189, 0.949, 1.019, 1.27, 1.35, 1.253]}
+
+real	0m22.362s
+user	0m21.043s
+sys	0m0.909s

@@ -1238,3 +1238,46 @@ earns. Check HOLD under any new shuffle before trusting it; fake data needs a
 universe that depends on past prices to expose this.
 Not licensed: changing the rule; re-scoring other rows with the new test and
 calling it a pass.
+
+## BREAKOUT_5Y (breakout ride, past five years; held-back year opened) -- HELD-BACK YEAR FAIL 2026-11-16
+
+scripts/breakout_report.py, frozen at commit 346d064 before the look;
+prereg/BREAKOUT_5Y_PREREG.md (not hand-signed; Blake directed a five-year test
+after being told the held-back year is a one-time look). Rule unchanged from
+MAJORS. Bar = the one written in MAJORS_PREREG.md.
+HELD-BACK YEAR 2025-11-01 -> 2026-10-31: breakout +7.9%, Sharpe +0.45, worst
+drop -20%; HOLD -49.2%; Bitcoin -29.5%. Sharpe >= 0.7: NO. Beats HOLD at the
+same size (+7.9% vs -14.2%): yes. -> FAIL.
+FIVE YEARS 2021-11-01 -> 2026-10-31: breakout +18.0% a year, Sharpe +0.69, worst
+drop -36%, total +128.7%, invested 34% on average; HOLD -28.8% a year (-90%);
+Bitcoin +4.6% a year (-77%). By year breakout / HOLD / Bitcoin: 2021 (Nov-Dec)
+-11.5 / -12.8 / -24.7; 2022 -19.8 / -87.1 / -64.5; 2023 +86.4 / +120.9 / +154.4;
+2024 +41.1 / +88.0 / +121.4; 2025 +16.0 / -39.3 / -5.2; 2026 (Jan-Oct) +5.6 /
+-35.6 / -12.3.
+Description (not tests):
+- 381 trades in 54 coins (~76 a year), 36% winners; average winner +27.6% (25
+  days), average loser -9.8% (10 days); best +320% (SOL Oct 2023), worst -37%.
+  The 10 best trades are 113% of the sum of all trade returns; the other 371
+  average -0.47%.
+- Worst drops: -36% (Mar -> Nov 2024, 244 days); -33% (Nov 2021 -> Nov 2023,
+  736 days under water); -28% from Jul 2025, not recovered by Oct 2026.
+- 38% of months up; nothing held 24% of hours; monthly correlation with
+  Bitcoin +0.65.
+- Costs per side -> a year: 0% +19.8, 0.10% +18.0, 0.20% +16.2, 0.35% +13.6,
+  0.50% +11.1.
+- Neighbouring settings, five years: 10/5 +9.0% (Sharpe 0.43); 15/8 +18.2%
+  (0.69); 20/10 +18.0% (0.69); 30/15 +6.2% (0.35); 40/20 -3.2% (0.07); 55/20
+  +1.1% (0.19); every order a day late +10.1% (0.46); above-50-day-average row
+  +3.7% (0.31). Same table on 2018-2020: 10/5 +25.7%, 15/8 +33.8%, 20/10 +39.3%,
+  30/15 +45.8%, 40/20 +42.8%, 55/20 +35.0%, a day late +41.5% -- broad and
+  robust then, narrow and fragile now.
+- Time-shift luck number: five years p 0.055; held-back year p 0.204.
+Read: the rule kept its shape (lost far less than holding in 2022 and 2026) but
+on the last five years it is a Sharpe-0.7 strategy with a 36% worst drop, two
+years under water, all profit from about ten trades, and only the 15-20 day
+setting works. The strong 2018-2020 result was a broad effect that has since
+narrowed (professional crypto trend traders' index also lost in 2025). Sized to
+a 10% worst drop it earns roughly 5% a year. It does not meet Blake's goal
+(17% a year, 10% worst drop, low correlation). No untouched Binance data is left
+for this rule. Row closed as a stand-alone strategy; not licensed: picking 15/8
+or any other setting from the table above.
