@@ -1,0 +1,22 @@
+HELD-BACK YEAR 2025-11-01 .. 2026-10-31 (first and only look)
+  BREAKOUT                  +7.9% a year   Sharpe +0.45   worst drop  -20%   total     +7.9%
+  HOLD (top-10 coins)      -49.2% a year   Sharpe -0.88   worst drop  -60%   total    -49.2%
+  Bitcoin, just held       -29.5% a year   Sharpe -0.57   worst drop  -47%   total    -29.5%
+  breakout invested 29% of what HOLD has invested; HOLD at that size made -14.2%
+  [NO ] Sharpe >= 0.7
+  [yes] beats HOLD at the same size
+  HELD-BACK YEAR: FAIL
+
+FIVE YEARS 2021-11-01 .. 2026-10-31
+  BREAKOUT                 +18.0% a year   Sharpe +0.69   worst drop  -36%   total   +128.7%
+  HOLD (top-10 coins)      -28.8% a year   Sharpe -0.09   worst drop  -90%   total    -81.8%
+  Bitcoin, just held        +4.6% a year   Sharpe +0.34   worst drop  -77%   total    +25.3%
+  breakout's average invested share: 34% of capital (HOLD: 100%)
+
+  year        breakout     HOLD   Bitcoin
+  2021 (Nov-Dec)   -11.5%   -12.8%   -24.7%
+  2022             -19.8%   -87.1%   -64.5%
+  2023             +86.4%  +120.9%  +154.4%
+  2024             +41.1%   +88.0%  +121.4%
+  2025             +16.0%   -39.3%    -5.2%
+  2026 (Jan-Oct)    +5.6%   -35.6%   -12.3%
