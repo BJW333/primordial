@@ -71,7 +71,7 @@ CFG = dict(
     h_hold=cb.CFG["h_hold"], h_end=cb.CFG["h_end"],
     top=10, min_dollar_day=1_000_000, cost_side=0.0010,
     anchor_h=480, step_h=1440, step_mult=0.5, units=5, stop_steps=6, relock=1,
-    up_h=4800, brk_in=20, brk_out=10, avg_d=50, vol_h=168,
+    up_h=4800, brk_in=20, brk_out=10, avg_d=50, vol_h=168, max_gap_h=24,
     perms=200, alpha=0.05, min_sharpe=0.7, final_min_sharpe=0.7)
 ROWS = ["grid_no_stop", "grid_stop", "grid_stop_up", "breakout", "above_avg"]
 
@@ -145,16 +145,29 @@ def prepare(syms, load, cfg):
     top = ((med >= cfg["min_dollar_day"])
            & (med.rank(axis=1, ascending=False) <= cfg["top"])).to_numpy()
     keep = np.flatnonzero(top.any(0))
-    C = np.full((len(keep), T), np.nan)
+    elig = np.repeat(top[:, keep].T, 24, axis=1)[:, :T]
+    C, E, names = [], [], []
     for i, j in enumerate(keep):
         a = load(syms[j])
         gi = a["h"] - cfg["h_first"]
         m = (gi >= 0) & (gi < T)
-        C[i, gi[m]] = a["c"][m]
-        first, last = gi[m].min(), gi[m].max()
-        C[i, first:last + 1] = pd.Series(C[i, first:last + 1]).ffill().to_numpy()   # gaps inside its life
-    E = np.repeat(top[:, keep].T, 24, axis=1)[:, :T]
-    return dict(C=C, E=E, syms=[syms[j] for j in keep], T=T)
+        g, px = gi[m], a["c"][m]
+        # a hole of more than a day ENDS the coin (delisted); whatever trades under
+        # the same ticker afterwards is a different coin (LUNA, May 2022)
+        cuts = np.r_[0, np.flatnonzero(np.diff(g) > cfg["max_gap_h"]) + 1, len(g)]
+        for k, (s0, s1) in enumerate(zip(cuts[:-1], cuts[1:])):
+            if s1 - s0 < 200:
+                continue
+            row = np.full(T, np.nan)
+            row[g[s0:s1]] = px[s0:s1]
+            first, last = g[s0], g[s1 - 1]
+            row[first:last + 1] = pd.Series(row[first:last + 1]).ffill().to_numpy()   # short holes
+            e = np.zeros(T, bool)
+            e[first:last + 1] = elig[i, first:last + 1]
+            C.append(row)
+            E.append(e)
+            names.append(syms[j] + ("" if k == 0 else f"#{k + 1}"))
+    return dict(C=np.array(C), E=np.array(E), syms=names, T=T)
 
 
 def run_rows(C, E, cfg, cost=None):
@@ -349,6 +362,15 @@ def smoke(seeds):
     check("dropping all later data leaves every earlier position unchanged",
           same and A["syms"] == B["syms"] and np.array_equal(A["E"][:, :cut], B["E"]))
     check("never more than 10 coins allowed new buys at once", A["E"].sum(0).max() <= cfg["top"])
+    relist = {s: dict(a) for s, a in coins.items()}
+    v = relist["C00USDT"]
+    keep = np.r_[np.arange(0, 6000), np.arange(6500, len(v["h"]))]          # 500-hour hole ...
+    relist["C00USDT"] = dict(h=v["h"][keep], qv=v["qv"][keep],
+                             c=np.r_[v["c"][:6000] * np.linspace(1, 1e-6, 6000), v["c"][6500:] * 1000])
+    R = run(relist)
+    gap_pnl = run_rows(R["C"], R["E"], cfg)[0]
+    check("a coin that dies and is relisted under the same name: nobody is paid the jump",
+          "C00USDT#2" in R["syms"] and max(g[5990:6510].max() for g in gap_pnl.values()) < 0.05)
     print(f"3) fake data with no pattern, only drift ({seeds} runs): should pass about 1 time in 20")
     ps = []
     for s in range(seeds):

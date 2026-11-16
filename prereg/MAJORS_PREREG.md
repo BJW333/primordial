@@ -80,6 +80,10 @@ NOT hand-signed. Blake proposed the idea in chat on 2026-11-16 at 15:43 ET
 Design, thresholds and verdict rules were set by Claude without his review.
 
 Code frozen before the re-run (sha256, first 16): majors_screen.py
-e4e2ce5d72a585f5, combo_binance.py ecc6964187457c70. (First, voided run: commit c55e55b.)
+6b4bd3b212976da5, combo_binance.py ecc6964187457c70. (First, voided run: commit c55e55b.)
+Copy fault, recorded: commit 3fb5d1a says it holds the fix, but the fixed script had not
+reached the Mac (the old file was still in place), so the 'second' run at ~16:55 ET was the
+old code again: same void table, stopped at 69 of 200 shuffles, nothing new seen. Its
+checkpoint was deleted. The fixed script is in the commit after 3fb5d1a.
 
 Signed: ______________________   Date: ____________
