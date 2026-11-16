@@ -1354,3 +1354,44 @@ noted: Sharpe >= 0.5 early window, >= 0.7 from 2021-11, blend with CHIMERA > 1.4
 Not licensed: picking a slippage or entry-bar rule after the fact; promoting the long+short info
 row; promoting a single INSURE leg. A tick-data version of PLAY_ORB (long+short) would be a new
 pre-registered test.
+
+## BREAKOUT family (big-coin breakout ride) -- CLOSED by Blake 2026-11-16, 17:26 ET
+
+Closed as a candidate for the next main strategy. Runs behind this entry:
+MAJORS, MAJORS_CONFIRM, BREAKOUT_5Y, BREAKOUT_IMPROVE (all above).
+Rule: 10 most-traded coins on Binance; buy a 20-day closing high, sell a 10-day
+closing low; 10 equal slots; long only; 0.10% a side.
+
+WHAT WAS SUCCESSFUL (worth keeping)
+- It made money in both periods and beat holding by a wide margin: 2018-2020
+  +39.3% a year vs -18.6% for holding the same coins; 2021-11 -> 2026-10 +18.0%
+  a year vs -28.8% (Bitcoin held: +4.6%).
+- It cut the damage in every bad year: 2018 -17% vs -72% (holding); 2022 -19.8%
+  vs -87.1% (Bitcoin -64.5%); 2026 Jan-Oct +5.6% vs -35.6% (Bitcoin -12.3%);
+  held-back year +7.9% vs Bitcoin -29.5%.
+- Costs are not what kills it: still +13.6% a year at 0.35% a side.
+- Capacity is fine: the 10th most-traded coin did a median $132M a day.
+- Sizing each position by the coin's volatility was the one change that helped
+  on every measure in both periods: worst drop -36% -> -25% and -46% -> -28%
+  at about the same return (BEST CURRENT VERSION = base + vol_size: +19.0% a
+  year / -25% on 2021-26, +29.2% / -28% on 2018-20).
+- Engine lessons that outlast the idea: (1) a delisted-and-relisted ticker
+  (LUNA) must end the coin; (2) a shuffle test must not change what the
+  do-nothing benchmark earns -- check HOLD under any new shuffle; (3) the
+  time-shift luck test (real prices, real list, in/out record moved in time).
+
+WHY IT IS CLOSED
+- Goal is ~17% a year at a ~10% worst drop; the best version earns ~8-10% a
+  year at that drop. Six pre-stated improvements did not close the gap.
+- Not independent: monthly correlation with Bitcoin 0.6-0.7.
+- Fragile on recent years: ten of 381 trades made all the profit; only the
+  15-20 day setting works after 2021; a day's delay halves it.
+- Failed the pre-stated bar on the held-back year (Sharpe 0.45 < 0.7).
+- Under water for more than a year at a time in every version.
+- No untouched Binance data left; further tuning would be fitting to seen results.
+
+IF IT IS EVER REOPENED
+Only as a small crypto slice beside CHIMERA, starting from base + vol_size, and
+only after a pre-registered check on another venue's history (Coinbase or
+Kraken, a list a US account can trade). Not licensed: new settings, coin
+picking, relaxed pass margins.
