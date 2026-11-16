@@ -1071,7 +1071,8 @@ Shuffle test (300 runs, max over all 126): real best -9.58 vs shuffled best
 score mostly counts trades, and the real trend conditions fire more often on
 spiked hours than slid ones do, so "worse than shuffled" here means "no edge",
 not "reliably wrong".
-Exit B never beat exit A for the same rule (about 0.05% worse each time).
+Exit B was worse than exit A by 0.05-0.07% for every rule in the top 12 (the
+full 126-row table was not saved).
 Holdout 2025-11 -> 2026-10: NOT looked at, still clean.
 Not licensed by this result: a tighter/looser spike bar, other targets, stops or
 hold lengths, lower-cost reruns, flipped (fade) rules -- each is a new family.
