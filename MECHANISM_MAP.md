@@ -1427,3 +1427,46 @@ diversifies stocks, not Bitcoin crashes. Month-end marks only; drops inside a
 month are worse than shown.
 Not licensed: defined-risk variants, shorter expiries, timing the sale on the
 index level -- each a new idea needing real option quotes.
+
+## FLOOR_TOUCH stage 1 (buy the S&P at the bottom of the day's expected range) -- FAIL 2026-11-16
+
+scripts/floor_touch.py, frozen at commit ef003f8, prereg/FLOOR_TOUCH_PREREG.md (not
+hand-signed; Blake: "test the idea", 17:38 ET). Log: logs/floor_touch.txt.
+Blake's idea: option prices give the day's expected range, option market makers'
+positions give a ceiling and a floor; trade the reversal when they line up. Stage 1
+= the free part: range from yesterday's VIX on the SPY 1-minute cache, floor side,
+long only, hold to the close, plus two carry-overs from the combo screen (quiet
+volume, dip count) and volatility sizing. The market-maker levels were NOT tested.
+Data: 2,704 full days 2016-01-04 -> 2026-11-09. Floor touched on 368 days (14%),
+median touch 11:01. Futures costs (about 1.7 bp a round trip).
+| row | trades | bp/trade before costs (t) | win | early / recent Sharpe | blend |
+|---|---|---|---|---|---|
+| BASE | 368 | -2.8 (-0.6) | 47% | -0.39 / -0.46 | 0.65 |
+| QUIET (quieter half of touches) | 181 | -4.7 (-0.8) | 43% | -0.63 / -0.21 | 0.66 |
+| DIPCOUNT (third lower low at the floor) | 298 | -3.9 (-0.9) | 48% | -0.41 / -0.39 | 0.69 |
+| BOTH | 158 | -5.1 (-0.9) | 45% | -0.47 / -0.21 | 0.71 |
+| info HALF (0.5x range) | 695 | -1.9 (-0.7) | 56% | -0.27 / -0.53 | 0.62 |
+| info WIDE (1.5x range) | 166 | +1.4 (+0.2) | 54% | -0.01 / -0.26 | 0.97 |
+| info CEIL (short the top of the range) | 354 | -3.7 (-1.0) | 41% | -0.43 / -0.49 | 0.91 |
+| control RANDOM | 368 | +0.4 (+0.1) | 54% | -0.30 / -0.19 | 0.77 |
+All four judged rows fail every leg; control fails correctly. -> stage 1 CLOSED;
+stage 2 not owed.
+Read: (1) no bounce at the edge of the expected range, on either side: after a
+floor touch the day closed under the floor 52% of the time, and both the floor
+buy and the ceiling short lost a few bp before costs -- the same mild
+"leaving the range continues" seen in spy_noise_band. (2) Neither carry-over
+sorted the trades: quiet touches and third-lower-low entries were slightly worse
+than plain touches. The crypto findings did not transfer to the S&P. (3) The long
+side moves with CHIMERA (+0.24) and loses in its bad months (-2.7%). (4) Loss
+years are the falling ones (2018 -32%, 2022 -14% at 10% volatility): the floor
+breaks exactly when it matters. Worst trades: 2026-11-05 -336 bp, 2018-02-05 -304.
+Seen after the verdict, NOT licensed: touches in the first half hour averaged
++9.9 bp (104 trades), every later hour was negative; one slice of seven, no test.
+Data note: 6 of 368 touches were a one-minute wick or stray print (touch bar
+closed more than 0.2% above the floor); fills use closes, so the effect is small.
+Design note: QUIET was changed from "volume under normal" (42 trades) to "quieter
+than the median earlier touch" from trade counts alone, before any return.
+Not licensed: other range widths, exits, stops, time-of-day filters, flipping to
+"follow the break". The market-maker ceiling / floor from real option chains is
+untested; running it would be a new pre-registered test (QuantConnect chains),
+with this result as its prior.
