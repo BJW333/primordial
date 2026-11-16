@@ -1,0 +1,14 @@
+  1,002 fade entries 2017-02-13 -> 2025-07-01
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | puts  in the money  paid (% of stock)  payoff per $1
+  PUTS M1.25 judged|  -11.9% -0.88 |   -8.3% -0.78 |  -10.2% -0.83   -70% | -0.39  0.43  +1.9% |  1002     50%      23.5%        0.63
+  PUTS M=1.0       |   -9.1% -0.47 |   -4.4% -0.26 |   -6.8% -0.38   -65% | -0.40  0.88  +3.0% |  1002     50%      19.0%        0.78
+  PUTS M=1.5       |  -13.8% -1.31 |  -10.9% -1.34 |  -12.4% -1.31   -73% | -0.38 -0.00  +1.1% |  1002     50%      27.8%        0.53
+  ctl RANDOM M=1.25|  -14.2% -0.86 |  -10.4% -1.02 |  -12.3% -0.90   -76% | -0.37  0.32  +2.1% |  1002     43%      18.2%        0.55
+  ctl RANDOM M=1.5 |  -15.6% -1.23 |  -12.6% -1.58 |  -14.2% -1.33   -77% | -0.37 -0.07  +1.3% |  1002     43%      21.6%        0.46
+
+  break-even M: fade puts 0.78, random puts 0.68  (the volatility multiple at which the book earns nothing; real options usually cost 1.0-1.4)
+  typical put: stock volatility 52%, costs 19.1% of the stock price at M = 1.25; median stock move over the 6 months -20% when it pays
+  by year, % of account (M = 1.25): 2017 -4.2, 2018 +2.6, 2019 -12.2, 2020 -22.6, 2021 -17.8, 2022 +3.2, 2023 -19.3, 2024 -10.4, 2025 -9.8, 2026 +0.0
+
+  pass = PUTS at M = 1.25: Sharpe >= 0.5 (2017-02 -> 2021-10) AND >= 0.7 (2021-11 -> end) AND blend with CHIMERA > 1.42 AND whole Sharpe > 0 at M = 1.5
+  VERDICT: FADE_PUTS FAIL -> closed | control RANDOM fails (good)
