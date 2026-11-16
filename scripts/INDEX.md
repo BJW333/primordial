@@ -245,3 +245,11 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | script | what it does |
 |---|---|
 | `archive/coverage_probe.py` | does Alpaca have the dead stocks Yahoo dropped? |
+
+## Memecoin / small-coin pre-jump combo screen
+
+| script | what it does |
+|---|---|
+| `combo_binance.py` | 298 condition combos on Binance hourly history (data fetched 2026-11-16); rules in `prereg/COMBO_BINANCE_PREREG.md` |
+| `combo_screen.py` | the shared rule engine + the pump.fun version (parked) |
+| `pumpfun_recorder.py` | saves trending pump.fun coins every 5 minutes; parked until the Binance run finds something |
