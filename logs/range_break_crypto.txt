@@ -1,0 +1,52 @@
+  row              | unseen ann   shp | seen   ann  shp |  whole ann  shp worst | corr  blend  badM | trades u/s  bp/trade before cost (t, daily totals)  win%  leverage
+  BREAK (judged)   |  +23.2%  2.05 |   +7.0%  0.75 |  +13.7%  1.33   -12% | +0.25  1.79  +0.1% |  691/ 893   +67.2 (+6.1)   55%   1.3x
+    BTC alone      |  +15.4%  1.30 |   +5.2%  0.63 |   +9.5%  0.95   -16% | +0.22  1.58  -0.3% |  344/ 447   +48.9 (+4.5)   53%   1.1x
+    ETH alone      |  +23.6%  2.19 |   +6.6%  0.69 |  +13.7%  1.33   -13% | +0.20  1.75  +0.5% |  347/ 446   +85.5 (+5.7)   57%   1.2x
+    option-index range|   +nan%   nan |   +4.1%  0.45 |   +4.1%  0.45   -14% | +0.23  1.10  -0.9% |    0/ 878   +37.3 (+3.1)   50%   1.5x
+    at 35 bp a side|   +8.9%  0.87 |  -10.4% -1.09 |   -2.6% -0.21   -52% | +0.23  0.72  -1.0% |  691/ 893   +67.2 (+6.1)   55%   1.4x
+    FADE (short it)|  -26.6% -2.90 |  -18.8% -2.11 |  -22.2% -2.46   -92% | -0.25 -0.93  -0.9% |  691/ 893   -67.2 (-6.1)   45%   1.3x
+    one RANDOM book|   +9.0%  0.88 |   -2.2% -0.18 |   +2.4%  0.29   -28% | +0.15  1.16  -0.0% |  667/ 917   +37.2 (+3.4)   53%   1.5x
+  whole Sharpe at 2x costs: +0.73
+  luck test, 500 RANDOM books: median whole Sharpe -0.03, 95th percentile +0.33; real +1.33; share at or above real = 0.000
+  goal fit (at 10% vol): +13.7% a year, worst drop -12%, ratio 1.16 (need 1.7); correlation with Bitcoin daily +0.41 / monthly +0.48 (need <= 0.30)
+
+  by year, % at 10% vol:   BREAK
+    2017                    +47.7   trades 198
+    2018                     +0.7   trades 131
+    2019                    +22.5   trades 142
+    2020                    +29.0   trades 174
+    2021                    +18.5   trades 166
+    2022                     -3.6   trades 134
+    2023                    +14.1   trades 174
+    2024                    +15.5   trades 180
+    2025                     -5.2   trades 167
+    2026                    +10.3   trades 118
+
+  EFFECT in the unseen window: +103.4 bp a trade before costs, t +5.3, 691 trades -> CONFIRMED (needs more than the 20 bp round trip and t >= 2)
+
+  pass = >= 100 trades per window AND Sharpe >= 0.5 unseen AND >= 0.7 seen AND blend with CHIMERA > 1.42 AND whole Sharpe > 0 at 2x costs AND luck share <= 0.05
+  VERDICT: BREAK PASS | goal fit: NO
+
+ADDENDUM (after the verdict; info only): is the result an artefact of assuming a fill AT the ceiling?
+Binance hourly bars. STOP = filled at the ceiling (the judged assumption). LATE = wait for the breaking
+hour to finish and buy at ITS close (no stop-fill assumption at all). Both sold at the UTC day's close.
+  BTCUSDT: hourly data 2017-08-17 -> 2026-10-31
+    2018-01 -> 2021-03: STOP  +67.5 bp (t +3.0, n 230) | LATE  +64.4 bp (t +3.1, n 224) | breaking hour closed +2 bp above the ceiling on average; median break hour 13:00 UTC
+    2021-03 -> 2026-10: STOP  +36.4 bp (t +3.2, n 443) | LATE  +29.4 bp (t +2.7, n 427) | breaking hour closed +9 bp above the ceiling on average; median break hour 14:00 UTC
+  ETHUSDT: hourly data 2017-08-17 -> 2026-10-31
+    2018-01 -> 2021-03: STOP  +73.9 bp (t +3.0, n 249) | LATE  +67.4 bp (t +2.7, n 239) | breaking hour closed +9 bp above the ceiling on average; median break hour 13:00 UTC
+    2021-03 -> 2026-10: STOP  +43.6 bp (t +2.7, n 443) | LATE  +32.3 bp (t +2.1, n 432) | breaking hour closed +12 bp above the ceiling on average; median break hour 14:00 UTC
+
+ADDENDUM 2 (after the verdict; info only): the seen window (2021-03-25 -> 2026-10-31) on its own, and 2017 removed.
+  10 bp a side (judged)  unseen:  +23.2% a year, Sharpe +2.05, worst drop -5%, gross +103.4 bp x 691 trades
+  10 bp a side (judged)  seen  :   +7.0% a year, Sharpe +0.75, worst drop -12%, gross +39.3 bp x 893 trades
+  20 bp a side           unseen:  +17.2% a year, Sharpe +1.59, worst drop -6%, gross +103.4 bp x 691 trades
+  20 bp a side           seen  :   -0.2% a year, Sharpe +0.03, worst drop -19%, gross +39.3 bp x 893 trades
+  35 bp a side           unseen:   +8.6% a year, Sharpe +0.87, worst drop -10%, gross +103.4 bp x 691 trades
+  35 bp a side           seen  :  -10.1% a year, Sharpe -1.09, worst drop -51%, gross +39.3 bp x 893 trades
+  unseen without 2017           :  +17.0% a year, Sharpe +1.62, worst drop -5%, gross +69.9 bp x 493 trades
+  last five years (2021-11 on)  :   +5.8% a year, Sharpe +0.62, worst drop -12%, gross +32.5 bp x 789 trades
+  correlation with Bitcoin's daily return, unseen: +0.41
+  correlation with Bitcoin's daily return, seen: +0.42
+  trades: 1584; net profit share from the best 10 trades: 25%; best 50: 84%; win rate 51%
+  days in the market: 38% of business days

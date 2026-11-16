@@ -1,0 +1,16 @@
+  99 stocks, 708 days 2024-01-22 -> 2026-11-13; 13,654 floor fills
+  row                   | trades | bp gross | bp after costs (t, daily totals) | win | at 10% vol: year Sharpe worst | leverage
+  ALONE (judged)        |   8215 |    -0.3 |    -4.3 (-1.5) |  52% |   -9.9% -0.99   -33% |  10.3x
+    MID                 |   1508 |    -2.0 |    -6.0 (-0.6) |  52% |   -4.8% -0.45   -20% |  20.1x
+    CROWD               |   3931 |    +4.4 |    +0.4 (+0.0) |  53% |   -4.6% -0.42   -20% |  11.4x
+    ALL                 |  13654 |    +0.8 |    -3.2 (-1.0) |  52% |  -10.1% -1.01   -30% |   6.5x
+    ALONE minus SPY     |   8215 |    -2.5 |    -6.5 (-2.7) |  51% |  -16.5% -1.75   -44% |  11.3x
+    ALONE, first hour   |   4747 |    +2.1 |    -1.9 (-0.5) |  53% |   -4.6% -0.42   -26% |  13.9x
+    ALONE, later hours  |   3468 |    -3.6 |    -7.6 (-2.1) |  50% |  -13.4% -1.38   -36% |  21.0x
+  halves (bp after costs): first -3.8, second -4.8   | book Sharpe at 2x costs -1.83   | correlation of the ALONE book with SPY's daily return +0.37
+  luck test, 500 books of 8215 randomly kept fills: median Sharpe -0.98, 95th percentile -0.68; real -0.99; share at or above real = 0.530
+  EFFECT: ALONE minus CROWD = -4.7 bp before costs, t -0.6 (days resampled) -> the split is NOT confirmed (needs positive with t >= 2)
+  ALONE by year (trades, bp gross): 2024: 2737, +0.1  2025: 2804, -1.6  2026: 2674, +0.6
+
+  pass = >= 300 trades AND after-cost average > 0 with t >= 2 AND both halves > 0 AND luck share <= 0.05 AND Sharpe > 0 at 2x costs
+  VERDICT (stage 1): ALONE FAIL -> closed

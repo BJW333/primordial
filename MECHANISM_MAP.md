@@ -1528,3 +1528,99 @@ Not licensed: other range widths, exits, stops, dropping assets, promoting a cla
 an asset, flipping to "follow the break". The expected-range half of the idea is now
 closed on the S&P and on 19 other assets. The market-maker ceiling / floor from real
 option chains is still untested; this result and stage 1 are its prior.
+
+## Expected-range idea, three alterations tested 2026-11-16 (Blake, 18:03 ET: "test all of them")
+
+Research note: claude/2026-11-16-floor-touch-alterations.md (project). None of the three
+preregs is hand-signed. Each script was committed before its real run (29cf57c, 407bb91,
+448c606); the commit-then-run slip of FLOOR_TOUCH_X was not repeated.
+
+### RANGE_BREAK (C: buy a break of the TOP of the day's expected range, BTC / ETH) -- PASS on the bar, goal fit NO
+scripts/range_break_crypto.py, prereg/RANGE_BREAK_PREREG.md, logs/range_break_crypto.txt.
+Rule: expected move = 30-day standard deviation of daily returns x 1.13; buy-stop at
+yesterday's close x (1 + expected move), filled at that level when the day's high is over
+it; sold at the UTC day's close; sized 1% / expected move; 10 bp a side; BTC + ETH equal
+weight; Coinbase daily bars. UNSEEN window 2017-01 -> 2021-03-24 (never touched by
+FLOOR_TOUCH_X); SEEN 2021-03-25 -> 2026-10-31 (the flip was chosen from these years).
+| | unseen | seen | whole |
+|---|---|---|---|
+| trades | 691 | 893 | 1,584 |
+| bp/trade before costs | +103.4 | +39.3 | +67.2 (t +6.1) |
+| Sharpe, 10 bp a side | 2.05 | 0.75 | 1.33 |
+| Sharpe, 20 bp a side | 1.59 | 0.03 | 0.73 |
+| Sharpe, 35 bp a side (Coinbase retail) | 0.87 | -1.09 | -0.21 |
+Six legs: trades yes; unseen Sharpe 2.05 (>= 0.5) yes; seen 0.75 (>= 0.7) yes, narrowly;
+blend with CHIMERA 1.79 (> 1.42) yes; 2x costs +0.73 yes; luck test 0 of 500 random
+long-crypto books at or above it (their 95th percentile 0.33) yes. -> PASS.
+EFFECT on unseen years: +103.4 bp, t +5.3 -> CONFIRMED.
+GOAL FIT: NO. At 10% volatility +13.7% a year, worst drop -12%, ratio 1.16 (need 1.7);
+correlation with Bitcoin +0.41 daily / +0.48 monthly (need <= 0.30). By the pre-stated
+rule this is a real effect and not a main-strategy candidate.
+By year at 10% vol: 2017 +47.7, 2018 +0.7, 2019 +22.5, 2020 +29.0, 2021 +18.5, 2022 -3.6,
+2023 +14.1, 2024 +15.5, 2025 -5.2, 2026 +10.3. BTC alone 0.95, ETH alone 1.33. With
+CHIMERA: correlation +0.25, +0.1% on average in its bad months.
+Info: the option-index range (2021-03 on) gives +37.3 bp and Sharpe 0.45, so on the
+original trigger the seen leg would have failed; the judged trigger passed it by 0.05.
+After the verdict (info only):
+- Not a fill artefact. On Binance hourly bars, waiting for the breaking hour to finish
+  and buying its close: BTC +64.4 bp (2018 -> 2021-03) / +29.4 (2021-03 on); ETH +67.4 /
+  +32.3, against +67.5 / +36.4 and +73.9 / +43.6 with the fill at the level.
+- It is shrinking: +103 bp (2017 -> 2021-03), +70 without 2017, +39 (2021-03 on), +32.5
+  over the last five years (Sharpe 0.62 there).
+- Fees decide it: at 20 bp a side the seen window is flat; at 35 it loses 10% a year.
+- Concentrated: the best 50 of 1,584 trades make 84% of the net profit; in the market on
+  38% of business days.
+Read: intraday continuation after a one-expected-move up day in BTC / ETH is real, was
+large through 2021 and is now about +30 to +40 bp a trade -- a small positive at 10 bp a
+side, nothing above that. It moves with Bitcoin. It is a relative of the closed breakout
+ride and fails the same goal measures.
+Not licensed: other look-backs or widths, other exits, stops, more coins, the short side
+of the floor, promoting the unseen-window numbers as the expectation. Open, Blake's
+call: a forward paper test at real fees, or the same rule on CME Bitcoin / Ether
+futures where a round trip costs a few bp (new pre-registered test).
+
+### GAMMA_GATE (B: fade the S&P range only when market makers are long gamma) -- FAIL, gate does not sort
+scripts/gamma_gate.py, prereg/GAMMA_GATE_PREREG.md, logs/gamma_gate.txt. Free form only:
+SqueezeMetrics daily GEX (open-interest estimate, 2011-05 on); HIGH = yesterday's GEX
+above its 252-day median. Trade = the FLOOR_TOUCH_X SPY floor buy, 2012-07 -> 2026-11-13.
+| row | trades | bp/trade before costs (t) | early / recent Sharpe | blend |
+|---|---|---|---|---|
+| HIGH (judged) | 233 | -1.6 (-0.4) | 0.04 / -0.83 | 0.77 |
+| LOW | 288 | -2.2 (-0.4) | -0.73 / 0.09 | 0.75 |
+| TOP FIFTH of GEX | 84 | +0.1 | 0.04 / -0.42 | 1.00 |
+| HIGH, ceiling short | 183 | -2.2 (-0.7) | -0.01 / -0.91 | 0.75 |
+| LOW-FOLLOW (buy the top on LOW days) | 337 | +4.0 (+1.0) | 0.05 / 0.03 | 0.79 |
+| HIGH on QQQ / IWM / DIA | 883 | -1.4 (-0.6) | 0.33 / -1.10 | 0.74 |
+| LOW on QQQ / IWM / DIA | 957 | +2.5 (+0.8) | -0.31 / 0.20 | 0.81 |
+HIGH fails every leg; luck share 0.324; 2x costs -0.42. EFFECT: HIGH minus LOW = +0.6 bp,
+t +0.1 -> the gate does NOT sort trades. HIGH was worst in 2022-2025 (2024 -18.5%).
+The gate does what the research says to volatility (floors are hit on 233 HIGH days vs
+288 LOW days out of 1,974 vs 1,640) and nothing to what happens after a touch.
+-> the free form of the market-maker half is CLOSED. Untested and a new decision for
+Blake: per-strike walls from option chains (QuantConnect), and real dealer positions
+(Cboe Open-Close, paid, six-month free trial). Prior from this run and LATE_TREND: low.
+
+### ALONE_TOUCH stage 1 (A: buy a large stock at its floor only when the market is holding up) -- FAIL
+scripts/alone_touch.py, prereg/ALONE_TOUCH_PREREG.md, logs/alone_touch.txt. 99 of today's
+S&P 100 (BK would not download) + SPY, Yahoo hourly bars 2024-01-22 -> 2026-11-13, range
+from 20-day actual movement x 1.13, fill at the floor in the first hourly bar under it,
+sold at the close, 2 bp a side. Market state = SPY's move to the START of the fill hour
+in units of its own expected move: ALONE > -0.25, CROWD <= -0.5.
+| row | trades | bp before costs | bp after costs (t, daily totals) | book Sharpe |
+|---|---|---|---|---|
+| ALONE (judged) | 8,215 | -0.3 | -4.3 (-1.5) | -0.99 |
+| MID | 1,508 | -2.0 | -6.0 | -0.45 |
+| CROWD | 3,931 | +4.4 | +0.4 | -0.42 |
+| ALL | 13,654 | +0.8 | -3.2 | -1.01 |
+| ALONE minus SPY | 8,215 | -2.5 | -6.5 (-2.7) | -1.75 |
+ALONE fails legs 2-5 (both halves negative, luck share 0.530, 2x costs -1.83). EFFECT:
+ALONE minus CROWD = -4.7 bp, t -0.6 -> NOT confirmed; if anything the wrong way round.
+-> closed at stage 1; the minute-bar test is not owed. The +33 / -31 bp pattern in
+FLOOR_TOUCH_X was the look-ahead it was flagged as: once the market's state is taken
+BEFORE the fill, it is gone. Bias note: today's membership flatters a dip-buyer and it
+still shows nothing. Fourth dead single-stock dip-buy form on large US stocks.
+Engine notes from the fake-data checks (all found before any real return): (1) a fake
+level computed with a slightly different volatility estimate from the rule's makes every
+noise history pass (range_break: +60 bp on noise) -- generator and rule must share the
+estimate exactly; (2) a hedge measured from the START of the fill hour counts the
+market's fall before the fill (+22 bp on noise).

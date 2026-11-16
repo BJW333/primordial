@@ -1,0 +1,33 @@
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  bp/trade before cost (t)  win%  leverage
+  HIGH (judged)    |   -0.1%  0.04 |   -8.6% -0.83 |   -3.2% -0.27   -44% | +0.20  0.77  -1.5% |   233    -1.6 (-0.4)   52%   4.3x
+    LOW            |   -7.4% -0.73 |   +0.4%  0.09 |   -4.7% -0.43   -59% | +0.14  0.75  -2.0% |   288    -2.2 (-0.4)   46%   3.1x
+    ALL (seen)     |   -5.9% -0.57 |   -4.6% -0.41 |   -5.5% -0.51   -61% | +0.23  0.67  -2.5% |   521    -2.0 (-0.5)   49%   2.5x
+    TOP FIFTH      |   -0.1%  0.04 |   -4.3% -0.42 |   -1.6% -0.11   -31% | -0.03  1.00  +0.3% |    84    +0.1 (+0.0)   55%   6.8x
+    HIGH both sides|   -0.2%  0.02 |  -11.8% -1.19 |   -4.5% -0.41   -52% | +0.21  0.68  -1.6% |   416    -1.9 (-0.7)   46%   3.5x
+    HIGH ceiling short|   -0.6% -0.01 |   -9.3% -0.91 |   -3.7% -0.33   -44% | +0.08  0.75  -0.7% |   183    -2.2 (-0.7)   38%   6.4x
+    LOW-FOLLOW (buy top)|   +0.1%  0.05 |   -0.3%  0.03 |   -0.1%  0.04   -33% | +0.12  0.79  -1.2% |   337    +4.0 (+1.0)   59%   4.6x
+    HIGH on QQQ/IWM/DIA|   +2.8%  0.33 |  -11.1% -1.10 |   -2.3% -0.18   -48% | +0.28  0.74  -1.7% |   883    -1.4 (-0.6)   53%   4.8x
+    LOW on QQQ/IWM/DIA|   -3.7% -0.31 |   +1.4%  0.20 |   -1.9% -0.14   -38% | +0.12  0.81  -1.5% |   957    +2.5 (+0.8)   49%   3.5x
+  whole Sharpe at 2x costs: -0.42
+  luck test, 1000 books of 233 randomly kept floor fills: median whole Sharpe -0.35, 95th percentile -0.06; real -0.27; share at or above real = 0.324
+  EFFECT: HIGH -1.6 bp (233) minus LOW -2.2 bp (288) = +0.6 bp, t +0.1 -> the gate does NOT sort trades (needs positive with t >= 2)
+
+  by year, % at 10% vol:    HIGH    (HIGH trades / LOW trades)
+    2012                     +1.6      9 /   5
+    2013                     +0.2     17 /  13
+    2014                    -12.1     21 /  17
+    2015                     -2.3     10 /  39
+    2016                     -7.2     16 /  20
+    2017                     +5.0     15 /   4
+    2018                     +0.5     15 /  35
+    2019                     +6.2     12 /  20
+    2020                     +5.6     16 /  18
+    2021                     +7.4     15 /  12
+    2022                    -14.4     13 /  41
+    2023                     -7.6     24 /  10
+    2024                    -18.5     24 /   8
+    2025                     -6.6     16 /  24
+    2026                     +1.3     10 /  22
+
+  pass = >= 100 trades AND Sharpe >= 0.5 (2012-07 -> 2021-10) AND >= 0.7 (2021-11 -> end) AND blend with CHIMERA > 1.42 AND whole Sharpe > 0 at 2x costs AND luck share <= 0.05
+  VERDICT: HIGH FAIL
