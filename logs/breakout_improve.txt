@@ -1,0 +1,34 @@
+/sessions/rcw-01av1hfjxfhbnryf7mez4ljs/mnt/primordial/scripts/breakout_improve.py:87: FutureWarning: The default fill_method='pad' in Series.pct_change is deprecated and will be removed in a future version. Either fill in any non-leading NA values prior to calling pct_change or specify 'fill_method=None' to not fill NA values.
+  swing = (cd.pct_change().rolling(30, min_periods=15).std() * np.sqrt(365)).to_numpy()
+
+DESIGN 2021-11 .. 2026-10 (already seen)
+variant      a year  Sharpe  worst  return/drop  longest under water  invested  moves with Bitcoin  | sized to a 10% worst drop
+base         +18.0%  +0.69   -36%       0.50           736 days      34%           +0.68      | size  24% ->  +5.0% a year
+vol_size     +19.0%  +0.89   -25%       0.77           446 days      26%           +0.72      | size  39% ->  +7.7% a year
+btc_trend    +18.6%  +0.78   -40%       0.42           730 days      24%           +0.50      | size  21% ->  +4.3% a year
+book_vol     +12.8%  +0.77   -17%       0.76           425 days      19%           +0.69      | size  57% ->  +7.6% a year
+ensemble      +8.7%  +0.43   -40%       0.29           761 days      33%           +0.70      | size  23% ->  +2.7% a year
+top5         +13.9%  +0.57   -40%       0.39           563 days      35%           +0.72      | size  22% ->  +3.8% a year
+safe         +11.0%  +0.91   -18%       0.56           523 days      13%           +0.56      | size  52% ->  +5.8% a year
+
+CHECK 2018-01 .. 2020-12
+variant      a year  Sharpe  worst  return/drop  longest under water  invested  moves with Bitcoin  | sized to a 10% worst drop
+base         +39.3%  +1.02   -46%       0.72           385 days      32%           +0.57      | size  18% ->  +7.4% a year
+vol_size     +29.2%  +1.06   -28%       0.92           373 days      22%           +0.60      | size  32% ->  +9.6% a year
+btc_trend    +20.5%  +0.78   -30%       0.73           484 days      19%           +0.35      | size  32% ->  +7.1% a year
+book_vol     +13.0%  +0.71   -35%       0.35           701 days      15%           +0.61      | size  25% ->  +3.6% a year
+ensemble     +38.5%  +1.08   -36%       0.91           374 days      31%           +0.58      | size  24% ->  +9.4% a year
+top5         +32.1%  +0.84   -54%       0.55           834 days      37%           +0.50      | size  15% ->  +5.6% a year
+safe         +13.7%  +1.11   -13%       1.01           484 days       9%           +0.40      | size  76% -> +10.5% a year
+
+VERDICT (must hold in BOTH periods)
+  vol_size    improves on the base rule: no    meets the 17% / 10% goal: no
+  btc_trend   improves on the base rule: no    meets the 17% / 10% goal: no
+  book_vol    improves on the base rule: no    meets the 17% / 10% goal: no
+  ensemble    improves on the base rule: no    meets the 17% / 10% goal: no
+  top5        improves on the base rule: no    meets the 17% / 10% goal: no
+  safe        improves on the base rule: no    meets the 17% / 10% goal: no
+
+real	0m30.914s
+user	0m29.029s
+sys	0m0.715s

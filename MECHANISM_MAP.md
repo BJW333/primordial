@@ -1281,3 +1281,49 @@ a 10% worst drop it earns roughly 5% a year. It does not meet Blake's goal
 (17% a year, 10% worst drop, low correlation). No untouched Binance data is left
 for this rule. Row closed as a stand-alone strategy; not licensed: picking 15/8
 or any other setting from the table above.
+
+## BREAKOUT_IMPROVE (six changes for a steadier breakout) -- NONE PASSES 2026-11-16
+
+scripts/breakout_improve.py, frozen at commit 3b88c09, prereg/BREAKOUT_IMPROVE_PREREG.md
+(not hand-signed; Blake asked for improvements to be designed and tested; list
+and rules set by Claude). Base = the MAJORS breakout row. Goal: ~17% a year
+with a ~10% worst drop. Judged on size-free measures in two periods.
+Columns: a year / Sharpe / worst drop / return per unit of worst drop / longest
+under water / at the size with a 10% worst drop (no borrowing).
+DESIGN 2021-11 -> 2026-10 (seen before the changes were chosen):
+  base       +18.0% / 0.69 / -36% / 0.50 / 736d / +5.0%
+  vol_size   +19.0% / 0.89 / -25% / 0.77 / 446d / +7.7%
+  btc_trend  +18.6% / 0.78 / -40% / 0.42 / 730d / +4.3%
+  book_vol   +12.8% / 0.77 / -17% / 0.76 / 425d / +7.6%
+  ensemble    +8.7% / 0.43 / -40% / 0.29 / 761d / +2.7%
+  top5       +13.9% / 0.57 / -40% / 0.39 / 563d / +3.8%
+  safe       +11.0% / 0.91 / -18% / 0.56 / 523d / +5.8%
+CHECK 2018-01 -> 2020-12:
+  base       +39.3% / 1.02 / -46% / 0.72 / 385d / +7.4%
+  vol_size   +29.2% / 1.06 / -28% / 0.92 / 373d / +9.6%
+  btc_trend  +20.5% / 0.78 / -30% / 0.73 / 484d / +7.1%
+  book_vol   +13.0% / 0.71 / -35% / 0.35 / 701d / +3.6%
+  ensemble   +38.5% / 1.08 / -36% / 0.91 / 374d / +9.4%
+  top5       +32.1% / 0.84 / -54% / 0.55 / 834d / +5.6%
+  safe       +13.7% / 1.11 / -13% / 1.01 / 484d / +10.5%
+(vol_size = slot x min(1, 60% / coin's 30-day yearly swing); btc_trend = new
+buys only with Bitcoin above its 200-day average; book_vol = book x min(1, 15%
+/ its 30-day yearly swing); ensemble = six settings averaged; top5 = 5 coins;
+safe = the first four together.)
+Rule: IMPROVES = Sharpe >= base + 0.10 AND return-per-drop > base in BOTH
+periods; GOAL = >= 17% a year at a 10% worst drop in BOTH. Result: no variant
+improves, none meets the goal.
+Near misses, stated as such: vol_size beat the base on every measure in both
+periods but its Sharpe gain in the check period was +0.04 (needed +0.10); safe
+missed the same margin by 0.01 (+0.09). The margin is not relaxed after the
+fact.
+Read: sizing positions by volatility is the one change that helped risk in both
+periods (worst drop -36 -> -25 and -46 -> -28). The Bitcoin trend filter and the
+5-coin list hurt; book-level volatility targeting and the ensemble each helped
+in one period and hurt in the other. Best case, the family reaches about 1.0
+return per unit of worst drop and 6-10% a year at a 10% drop; the goal needs
+1.7 and 17%. Still under water for well over a year at a time. More rules on
+this one return stream cannot get there (same lesson as the CHIMERA drawdown
+work). Both periods are now spent for these changes.
+Not licensed: lowering the margin; mixing the best parts of this table into a
+new variant and calling it tested.

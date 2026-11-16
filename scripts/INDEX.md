@@ -258,5 +258,6 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `majors_confirm.py` | The frozen breakout row from `majors_screen.py` on 2018-2020 (data in `data/binance_1h_early`); NOT CONFIRMED 2026-11-16 on the luck leg only; rules in `prereg/MAJORS_CONFIRM_PREREG.md` |
 | `shuffle_null_check.py` | Post-hoc diagnostic: shows the price-shuffle luck test changes what HOLD earns; adds a time-shift luck test (breakout p 0.065 / 0.025). Changes no verdict |
 | `breakout_report.py` | Five-year report on the breakout row (2021-11 .. 2026-10), opens the held-back year: FAIL (Sharpe 0.45 < 0.7); five years +18%/yr, Sharpe 0.69, -36%; trades, drops, costs, neighbouring settings; rules in `prereg/BREAKOUT_5Y_PREREG.md` |
+| `breakout_improve.py` | Six changes to make the breakout steadier (volatility sizing, Bitcoin trend filter, book volatility target, six-setting ensemble, top-5 list, all four together) on 2021-26 and 2018-20; none passes, none meets the 17% / 10% goal; rules in `prereg/BREAKOUT_IMPROVE_PREREG.md` |
 | `combo_screen.py` | the shared rule engine + the pump.fun version (parked) |
 | `pumpfun_recorder.py` | saves trending pump.fun coins every 5 minutes; parked until the Binance run finds something |
