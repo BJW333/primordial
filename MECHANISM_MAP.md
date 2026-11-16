@@ -1195,3 +1195,46 @@ Note: the trades column counts the whole file (2021-01 -> 2026-10), not only
 the explore window; no holdout return was computed or printed.
 Not licensed: other hours or weekdays, other crash sizes / holds, a zero-cost
 rerun of late_us, a short version.
+
+## MAJORS_CONFIRM (frozen breakout row on 2018-2020) -- NOT CONFIRMED 2026-11-16; luck test found faulty afterwards
+
+scripts/majors_confirm.py, frozen at commit 37adc7c before the data was
+downloaded; prereg/MAJORS_CONFIRM_PREREG.md (not hand-signed; Blake asked for
+the run in chat). Data: Binance hourly 2017-08 -> 2020-12, 190 USDT coins, saved
+to data/binance_1h_early; 34 coins ever in the top 10; 103 exchange-outage hours
+bridged; no coin-specific holes. Judged 2018-01-01 -> 2020-12-31 (1,096 days).
+HOLD: -18.6% a year, Sharpe +0.24, worst drop -86%.
+BREAKOUT (unchanged from MAJORS): +39.3% a year, Sharpe +1.02, worst drop -46%,
+invested 34% of HOLD's amount; halves +32.7% / +103.7%; Sharpe +0.99 at 2x cost,
++0.93 at 0.35% a side. By year breakout / HOLD: 2018 -17% / -72%, 2019 +37% /
++8%, 2020 +138% / +76%.
+Legs: Sharpe >= 0.7 yes; both halves yes; 2x cost yes; beats HOLD at the same
+size yes; luck test NO (shuffled +0.79 median, +1.96 at 95%, p 0.358).
+Verdict of record: NOT CONFIRMED.
+
+POST-HOC FINDING (scripts/shuffle_null_check.py, written after the verdict;
+changes no verdict): the registered luck test was built wrong. It re-deals price
+moves but keeps the real top-10-by-volume list. In real data a coin enters that
+list after it has pumped and then sags, which is why HOLD loses. Re-dealing the
+moves breaks that link, so in the shuffled world HOLD itself makes +64% a year
+(2018-20; real -18.6%) and +18% a year (2021-25; real -10.7%); a day-block
+shuffle that keeps every coin's exact daily moves gives +102% / +70%. The
+breakout was being measured against a world far kinder to holding than the real
+one. This also undercuts the luck leg of MAJORS (its only failed leg for
+breakout). Not affected: combo, VOLRIDE, VOLRIDE2 (they shuffle conditions, not
+prices) and CLOCKSHOCK's verdict (failed on returns regardless).
+A luck test that keeps real prices and the real list (the breakout's in/out
+record moved later by one common random number of days, >= 60 from either end;
+calibrated on fake noise at 5 of 80 under the 5% bar) gives:
+  2018-2020: shifted +0.38 typical, +1.04 at 95%, 12 of 200 at or above -> p 0.065
+  2021-2025: shifted +0.37 typical, +0.97 at 95%,  4 of 200 at or above -> p 0.025
+These two numbers are NOT confirmations: the test was chosen after two failures
+and three luck tests were tried. Status of the breakout row: four of five
+pre-stated legs passed on two separate periods with near-identical numbers; the
+fifth leg was faulty; a fairer version lands at 3% and 7%. Unresolved, leaning
+real. The only untouched data is the held-back year 2025-11 -> 2026-10.
+Lesson for the engine: a shuffle must not change what the do-nothing benchmark
+earns. Check HOLD under any new shuffle before trusting it; fake data needs a
+universe that depends on past prices to expose this.
+Not licensed: changing the rule; re-scoring other rows with the new test and
+calling it a pass.

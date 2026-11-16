@@ -255,5 +255,7 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `volride2_binance.py` | Round 2 of the volume-spike ride: 8 altered entries (trend, extreme, washout, second_leg, young, hot_market, top3, base_break) x 2 exits (capped +10%, uncapped trailing stop) = 15 tests; EXPLORE FAIL 2026-11-16; rules in `prereg/VOLRIDE2_PREREG.md` |
 | `majors_screen.py` | The 10 biggest coins: TikTok-video grid (3 forms) vs trend ride (20-day breakout, above 50-day average); shuffle test keeps drift, removes order; EXPLORE FAIL 2026-11-16 (breakout Sharpe 1.05, luck p 0.18); rules in `prereg/MAJORS_PREREG.md` |
 | `clockshock_screen.py` | The 10 biggest coins: time-of-day rows (21:00-23:00 UTC; US stock hours) and crash-rebound rows (buy a 4x down hour, hold 6h/24h); EXPLORE FAIL 2026-11-16; rules in `prereg/CLOCKSHOCK_PREREG.md` |
+| `majors_confirm.py` | The frozen breakout row from `majors_screen.py` on 2018-2020 (data in `data/binance_1h_early`); NOT CONFIRMED 2026-11-16 on the luck leg only; rules in `prereg/MAJORS_CONFIRM_PREREG.md` |
+| `shuffle_null_check.py` | Post-hoc diagnostic: shows the price-shuffle luck test changes what HOLD earns; adds a time-shift luck test (breakout p 0.065 / 0.025). Changes no verdict |
 | `combo_screen.py` | the shared rule engine + the pump.fun version (parked) |
 | `pumpfun_recorder.py` | saves trending pump.fun coins every 5 minutes; parked until the Binance run finds something |
