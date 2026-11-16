@@ -87,6 +87,7 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `archive/insider_micro.py` | insider buys in stocks too small for funds ($200k-$5M traded a day), 30-day hold; FAIL (0.31 / -0.20; +0.3% vs IWM before a 3% cost); insider buying now closed in every size |
 | `archive/fade_puts.py` | hype-fade with 6-month puts at model prices (stage 1); FAIL (puts lose even priced at the stock's own volatility; break-even multiple 0.78) |
 | `archive/play_orb_tick.py` | the opening breakout, long+short, re-judged on tick data (4,424 trade-by-trade minutes in `data/play_orb/ticks`); FAIL (78% of doubtful entries survive, but measured stop-order slippage is 3-11 bp in and 2-8 bp out against 7 bp of profit) |
+| `archive/pivot_screen.py` | classic pivot points (P, S1/S2, R1/R2) on 20 assets in 7 classes, daily + weekly levels, plus the textbook S1 -> P trade on minute bars; FAIL (S1 bounce -1.0 bp before costs on 20,325 trades) |
 
 ## FX (closed 2026-11-15, 0 of 14 pass)
 

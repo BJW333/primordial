@@ -1653,3 +1653,24 @@ Each frozen in a commit before its real run (13cd1ed, 26b2039, c3bbd02); control
   code is a blank); found and fixed before any result was computed (cd11081); rules unchanged.
 Not licensed: choosing a fill definition between "average" and "worst" after the fact; limit-order
 or delayed-entry variants are new ideas owing their own registration.
+
+## 2026-11-16 -- PIVOT (classic floor-trader pivot points, 20 assets in 7 classes) -- FAIL (closed)
+scripts/archive/pivot_screen.py, frozen in 14528c3 before the run; control failed correctly; smoke
+(noise fails, planted bounce passes) verified. Blake's idea ("explore pivot points").
+Levels from the previous day: P = (H+L+C)/3, R1 = 2P-L, S1 = 2P-H, R2 = P+(H-L), S2 = P-(H-L).
+Judged: S1_BOUNCE (day opens above S1, resting buy at S1, sold at the close), sized 1% / 20-day
+volatility, classes equal-weighted, 2012-07 -> 2026-11-13 (crypto from 2021).
+- S1_BOUNCE: 20,325 trades, -1.0 bp before costs (t -0.6), Sharpe -1.07 / -1.38, blend 0.11,
+  negative every year. Every class between -2.5 and -0.3 bp. FAIL.
+- Textbook version on minute bars (buy S1, sell at P, stop at S2): SPY -0.5 bp (792 trades), QQQ
+  -1.4 (809), GLD +1.1 (614); P reached 36% of the time, stopped at S2 36%. Nothing.
+- Info rows: S2 bounce +0.8 bp; R1 break +4.4 (t 3.1) and R2 break +7.7 (t 5.3) before costs,
+  both lose or sit at zero after costs at 2x; "above the pivot is bullish" +2.3 bp, loses after
+  costs; weekly S1 bounce +15.5 bp (t 2.3), Sharpe 0.18 / -0.44.
+- Info row that cleared the bar's numbers: WEEKLY R1 BREAK (buy a break of last week's R1, hold to
+  the week's last close): 6,400 trades, +20.1 bp before costs (t 3.7), Sharpe 1.00 / 0.77, blend
+  1.59, worst -15%, Sharpe +0.75 at 2x costs, corr with CHIMERA +0.25. One of eight info rows, not
+  judged, NOT promoted. It is a weekly breakout (trend) rule and long-only on a stock-heavy book.
+Read: same as FLOOR_TOUCH_X -- support levels are not walls in any asset class; a break of
+resistance tends to continue a little. A weekly-break test would be a new pre-registered
+hypothesis on data not used here (years before 2012-07, or other assets).

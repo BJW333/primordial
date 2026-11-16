@@ -1,0 +1,28 @@
+  GLD from 2009-06-01, BTC from 2021-01-01, SPY from 2009-06-01; 20 assets, last day 2026-11-13
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  bp before costs (t)  win  Sharpe at 2x costs
+  S1_BOUNCE (judged)|   -9.9% -1.07 |  -14.6% -1.38 |  -11.6% -1.19   -85% | +0.42  0.11  -4.1% |  20325    -1.0 (-0.6)   52%   -1.99
+  ctl RANDOM       |   -4.5% -0.45 |  -10.3% -0.92 |   -6.6% -0.64   -65% | +0.41  0.48  -3.7% |  20515    +2.9 (+1.8)   51%   -1.47
+  info S2_BOUNCE   |   -7.8% -0.82 |   -9.8% -0.88 |   -8.5% -0.84   -75% | +0.28  0.41  -3.4% |  12150    +0.8 (+0.4)   52%   -1.50
+  info R1_BREAK    |   +1.6%  0.22 |   -3.3% -0.24 |   -0.1%  0.04   -29% | +0.26  0.82  -1.6% |  21218    +4.4 (+3.1)   52%   -0.90
+  info R2_BREAK    |   +9.2%  0.97 |   +1.8%  0.22 |   +6.5%  0.68   -16% | +0.21  1.27  -0.6% |  12975    +7.7 (+5.3)   54%   -0.10
+  info P_BIAS      |   -4.3% -0.41 |   -4.9% -0.41 |   -4.5% -0.41   -51% | +0.38  0.56  -2.9% |  37646    +2.3 (+1.6)   52%   -1.31
+  info WEEKLY S1   |   +1.4%  0.18 |   -4.1% -0.44 |   -0.6% -0.01   -28% | +0.43  0.83  -3.1% |   5380   +15.5 (+2.3)   53%   -0.16
+  info WEEKLY R1   |   +9.8%  1.00 |   +7.7%  0.77 |   +9.1%  0.92   -15% | +0.25  1.59  -0.5% |   6400   +20.1 (+3.7)   55%   +0.75
+
+  by class, bp per trade before costs (t on daily totals):   S1_BOUNCE        R1_BREAK
+    US_INDEX      -1.9 (-1.0)      +2.0 (+1.2)
+    INTL          -0.4 (-0.2)      +3.4 (+1.9)
+    STOCKS        -0.3 (-0.1)      +3.4 (+2.0)
+    METALS        -1.5 (-0.5)      +3.5 (+1.2)
+    OIL           -2.5 (-0.6)      +0.3 (+0.1)
+    BONDS         -1.3 (-0.7)      +2.3 (+1.3)
+    CRYPTO        -0.8 (-0.1)     +21.3 (+2.5)
+  S1_BOUNCE by year, % at 10% vol: 2012 -1.9, 2013 -12.3, 2014 -16.8, 2015 -5.7, 2016 -6.2, 2017 -10.1, 2018 -20.0, 2019 -9.0, 2020 -10.0, 2021 -1.9, 2022 -25.6, 2023 -10.4, 2024 -10.9, 2025 -15.1, 2026 -10.7
+
+  the textbook trade on minute bars (buy S1, sell at P, stop at S2, else the close), info only
+    SPY: 792 trades, -0.5 bp before costs (t -0.3), win 52%; reached P 36%, stopped at S2 36%
+    QQQ: 809 trades, -1.4 bp before costs (t -0.6), win 49%; reached P 36%, stopped at S2 36%
+    GLD: 614 trades, +1.1 bp before costs (t +0.7), win 52%; reached P 35%, stopped at S2 35%
+
+  pass = S1_BOUNCE on BOOK: >= 100 trades AND Sharpe >= 0.5 (2012-07 -> 2021-10) AND >= 0.7 (2021-11 -> end) AND blend with CHIMERA > 1.42 AND Sharpe > 0 at double costs
+  VERDICT: PIVOT S1_BOUNCE FAIL -> closed | control RANDOM fails (good)
