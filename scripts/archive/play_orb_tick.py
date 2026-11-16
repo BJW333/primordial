@@ -170,7 +170,7 @@ class Ticks(po.Api):
 def to_rows(tr):
     rows = []
     for x in tr:
-        c = set(x.get("c") or [])
+        c = {y for y in (x.get("c") or []) if y.strip()}     # NYSE-listed tapes mark a regular trade with a blank
         e = 1 if c <= TRIG else (2 if c <= FILL else 0)
         if e:
             rows.append((pd.Timestamp(x["t"]).value, float(x["p"]), int(x["s"]), e))
@@ -188,8 +188,8 @@ def fetch(budget):
     J = jobs(D)
     done = set()
     for f in glob.glob(os.path.join(TDIR, "*.parquet")):
-        k = pd.read_parquet(f, columns=["day", "sym", "idx"]).drop_duplicates()
-        done |= {(a, b, int(c)) for a, b, c in k.itertuples(index=False)}
+        k = pd.read_parquet(f, columns=["day", "sym", "idx", "ok"]).drop_duplicates()
+        done |= {(a, b, int(c)) for a, b, c, o in k.itertuples(index=False) if o}   # unmatched minutes are retried
     todo = sorted(k for k in J if k not in done)
     api, deadline = Ticks(), time.time() + budget
 
@@ -219,10 +219,13 @@ def fetch(budget):
                 pd.DataFrame(rows, columns=["day", "sym", "idx", "ok", "t", "p", "s", "e"]).to_parquet(
                     os.path.join(TDIR, f"part_{part:04d}_{int(time.time())}.parquet"))
                 part += 1
-    n_done = len({(a, b, int(c)) for f in glob.glob(os.path.join(TDIR, "*.parquet"))
-                  for a, b, c in pd.read_parquet(f, columns=["day", "sym", "idx"]).drop_duplicates().itertuples(index=False)})
-    print(f"  tick minutes: {n_done}/{len(J)} ({api.n} requests this run)"
-          + ("" if n_done >= len(J) else "; run the same command again to continue"))
+    seen, good = set(), set()
+    for f in glob.glob(os.path.join(TDIR, "*.parquet")):
+        for a_, b_, c_, o_ in pd.read_parquet(f, columns=["day", "sym", "idx", "ok"]).drop_duplicates().itertuples(index=False):
+            seen.add((a_, b_, int(c_)))
+            if o_:
+                good.add((a_, b_, int(c_)))
+    print(f"  tick minutes: {len(seen)}/{len(J)} fetched, {len(good)} matched their bar ({api.n} requests this run)")
 
 
 # ================================================================== tick analysis
@@ -361,7 +364,10 @@ def load_ticks():
         g = pd.read_parquet(f)
         for (day, sym, idx), x in g.groupby(["day", "sym", "idx"], sort=False):
             x = x[x["e"] > 0].sort_values("t", kind="stable")
-            tk[(day, sym, int(idx))] = (x["t"].values, x["p"].values, x["e"].values, bool(x["ok"].iloc[0]) if len(x) else False)
+            new = (x["t"].values, x["p"].values, x["e"].values, bool(x["ok"].iloc[0]) if len(x) else False)
+            old = tk.get((day, sym, int(idx)))
+            if old is None or (new[3], len(new[0])) > (old[3], len(old[0])):      # keep the matched / fuller copy
+                tk[(day, sym, int(idx))] = new
     return tk
 
 
