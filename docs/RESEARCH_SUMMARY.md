@@ -1,0 +1,55 @@
+# Research summary -- every idea tested, in plain English
+
+Start here. One line per idea: what it was, whether it worked, and where the detail is.
+- Full numbers, rules and "what is not allowed next": `MECHANISM_MAP.md` (repo root), one entry per test.
+- Every script and what it does: `scripts/INDEX.md`. Rules and pass bar are at the top of each script.
+- Raw output of each run: `logs/` and `logs/archive/`. Signed rule sheets: `prereg/`.
+- Last updated 2026-11-16. Add a line here whenever a test closes.
+
+The pass bar used for "a second strategy next to CHIMERA" (since 2026-11-04): Sharpe at least 0.5 up
+to late 2021 and at least 0.7 since; a half-and-half mix with CHIMERA must beat CHIMERA alone (1.42 on
+monthly returns); still positive at double trading costs. Every test also carries a random version
+that must fail. Goal since 2026-11-16: about 17% a year with a worst drop near 10%, low correlation
+to CHIMERA and the S&P, in markets that can take $10M+.
+
+## What is running
+| Strategy | What it is | Status |
+|---|---|---|
+| CHIMERA | Monthly momentum on liquid US stocks; size set by a market-regime rule (100 / 70 / 35%); the rest in gold, or managed futures / T-bills when stressed; locks gains after +30% in a year | QuantConnect paper trading. Backtest 2017-2026: about 25% a year, Sharpe 0.96, worst drop 21% |
+
+## What passed a test, and what happened next
+| Idea | Result | Where it stands |
+|---|---|---|
+| Regime sizing for momentum (calm / normal / stressed) | Worst drop 31% -> 19% at the same return | In CHIMERA |
+| TSY_CAL: Treasury futures around month-end and 10-year auctions | Passed the screen; the first QuantConnect run had no trading costs and a broken contract roll; corrected run Sharpe 0.56 since 2021 (needs 0.7) | Shelved 2026-11-16 |
+| GAPSTEP: step out of momentum stocks for the day after a 1% gap up | Passed, weak evidence (rule shaped after seeing 2020); it is CHIMERA's picks without its risk controls | Shelved 2026-11-15, `docs/NIGHT_GAPSTEP.md` |
+| Hype fade: hyped small / mid caps with a weak trend fall 16-23% vs peers in a year | Real. Tradable only by shorting with a stop added after the fact | Not deployed (no stock shorting); puts version failed |
+| Bitcoin / Ether: buy a break above the day's expected range | Passes the bar; shrinking, Bitcoin-correlated, flat at realistic fees since 2021 | Fails the 17% / 10% goal |
+| Two-way trend on futures, stacked on momentum | Passed offline on ETFs 2026-10-27; the futures version lost 6% a year on QuantConnect | Dropped |
+| Spinoffs bought 20 days after listing | Passed as frozen, weak on clean data | Not pursued |
+
+## Everything else, by family (all failed unless marked)
+| Family | What was tried | Why it failed |
+|---|---|---|
+| Stock momentum add-ons | Big-cap and volatility-managed momentum, residual momentum, 12m+6m blend, four staggered rebalance dates, weekly regime checks, per-stock and portfolio stops, drawdown dimmer, avoid-hyped filter, 3,300 crash-warning rules | Nothing beats plain steady momentum plus regime sizing; drawdown rules give up about as much return as the drop they save |
+| What to hold beside momentum | 37 funds scanned; gold, managed-futures funds (DBMF, KMLM), bonds, 9 baskets for the locked period | No listed fund adds more than about 0.1 Sharpe; gold raises return but falls in the same crashes |
+| Stock pickers | Earnings surprises, 13F "best ideas", buybacks, same-month seasonality, S&P 500 deletions, distressed share issuers, tax-loss selling, blow-up scans, top-20 factor portfolio | No edge after costs on survivorship-clean data |
+| Insider buying | Clusters in liquid stocks; insider buys after a dip; small stocks only | +0.3% over 30 days against a 3% cost; closed in every size |
+| Buying dips in stocks | Monthly lows, 5% one-day drops, volatility-scaled drops, gap vs intraday drops, drop-size bands, the MACD dip-buy (deep_state) | Bounces were market beta or survivorship; drop size stays open only pending delisting-clean data |
+| Hype / attention | Wikipedia page-view spikes: same-day, slow growth, rebounds, bottom signals, year-two recovery, crypto and futures versions | Only the fade is real (see above); no rebound signal exists |
+| Chart indicators | ADX, OBV, CMF, advance-decline breadth, common chart shapes with 1,850 rule combinations, a "smart money" gold setup, pivot points, the edge of the option-implied daily range | No better than random entries with the same stops; support levels are not floors in any asset class |
+| Trading within the day | Opening gaps, opening-range breakouts on 10 futures, Nasdaq mean reversion, S&P intraday trend ("noise band"), last half hour, the 20 busiest stocks at the open (minute and tick data), holding stocks only overnight | The effects are real but a few basis points wide; trading costs and stop-order slippage are larger |
+| Futures and commodities | Calendar seasonality (a contract-roll artefact), trend strength, producer hedging, inventories, six published factors, crack / crush / grain / Treasury-curve spreads, a genetic search on 16 commodity funds | Published factors did not hold up 2010-2026; spreads earn about zero |
+| Currencies | 14 ideas: linked-currency gaps, grids, weekly reversal across 18 currencies, home-hours, month-end, Fed days, Tokyo payment days, the daily fixing pattern, risk-on/off spillover | 0 of 14; two real effects, both smaller than costs |
+| Selling insurance (options) | Stock volatility futures, options on oil / gold / bonds / silver, Bitcoin options, options on the dip-buy, puts on hyped stocks | The premium exists but is lost in single shocks that hit in CHIMERA's bad months; options do not rescue a slow drift |
+| Small structural ideas | Closed-end fund discounts, low-volatility stocks, mine blasts on seismographs as an output gauge | Fund discounts close to the bar but short of it; the seismic catalogue does not track output |
+| News sentiment | Daily long / short on a vendor's sentiment scores | Zero before costs, -11% a year after |
+| Crypto | 15-minute rules, funding extremes, multi-horizon trend vote, dip timing and dip counts, pump fades, small-coin "before the jump" combinations, volume-spike rides, grids, time-of-day, crash rebounds, breakout ride on the 10 biggest coins | Dips bounce by about the cost of trading; nothing predicts the jump; the breakout ride made 18% a year over five years with a 36% drop and failed its held-back year |
+
+## Lessons that keep repeating
+1. Fast edges are real and smaller than costs. Anything trading many times a day is decided by a few basis points of fill price.
+2. Rules that cut drawdown give up about the same amount of return. Sizing changes the shape, not the quality.
+3. Published strategies reproduce at the paper's own costs and fail at real ones, or stopped working after publication.
+4. Results on today's index members are flattered by the companies that disappeared. Small-stock results need delisting-clean data.
+5. Things that pay in normal times (insurance premiums, carry, discounts) lose in the same months as stocks.
+6. The best row of many always looks good. Only the row chosen before the run counts.

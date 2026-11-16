@@ -1761,3 +1761,72 @@ effect has been competed away, steadily, over twenty years. Crypto is the same e
 at an earlier stage of the same decline (+103 bp to 2021, +39 after, +18 to +26 on the
 cautious weekday version). The fill at the level flatters all of these by a few bp.
 Not licensed: promoting GLD or any asset, other widths or look-backs.
+
+## BACKFILL (written 2026-11-16) -- research from 2026-10-28 to 2026-11-15 that had no entry here
+These tests were run, logged (logs/archive) and indexed (scripts/INDEX.md) at the time, but their
+results lived only in Claude project notes. Entered now from those notes; nothing was re-run.
+Plain-English overview of everything: docs/RESEARCH_SUMMARY.md.
+
+### CHIMERA build, 2026-10-28 -> 2026-11-10
+- Momentum-crash research: published crash fixes target the short leg; CHIMERA is long-only, so
+  its drops are market beta + concentration. Tested and failed: volatility targeting, the 693- and
+  2,619-rule crash-warning searches, turning points, per-stock stops.
+- REGIME sizer (size from MTUM: calm 100%, normal 70%, stressed 35%; rest T-bills), QuantConnect
+  2017-01 -> 2026-06: 24.1% / Sharpe 0.945 / worst -19.1% vs fixed 70%: 24.0% / 0.863 / -30.8%.
+  KEPT. Research luck test p = 0.15; proof must come from paper trading.
+- Fixes for leadership-flip losses, all FAIL: weekly / fast-down regime (1990-2016 8.9% / 0.55 vs
+  11.3% / 0.67 monthly; QC weekly check 23.9% / 0.90 / -22.2% vs 25.3% / 0.96 / -20.8%), four
+  staggered tranches (1.21 vs 1.26), 12m+6m blend (20.6% vs 25.6%), DBMF sleeve (Sharpe 1.28 vs
+  1.35, worst -23.1% vs -18.9%).
+- Diversifier scan (37 funds, 2016-12 -> 2026-06): nothing listed gets near Sharpe 1.5; ceiling
+  about +0.1. Sleeve tests on QC: T-bills 24.1% / 0.945 / -19.1%; gold 27.0% / 1.022 / -23.6%
+  (FAIL: worst drop); gold/KMLM trend 27.1% / 1.019 / -23.6% (FAIL); GUARD (gold, KMLM or T-bills
+  when stressed) 25.7% / 0.978 / -19.4% -- missed its bar, CHOSEN by Blake.
+- Lock lab (what to hold after the +30% lock; 234 windows 2000-2025): no basket beats the 11
+  equal-weight sectors on the pre-stated rule -> unchanged.
+
+### Second-strategy search, futures and commodities, 2026-11-04 -> 2026-11-10
+- futures_lab on QuantConnect (31 markets, 2010-2026), Sharpe early / last 5y / blend:
+  BASIS_MOM 0.31 / 0.67 / 1.44 (closest), SKEW 0.19 / -0.10, CARRY_MOM -0.26 / 0.38, NATGAS_EIA
+  0.40 / -0.02, TSY_CARRY -0.53 / -1.00, FX_CARRY -0.40 / 0.58. All FAIL.
+- futures_mr_orb daily spreads: CRACK -0.43 / 0.24, CRUSH 0.26 / -0.77, CORN_WHEAT 0.19 / 0.02,
+  book 0.09 / 0.03. Hourly breakouts on 10 futures: ORB -3.0 bp a trade, last-hour momentum -3.7,
+  noise band -5.7, random -3.7. All FAIL (FLY finally run 2026-11-16: 0.15 / 0.43).
+- nq_mr_ga (genetic search, Nasdaq intraday mean reversion): test Sharpe -0.48; shuffled data
+  scored higher in training. FAIL.
+- gold_choch ("smart money" 15-minute gold setup): 488 trades, -0.057 R, same as random 1:3
+  brackets. FAIL.
+- Primordial evolution on 16 commodity funds, hourly: 0 survivors of 54 trials.
+- shape_edge (12 chart shapes x indicators, ~1,850 rules): best rule t 1.24 vs 1.23 for the best
+  rule on shuffled data (p 0.475). FAIL.
+- flows_screen: HEDGE_PR -0.01 / 0.69, PRESSURE 0.19 / 0.55, MONTH_END 0.75 / 0.67, AUCTION
+  0.63 / 0.36, TSY_CAL (month-end + auction) 0.98 / 0.72, blend 1.75 -> PASS.
+- spy_noise_band (Zarattini-Aziz-Barbon, exact rules, SPY minutes 2016-2026): Sharpe 0.37 (paper
+  1.33), 0.03 after publication, worst -47%. FAIL.
+- TSY_CAL on QuantConnect: v1 "confirmed" (1.14 / 0.80) was wrong -- slippage never applied to the
+  traded contracts and the roll order was rejected on 114 days. v2 (corrected): CAGR 5.9%,
+  Sharpe 0.62 / 0.56 (needs 0.7), worst -21%, one day -11.2% at 11x leverage. NOT CONFIRMED;
+  SHELVED by Blake 2026-11-16. Lesson: set costs on the mapped contract, roll at the rebalance,
+  cap leverage in the rules.
+
+### Brain sentiment long / short (QuantConnect, 2026-11-10) -- FAIL
+-11.2% a year, Sharpe -2.3 / -2.4; about zero before costs, costs 7-14% a year.
+
+### Currencies, 2026-11-10 -> 2026-11-15 -- 0 of 14 (Dukascopy hourly 2004 -> 2026-10)
+- fx_screen: PAIR (AUD/NZD gap) -0.43 / -0.20; BLOC 0.25 / 0.38 (closest); CATCHUP -2.38 / -3.02
+  (about +1.4 before costs, costs twice the edge); HOME -2.86 / -2.41; NEWS not run (no RBNZ dates).
+- fx_grid (AUD/NZD grid, no doubling): no stop -0.50 / -0.76, basket stop -0.71 / -1.06, with a
+  volatility pause -0.70 / -1.05; the snap-back paid 2004-2012 only.
+- fx_rotation (weekly reversal, 18 currencies): -0.33 / -1.23; G10 alone 0.05 / -0.13.
+- fx_calendar: MONTH_END -0.48 / -0.40, FOMC_CARRY -0.26 / -0.22, GOTOBI -0.49 / -1.22.
+- fx_active: FIXREV (fixing pattern) 3.8 bp a day 2004-13 -> 0.8 since 2014, fails at zero cost;
+  SPILL no edge. (mh_vote on FX has its own entry above.)
+
+### Structural ideas, 2026-11-15
+- structural_screen: NIGHT (momentum picks held overnight only) +36% a year before costs, 23.1% /
+  1.07 at 2 bp a side, 11.3% / 0.61 at 4 bp -> FAIL by rule; LOWVOL 0.76 / 0.55 FAIL; VIXCARRY
+  0.72 / 0.02 FAIL; CEF discounts 0.47 / 0.83, blend 1.31 FAIL.
+- night_screen (index and commodity funds overnight): all FAIL; night_gap GAP1 FAIL (2017-21
+  worse than holding); GAPSTEP PASS, weak, SHELVED -> docs/NIGHT_GAPSTEP.md.
+- mine_seismic stage 1: blast counts vs mine output, median yearly correlation +0.06 (coal),
+  +0.10 (quarries). FAIL.

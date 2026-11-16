@@ -18,7 +18,7 @@ attention. Full design rationale: `docs/SPEC.md`.
 | `primordial/` | the framework itself (the genetic-algorithm engine and the judge) |
 | `scripts/` | 36 scripts still in use: TSY_CAL's screen, CHIMERA's core, tools, data fetchers. **Start with `scripts/INDEX.md`.** |
 | `scripts/archive/` | 115 closed experiments (still runnable, e.g. `python3.10 scripts/archive/gapstep.py`) |
-| `docs/` | design spec, runbook, strategy notes, survivor list, shelved-research write-ups |
+| `docs/` | **`docs/RESEARCH_SUMMARY.md` = every idea tested and its verdict, in plain English (start here).** Also the design spec, runbook, strategy notes, survivor list, shelved-research write-ups |
 | `prereg/` | rules written down before each test was run |
 | `manifests/`, `genomes/` | inputs for Primordial runs (markets to search, hand-written rules) |
 | `runs/`, `out/`, `logs/` | outputs. `logs/archive/` holds logs of closed experiments |
