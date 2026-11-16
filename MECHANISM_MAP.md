@@ -1078,3 +1078,51 @@ Not licensed by this result: a tighter/looser spike bar, other targets, stops or
 hold lengths, lower-cost reruns, flipped (fade) rules -- each is a new family.
 Engine note (found on fake data before the run): with a sparse universe, slide
 conditions along the coin's FULL history, not only among the spiked rows.
+
+## VOLRIDE2 (eight altered versions of the volume-spike ride) -- EXPLORE FAIL 2026-11-16
+
+scripts/volride2_binance.py, frozen at commit 85fa8b2, prereg/VOLRIDE2_PREREG.md
+(not hand-signed: Blake asked in chat for altered versions to be designed and
+tested; design and thresholds set by Claude, recorded in the prereg).
+Ground: same data, universe and "spiked" definition as VOLRIDE. Explore 2021-06
+-> 2025-10, 9,343,093 coin-hours, 1,602,270 spiked. 0.70% round trip.
+Exits: A cap = +10% target / -10% close stop / 12h (round 1's exit);
+R run = no cap, sold on a close 15% under the highest close since buying, else 7 days.
+Controls, avg trade after costs: every coin any hour A -0.66% (n=721,095),
+R -0.94% (n=57,465); every spiked coin A -0.68%, R -0.83%.
+All 15 tests (trades, avg after costs, score):
+  hot_market R   20,259  +0.01%   +0.01   <- winner
+  second_leg R    6,841  -0.51%   -0.78
+  base_break R   18,290  -0.46%   -1.18
+  washout    R    9,880  -1.02%   -1.36
+  hot_market A   31,779  -0.30%   -1.62
+  washout    A   14,043  -0.43%   -1.79
+  trend      R   37,862  -0.83%   -2.30
+  young      R    2,309  -1.37%   -2.83
+  young      A    7,278  -0.52%   -4.81
+  second_leg A   19,624  -0.57%   -6.14
+  extreme    R   17,782  -2.05%   -7.63
+  base_break A   32,898  -0.65%   -9.46
+  top3       R   11,872  -2.58%  -10.57
+  extreme    A   31,819  -1.07%  -16.44
+  top3       A   19,722  -1.37%  -21.48
+Winner hot_market + run: +0.01% after costs, -0.69% at 2x costs; by year 2021
++0.22, 2022 -2.15, 2023 +2.84, 2024 +1.43, 2025 -1.74. Shift test (300 runs,
+best of 15): shifted best -0.49 median, +0.84 at 95% -> p 0.266. FAIL on all
+three legs (p, mean barely > 0, 2x cost < 0).
+Read: no altered LONG version clears the fee. Letting winners run did not help
+(run exit worse than the cap for trend-type entries). Buying the panic
+(washout + cap) is +0.27% before costs: a small bounce, under the fee. The
+clearest thing in the table points the other way: the biggest spikes that are
+already up (extreme, top3) LOSE more than the fee -- before costs about -0.4%
+/ -0.7% in 12h and -1.4% / -1.9% within a week. Same picture as the older
+"fade is real" note and the combo screen's SPIKE control (-1.2% before costs).
+Holdout 2025-11 -> 2026-10: NOT looked at, still clean.
+Not licensed by this result: any threshold/target/stop/hold change, promoting a
+non-winner, a SHORT version of extreme/top3. The short side would be a new
+family; its explore numbers are already seen (flattered), so only the holdout
+could judge it, and it needs futures data (funding cost, which coins can be
+shorted) that is not in data/binance_1h.
+Engine note: this family uses a whole-market time shift (all coins moved by one
+common offset) instead of per-coin sliding, so signals keep their clustering.
+False-alarm rate on fake noise 5/200 at the 5% bar.

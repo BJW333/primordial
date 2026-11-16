@@ -1,0 +1,34 @@
+
+hours in window: 38,736   coin-hours in universe: 9,343,093   spiked: 1,602,270
+
+controls (not judged), average trade after costs:
+  exit A cap:  every coin, any hour -0.66% (n=721,095, wins 40%)   every SPIKED coin -0.68% (n=333,357, wins 39%)
+  exit R run:  every coin, any hour -0.94% (n=57,465, wins 40%)   every SPIKED coin -0.83% (n=55,768, wins 40%)
+
+all 15 tests, best score first (score needs >= 500 trades on >= 150 days):
+  hot_market  exit R run  trades  20259  days  748  wins  42%  avg  +0.01%  2x-cost  -0.69%  score  +0.01
+  second_leg  exit R run  trades   6841  days 1283  wins  36%  avg  -0.51%  2x-cost  -1.21%  score  -0.78
+  base_break  exit R run  trades  18290  days 1380  wins  40%  avg  -0.46%  2x-cost  -1.16%  score  -1.18
+  washout     exit R run  trades   9880  days 1319  wins  38%  avg  -1.02%  2x-cost  -1.72%  score  -1.36
+  hot_market  exit A cap  trades  31779  days  769  wins  45%  avg  -0.30%  2x-cost  -1.00%  score  -1.62
+  washout     exit A cap  trades  14043  days 1410  wins  48%  avg  -0.43%  2x-cost  -1.13%  score  -1.79
+  trend       exit R run  trades  37862  days 1423  wins  38%  avg  -0.83%  2x-cost  -1.52%  score  -2.30
+  young       exit R run  trades   2309  days  935  wins  34%  avg  -1.37%  2x-cost  -2.06%  score  -2.83
+  young       exit A cap  trades   7278  days 1325  wins  41%  avg  -0.52%  2x-cost  -1.22%  score  -4.81
+  second_leg  exit A cap  trades  19624  days 1487  wins  41%  avg  -0.57%  2x-cost  -1.26%  score  -6.14
+  extreme     exit R run  trades  17782  days 1603  wins  33%  avg  -2.05%  2x-cost  -2.74%  score  -7.63
+  base_break  exit A cap  trades  32898  days 1442  wins  36%  avg  -0.65%  2x-cost  -1.35%  score  -9.46
+  top3        exit R run  trades  11872  days 1607  wins  30%  avg  -2.58%  2x-cost  -3.26%  score -10.57
+  extreme     exit A cap  trades  31819  days 1614  wins  38%  avg  -1.07%  2x-cost  -1.76%  score -16.44
+  top3        exit A cap  trades  19722  days 1614  wins  37%  avg  -1.37%  2x-cost  -2.06%  score -21.48
+
+winner: hot_market, exit R run
+  score +0.01; shifted winners scored -0.49 typically, +0.84 at the 95% mark; chance of this by luck 0.266
+  avg trade +0.01% after costs, -0.69% at double costs
+  winner by year: 2021 +0.22% (n=3479)  2022 -2.15% (n=4534)  2023 +2.84% (n=3201)  2024 +1.43% (n=4967)  2025 -1.74% (n=4078)
+
+EXPLORE FAIL.
+
+real	0m33.778s
+user	0m32.067s
+sys	0m0.762s
