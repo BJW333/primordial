@@ -1395,3 +1395,35 @@ Only as a small crypto slice beside CHIMERA, starting from base + vol_size, and
 only after a pre-registered check on another venue's history (Coinbase or
 Kraken, a list a US account can trade). Not licensed: new settings, coin
 picking, relaxed pass margins.
+
+## BTC_INSURE stage 1 (do Bitcoin options price in more movement than happens?) -- FAIL 2026-11-16
+
+scripts/btc_insure_stage1.py, frozen at commit bc568ed, prereg/BTC_INSURE_PREREG.md
+(not hand-signed; Blake asked for the check after it was explained).
+Data: Deribit's Bitcoin volatility index, daily, 2021-03-24 -> 2026-11-16 (public
+API, saved to data/deribit_dvol_btc.csv); Bitcoin hourly closes from
+data/binance_1h. One result per calendar month, 2021-04 -> 2026-10 (67 months):
+insurer's result = (priced_in^2 - happened^2) / (2 x priced_in), volatility points.
+Priced in 58.3% on average, happened 51.7%: gap +6.7 points. Insurer won 73% of
+months; average month +4.65; average winner +11.5, average loser -14.0; worst
+-67.7 (May 2021: priced in 75%, happened 126%, Bitcoin -35%).
+By year (priced in / happened / insurer's total / months won):
+  2021 90.6 / 75.5 / +93.2 / 8 of 9      2022 72.4 / 61.3 / +91.9 / 8 of 12
+  2023 47.7 / 41.4 / +58.9 / 9 of 12     2024 56.4 / 51.7 / +43.1 / 9 of 12
+  2025 45.7 / 43.2 / +22.1 / 8 of 12     2026 42.6 / 41.1 /  +2.4 / 7 of 10
+Legs: Sharpe >= 1.0 yes (1.04); profit in both halves yes (+244 / +68);
+return per unit of worst drop >= 1.7 NO (0.82); within 0.30 of Bitcoin and
+CHIMERA NO (Bitcoin +0.32, CHIMERA +0.07); no average loss in CHIMERA's six
+worst months yes (+5.8). -> FAIL, no stage 2.
+Read: the overpayment is real (sellers won about three months in four) but
+(1) it has shrunk every single year, from ~15 points of gap in 2021 to ~1.5 in
+2026 -- the yearly total fell 93 -> 92 -> 59 -> 43 -> 22 -> 2; (2) it is paid
+for by crash months: -16.4 points on average in Bitcoin's six worst months, and
+one month (May 2021) cost fifteen average months; (3) even at index level, with
+no costs, it is 8.2% a year at a 10% worst running loss -- half the goal, and a
+published check suggests about half of that survives real trading. It does not
+move with CHIMERA (+0.07) and made money in CHIMERA's worst months, so it
+diversifies stocks, not Bitcoin crashes. Month-end marks only; drops inside a
+month are worse than shown.
+Not licensed: defined-risk variants, shorter expiries, timing the sale on the
+index level -- each a new idea needing real option quotes.

@@ -1,0 +1,32 @@
+
+months: 67  (2021-04 .. 2026-10)
+priced in, average 58.3%   happened, average 51.7%   gap +6.7 points
+insurer won 73% of months; average month +4.65 points; average winning month +11.49, average losing month -13.96; best +29.9, worst -67.7
+
+year   priced in  happened   insurer's total   months won
+2021       90.6      75.5          +93.2   8 of 9
+2022       72.4      61.3          +91.9   8 of 12
+2023       47.7      41.4          +58.9   9 of 12
+2024       56.4      51.7          +43.1   9 of 12
+2025       45.7      43.2          +22.1   8 of 12
+2026       42.6      41.1           +2.4   7 of 10
+
+the insurer's six worst months:
+  2021-05: priced in 75%, happened 126%, result -67.7 points, Bitcoin -35%
+  2022-05: priced in 62%, happened 84%, result -25.0 points, Bitcoin -15%
+  2024-08: priced in 49%, happened 68%, result -22.8 points, Bitcoin -9%
+  2022-06: priced in 73%, happened 93%, result -22.3 points, Bitcoin -37%
+  2026-06: priced in 36%, happened 54%, result -21.5 points, Bitcoin -20%
+  2026-02: priced in 48%, happened 65%, result -20.9 points, Bitcoin -15%
+in Bitcoin's six worst months the insurer averaged -16.4 points; in its six best, +3.8
+in CHIMERA's six worst months (2022-01, 2022-11, 2024-12, 2023-10, 2021-09, 2022-12) the insurer averaged +5.8 points
+
+  [yes] Sharpe >= 1.0: +1.04
+  [yes] profit in both halves: +244 / +68 points
+  [NO ] return per unit of worst drop >= 1.7: 0.82 (worst running loss -68 points)
+  [NO ] moves with neither Bitcoin nor CHIMERA (within 0.30): Bitcoin +0.32, CHIMERA +0.07
+  [yes] no average loss in CHIMERA's six worst months: +5.8 points
+
+at the size where the worst running loss is 10% of the account, this index-level result is 8.2% a year BEFORE costs and hedging slips (a published check suggests about half survives)
+
+STAGE 1 FAIL.

@@ -1,0 +1,486 @@
+{
+ "passed": false,
+ "sharpe": 1.0427992926814074,
+ "per_drop": 0.8239056090273268,
+ "worst_run": -67.71834976186928,
+ "corr_btc": 0.32242505464395066,
+ "corr_chimera": 0.06957867498921491,
+ "legs": {
+  "Sharpe >= 1.0": true,
+  "profit in both halves": true,
+  "return per unit of worst drop >= 1.7": false,
+  "moves with neither Bitcoin nor CHIMERA (within 0.30)": false,
+  "no average loss in CHIMERA's six worst months": true
+ },
+ "months": [
+  {
+   "month": "2021-04",
+   "priced_in": 86.45,
+   "happened": 71.2981,
+   "result": 13.8241,
+   "btc": -0.0178
+  },
+  {
+   "month": "2021-05",
+   "priced_in": 75.09,
+   "happened": 125.7317,
+   "result": -67.7183,
+   "btc": -0.3543
+  },
+  {
+   "month": "2021-06",
+   "priced_in": 106.47,
+   "happened": 95.2928,
+   "result": 10.5905,
+   "btc": -0.0593
+  },
+  {
+   "month": "2021-07",
+   "priced_in": 104.51,
+   "happened": 68.3193,
+   "result": 29.9245,
+   "btc": 0.1831
+  },
+  {
+   "month": "2021-08",
+   "priced_in": 89.55,
+   "happened": 60.0207,
+   "result": 24.6606,
+   "btc": 0.136
+  },
+  {
+   "month": "2021-09",
+   "priced_in": 91.08,
+   "happened": 72.7759,
+   "result": 16.4648,
+   "btc": -0.0696
+  },
+  {
+   "month": "2021-10",
+   "priced_in": 90.97,
+   "happened": 60.9115,
+   "result": 25.0925,
+   "btc": 0.3988
+  },
+  {
+   "month": "2021-11",
+   "priced_in": 87.64,
+   "happened": 60.0338,
+   "result": 23.2583,
+   "btc": -0.071
+  },
+  {
+   "month": "2021-12",
+   "priced_in": 84.08,
+   "happened": 64.7904,
+   "result": 17.0769,
+   "btc": -0.1885
+  },
+  {
+   "month": "2022-01",
+   "priced_in": 75.51,
+   "happened": 69.3423,
+   "result": 5.9158,
+   "btc": -0.1677
+  },
+  {
+   "month": "2022-02",
+   "priced_in": 70.99,
+   "happened": 71.1699,
+   "result": -0.1802,
+   "btc": 0.122
+  },
+  {
+   "month": "2022-03",
+   "priced_in": 77.47,
+   "happened": 59.8504,
+   "result": 15.6159,
+   "btc": 0.0545
+  },
+  {
+   "month": "2022-04",
+   "priced_in": 64.11,
+   "happened": 46.3797,
+   "result": 15.2785,
+   "btc": -0.1731
+  },
+  {
+   "month": "2022-05",
+   "priced_in": 62.23,
+   "happened": 83.536,
+   "result": -24.9533,
+   "btc": -0.1549
+  },
+  {
+   "month": "2022-06",
+   "priced_in": 73.06,
+   "happened": 92.7011,
+   "result": -22.2812,
+   "btc": -0.3729
+  },
+  {
+   "month": "2022-07",
+   "priced_in": 94.14,
+   "happened": 68.6825,
+   "result": 22.0154,
+   "btc": 0.168
+  },
+  {
+   "month": "2022-08",
+   "priced_in": 78.66,
+   "happened": 50.4134,
+   "result": 23.175,
+   "btc": -0.1392
+  },
+  {
+   "month": "2022-09",
+   "priced_in": 75.04,
+   "happened": 63.1211,
+   "result": 10.9723,
+   "btc": -0.0313
+  },
+  {
+   "month": "2022-10",
+   "priced_in": 74.06,
+   "happened": 36.7463,
+   "result": 27.9138,
+   "btc": 0.055
+  },
+  {
+   "month": "2022-11",
+   "priced_in": 59.63,
+   "happened": 67.3988,
+   "result": -8.2749,
+   "btc": -0.1624
+  },
+  {
+   "month": "2022-12",
+   "priced_in": 64.05,
+   "happened": 26.1958,
+   "result": 26.6681,
+   "btc": -0.0362
+  },
+  {
+   "month": "2023-01",
+   "priced_in": 48.31,
+   "happened": 45.9713,
+   "result": 2.2821,
+   "btc": 0.3979
+  },
+  {
+   "month": "2023-02",
+   "priced_in": 58.82,
+   "happened": 44.7207,
+   "result": 12.4095,
+   "btc": 0.0007
+  },
+  {
+   "month": "2023-03",
+   "priced_in": 50.37,
+   "happened": 65.9729,
+   "result": -18.0195,
+   "btc": 0.2301
+  },
+  {
+   "month": "2023-04",
+   "priced_in": 58.52,
+   "happened": 46.897,
+   "result": 10.4687,
+   "btc": 0.027
+  },
+  {
+   "month": "2023-05",
+   "priced_in": 53.3,
+   "happened": 36.0402,
+   "result": 14.4652,
+   "btc": -0.0692
+  },
+  {
+   "month": "2023-06",
+   "priced_in": 43.93,
+   "happened": 42.3797,
+   "result": 1.5229,
+   "btc": 0.1199
+  },
+  {
+   "month": "2023-07",
+   "priced_in": 46.06,
+   "happened": 27.0453,
+   "result": 15.0898,
+   "btc": -0.0407
+  },
+  {
+   "month": "2023-08",
+   "priced_in": 36.77,
+   "happened": 38.2916,
+   "result": -1.5531,
+   "btc": -0.1126
+  },
+  {
+   "month": "2023-09",
+   "priced_in": 35.98,
+   "happened": 28.7838,
+   "result": 6.4766,
+   "btc": 0.0394
+  },
+  {
+   "month": "2023-10",
+   "priced_in": 35.89,
+   "happened": 41.4249,
+   "result": -5.9617,
+   "btc": 0.2847
+  },
+  {
+   "month": "2023-11",
+   "priced_in": 54.76,
+   "happened": 39.3676,
+   "result": 13.2291,
+   "btc": 0.089
+  },
+  {
+   "month": "2023-12",
+   "priced_in": 49.8,
+   "happened": 40.4554,
+   "result": 8.4679,
+   "btc": 0.1209
+  },
+  {
+   "month": "2024-01",
+   "priced_in": 64.71,
+   "happened": 54.1586,
+   "result": 9.6911,
+   "btc": 0.007
+  },
+  {
+   "month": "2024-02",
+   "priced_in": 45.79,
+   "happened": 45.9091,
+   "result": -0.1192,
+   "btc": 0.4357
+  },
+  {
+   "month": "2024-03",
+   "priced_in": 65.54,
+   "happened": 64.8375,
+   "result": 0.6987,
+   "btc": 0.166
+  },
+  {
+   "month": "2024-04",
+   "priced_in": 76.64,
+   "happened": 59.1289,
+   "result": 15.5106,
+   "btc": -0.1488
+  },
+  {
+   "month": "2024-05",
+   "priced_in": 59.81,
+   "happened": 47.414,
+   "result": 11.1114,
+   "btc": 0.1132
+  },
+  {
+   "month": "2024-06",
+   "priced_in": 51.99,
+   "happened": 35.8154,
+   "result": 13.6586,
+   "btc": -0.0706
+  },
+  {
+   "month": "2024-07",
+   "priced_in": 45.44,
+   "happened": 50.9511,
+   "result": -5.8453,
+   "btc": 0.0296
+  },
+  {
+   "month": "2024-08",
+   "priced_in": 48.73,
+   "happened": 67.8114,
+   "result": -22.8173,
+   "btc": -0.0875
+  },
+  {
+   "month": "2024-09",
+   "priced_in": 50.48,
+   "happened": 43.6735,
+   "result": 6.3476,
+   "btc": 0.0738
+  },
+  {
+   "month": "2024-10",
+   "priced_in": 54.21,
+   "happened": 40.9084,
+   "result": 11.6697,
+   "btc": 0.11
+  },
+  {
+   "month": "2024-11",
+   "priced_in": 58.23,
+   "happened": 55.2451,
+   "result": 2.9084,
+   "btc": 0.3715
+  },
+  {
+   "month": "2024-12",
+   "priced_in": 55.17,
+   "happened": 54.9124,
+   "result": 0.257,
+   "btc": -0.0294
+  },
+  {
+   "month": "2025-01",
+   "priced_in": 60.03,
+   "happened": 54.0471,
+   "result": 5.6848,
+   "btc": 0.0946
+  },
+  {
+   "month": "2025-02",
+   "priced_in": 53.32,
+   "happened": 49.5852,
+   "result": 3.604,
+   "btc": -0.1765
+  },
+  {
+   "month": "2025-03",
+   "priced_in": 50.76,
+   "happened": 63.3332,
+   "result": -14.1304,
+   "btc": -0.0213
+  },
+  {
+   "month": "2025-04",
+   "priced_in": 51.02,
+   "happened": 52.2763,
+   "result": -1.2718,
+   "btc": 0.1408
+  },
+  {
+   "month": "2025-05",
+   "priced_in": 45.07,
+   "happened": 37.3726,
+   "result": 7.0401,
+   "btc": 0.1106
+  },
+  {
+   "month": "2025-06",
+   "priced_in": 45.88,
+   "happened": 32.4435,
+   "result": 11.4689,
+   "btc": 0.0244
+  },
+  {
+   "month": "2025-07",
+   "priced_in": 37.74,
+   "happened": 30.9659,
+   "result": 6.1661,
+   "btc": 0.0804
+  },
+  {
+   "month": "2025-08",
+   "priced_in": 36.73,
+   "happened": 32.242,
+   "result": 4.2138,
+   "btc": -0.0649
+  },
+  {
+   "month": "2025-09",
+   "priced_in": 39.62,
+   "happened": 28.0194,
+   "result": 9.9023,
+   "btc": 0.0536
+  },
+  {
+   "month": "2025-10",
+   "priced_in": 36.61,
+   "happened": 42.9901,
+   "result": -6.9361,
+   "btc": -0.0389
+  },
+  {
+   "month": "2025-11",
+   "priced_in": 43.31,
+   "happened": 50.1648,
+   "result": -7.3973,
+   "btc": -0.1756
+  },
+  {
+   "month": "2025-12",
+   "priced_in": 48.78,
+   "happened": 44.8745,
+   "result": 3.7492,
+   "btc": -0.03
+  },
+  {
+   "month": "2026-01",
+   "priced_in": 43.01,
+   "happened": 37.8881,
+   "result": 4.8169,
+   "btc": -0.1016
+  },
+  {
+   "month": "2026-02",
+   "priced_in": 47.58,
+   "happened": 65.2349,
+   "result": -20.9303,
+   "btc": -0.1494
+  },
+  {
+   "month": "2026-03",
+   "priced_in": 55.21,
+   "happened": 48.8643,
+   "result": 5.981,
+   "btc": 0.0196
+  },
+  {
+   "month": "2026-04",
+   "priced_in": 52.25,
+   "happened": 37.0624,
+   "result": 12.9803,
+   "btc": 0.1181
+  },
+  {
+   "month": "2026-05",
+   "priced_in": 38.88,
+   "happened": 30.6574,
+   "result": 7.3531,
+   "btc": -0.035
+  },
+  {
+   "month": "2026-06",
+   "priced_in": 36.4,
+   "happened": 53.7486,
+   "result": -21.4828,
+   "btc": -0.2043
+  },
+  {
+   "month": "2026-07",
+   "priced_in": 44.54,
+   "happened": 33.4477,
+   "result": 9.7111,
+   "btc": 0.0727
+  },
+  {
+   "month": "2026-08",
+   "priced_in": 35.64,
+   "happened": 37.0019,
+   "result": -1.388,
+   "btc": 0.2495
+  },
+  {
+   "month": "2026-09",
+   "priced_in": 37.63,
+   "happened": 34.8644,
+   "result": 2.664,
+   "btc": 0.0642
+  },
+  {
+   "month": "2026-10",
+   "priced_in": 35.23,
+   "happened": 32.3885,
+   "result": 2.7269,
+   "btc": -0.0722
+  }
+ ]
+}
