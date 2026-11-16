@@ -251,5 +251,6 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | script | what it does |
 |---|---|
 | `combo_binance.py` | 298 condition combos on Binance hourly history (data fetched 2026-11-16); rules in `prereg/COMBO_BINANCE_PREREG.md` |
+| `volride_binance.py` | Volume-spike ride (buy spiked coins, sell at +10%/+15%), 126 trend-rule combos on the same Binance hourly data; EXPLORE FAIL 2026-11-16; rules in `prereg/VOLRIDE_PREREG.md` |
 | `combo_screen.py` | the shared rule engine + the pump.fun version (parked) |
 | `pumpfun_recorder.py` | saves trending pump.fun coins every 5 minutes; parked until the Binance run finds something |

@@ -1,0 +1,29 @@
+
+spiked coin-hours: 1,602,185 of 9,343,093   days: 1614
+
+controls (not judged), average trade after costs:
+  exit A +10%:  every coin, no volume filter -0.68% (n=721,591)   every SPIKED coin -0.67% (n=333,989, score -11.22)
+  exit B +15%:  every coin, no volume filter -0.69% (n=721,591)   every SPIKED coin -0.70% (n=333,989, score -11.27)
+
+(rule, exit) pairs with enough trades: 126 of 126
+
+top by score:
+  up_24h + above_avg + market_up           exit A +10%  trades  98386  days 1453  avg  -0.62%  2x-cost  -1.32%  score  -9.58
+  up_24h + market_up                       exit A +10%  trades 100738  days 1455  avg  -0.62%  2x-cost  -1.32%  score  -9.59
+  up_3h + new_high + market_up             exit A +10%  trades  49529  days 1413  avg  -0.68%  2x-cost  -1.38%  score  -9.63
+  up_3h + market_up                        exit A +10%  trades  77105  days 1451  avg  -0.75%  2x-cost  -1.44%  score  -9.71
+  up_24h + above_avg + market_up           exit B +15%  trades  98386  days 1453  avg  -0.67%  2x-cost  -1.37%  score  -9.74
+  up_24h + market_up                       exit B +15%  trades 100738  days 1455  avg  -0.67%  2x-cost  -1.37%  score  -9.75
+  up_24h + new_high + market_up            exit A +10%  trades  60786  days 1423  avg  -0.68%  2x-cost  -1.38%  score  -9.83
+  up_3h + new_high + market_up             exit B +15%  trades  49529  days 1413  avg  -0.75%  2x-cost  -1.45%  score  -9.92
+  up_3h + market_up                        exit B +15%  trades  77105  days 1451  avg  -0.80%  2x-cost  -1.50%  score  -9.95
+  up_24h + new_high + market_up            exit B +15%  trades  60786  days 1423  avg  -0.74%  2x-cost  -1.44%  score -10.03
+  up_3h + steady_climb + market_up         exit A +10%  trades  60751  days 1440  avg  -0.74%  2x-cost  -1.43%  score -10.04
+  up_3h + above_avg + market_up            exit A +10%  trades  74673  days 1449  avg  -0.71%  2x-cost  -1.41%  score -10.10
+
+winner: up_24h + above_avg + market_up, exit A +10%
+  score -9.58; shuffled winners scored -7.74 typically, -6.72 at the 95% mark; chance of this by luck 1.000
+  avg trade -0.62% after costs, -1.32% at double costs
+
+EXPLORE FAIL.
+  winner by year: 2021 -0.63% (n=15880)  2022 -0.84% (n=20031)  2023 -0.42% (n=16717)  2024 -0.56% (n=26403)  2025 -0.66% (n=19355)

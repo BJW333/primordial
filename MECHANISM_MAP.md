@@ -1046,3 +1046,34 @@ Engine notes (found on fake data before the run): shuffle offsets must stay
 beyond the longest look-back; score daily TOTALS, not daily averages.
 pump.fun version (scripts/pumpfun_recorder.py, prereg/COMBO_PREREG.md): parked,
 not started -- its trigger was "only if Binance history shows an edge".
+
+## VOLRIDE (volume-spike ride), Binance hourly -- EXPLORE FAIL 2026-11-16
+
+scripts/volride_binance.py, frozen at commit bdabf03, prereg/VOLRIDE_PREREG.md
+(not hand-signed: run authorized by Blake in chat, recorded in the prereg).
+Idea (Blake): buy the coins whose volume just spiked, ride each to +10% or +15%,
+let trend conditions pick which ones.
+Ground: same data and base universe as the combo screen (582 coins, >= $1M/day,
+top-20 dropped). Spiked = 3h volume >= 2x own normal, cap 100 per hour:
+1,602,185 spiked coin-hours of 9,343,093. Trade: buy next open; sell at +10% (A)
+or +15% (B); stop on an hourly close 10% under entry; else out at 12h; 0.70%
+round trip. 7 trend conditions, every single/pair/triple = 63 rules x 2 exits =
+126, all with >= 1,000 trades on >= 250 days. Explore 2021-06 -> 2025-10.
+Controls: every coin, no volume filter -0.68% (A) / -0.69% (B), n=721,591; every
+SPIKED coin -0.67% (A) / -0.70% (B), n=333,989. A volume spike by itself adds
+nothing: both sit at minus the cost (gross ~0).
+Winner: up_24h + above_avg + market_up, exit A: 98,386 trades, -0.62% after
+costs, -1.32% at 2x costs -> FAIL. By year: 2021 -0.63, 2022 -0.84, 2023 -0.42,
+2024 -0.56, 2025 -0.66 (negative every year). Best gross edge of any rule is
+about +0.08% per trade against 0.70% of costs.
+Shuffle test (300 runs, max over all 126): real best -9.58 vs shuffled best
+-7.74 median, -6.72 at 95% -> p 1.000. When every rule loses about the cost the
+score mostly counts trades, and the real trend conditions fire more often on
+spiked hours than slid ones do, so "worse than shuffled" here means "no edge",
+not "reliably wrong".
+Exit B never beat exit A for the same rule (about 0.05% worse each time).
+Holdout 2025-11 -> 2026-10: NOT looked at, still clean.
+Not licensed by this result: a tighter/looser spike bar, other targets, stops or
+hold lengths, lower-cost reruns, flipped (fade) rules -- each is a new family.
+Engine note (found on fake data before the run): with a sparse universe, slide
+conditions along the coin's FULL history, not only among the spiked rows.

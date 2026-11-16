@@ -1,0 +1,42 @@
+{
+ "passed": false,
+ "rule": [
+  1,
+  2,
+  6
+ ],
+ "exit": "A +10%",
+ "rule_name": "up_24h + above_avg + market_up",
+ "score": -9.580942455853094,
+ "p": 1.0,
+ "mean": -0.006236172951446251,
+ "mean2x": -0.013204693197491612,
+ "trades": 98386,
+ "null95": -6.721692499836869,
+ "null_median": -7.742455710885976,
+ "cfg": {
+  "h_first": 447072,
+  "h_judge": 450696,
+  "h_hold": 489432,
+  "h_end": 498192,
+  "exits": {
+   "A +10%": 0.1,
+   "B +15%": 0.15
+  },
+  "stop": 0.1,
+  "hold_bars": 12,
+  "cost_side": 0.0035,
+  "spike_mult": 2.0,
+  "top_n": 100,
+  "min_dollar_day": 1000000,
+  "drop_top": 20,
+  "min_trades": 1000,
+  "min_days": 250,
+  "perms": 300,
+  "alpha": 0.05,
+  "final_min_trades": 100,
+  "final_min_score": 2.0,
+  "shuffle_guard": 200
+ },
+ "forced": false
+}
