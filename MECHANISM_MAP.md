@@ -1674,3 +1674,90 @@ volatility, classes equal-weighted, 2012-07 -> 2026-11-13 (crypto from 2021).
 Read: same as FLOOR_TOUCH_X -- support levels are not walls in any asset class; a break of
 resistance tends to continue a little. A weekly-break test would be a new pre-registered
 hypothesis on data not used here (years before 2012-07, or other assets).
+
+## Break-of-the-top batch, 2026-11-16 evening (Blake, 18:38 ET: "test them")
+
+Research note: claude/2026-11-16-range-break-combos.md (project). Three pre-registered
+runs, each script committed before its real run (cbf315e, acb61ef, 55c206d). No prereg
+hand-signed. All three FAIL.
+
+### BREAK_COINS (the rule on the largest coins after BTC / ETH; plain, no-push, quiet, minus-Bitcoin) -- FAIL x4
+scripts/break_coins.py, prereg/BREAK_COINS_PREREG.md, logs/break_coins.txt. Each UTC day
+the 10 most-traded Binance coins after BTC and ETH (93 coins over time); expected move =
+30-day standard deviation x 1.13; buy the CLOSE of the first hour whose high is over
+yesterday's close x (1 + expected move); sell at midnight UTC; 10 bp a side;
+2021-03 -> 2026-10. Never run through this rule before.
+| row | trades | bp/trade before costs (t, daily totals) | 2021-23 / 2024-26 Sharpe | blend | luck share |
+|---|---|---|---|---|---|
+| PLAIN | 3,995 | +24.0 (+2.0) | -0.18 / -0.43 | 0.97 | 0.000 |
+| NO_PUSH (taker-buy share of the breaking hour <= 50%) | 777 | +1.8 (+0.1) | -0.50 / -0.99 | 0.69 | 0.967 |
+| QUIET (7-day volatility <= 0.75 x 30-day) | 1,107 | +29.4 (+1.5) | -0.53 / 0.47 | 0.97 | 0.203 |
+| MINUS_BTC (Bitcoin short against it, 20 bp a side) | 3,995 | +6.9 (+0.8) | -1.79 / -1.21 | -0.31 | 0.197 |
+| info PLAIN filled at the level | 3,995 | +29.0 | 0.12 / -0.17 | 1.19 | |
+| info PUSH (the trades NO_PUSH drops) | 3,218 | +29.4 (+2.3) | -0.02 / 0.04 | 1.08 | |
+All four fail; no EFFECT confirmed. 2026 was -23% (PLAIN, at 10% volatility).
+Read: (1) PLAIN's +24 bp is real against being long these coins on random days (their
+random books lose: median Sharpe -1.20) but it is the size of the 20 bp round trip.
+(2) With Bitcoin sold against it, +6.9 bp: the continuation is mostly the whole market
+moving, not the coin. That is why RANGE_BREAK moves with Bitcoin, and why a
+market-neutral version has nothing in it. (3) NO_PUSH is the wrong way round at this
+horizon: breaks WITH aggressive buying made +29, without +2. The minutes-scale study
+does not carry to hours. (4) QUIET does nothing (+29 vs +22 for the rest).
+By coin (bp): SOL +30, BNB +24, XRP +62, DOGE +19, ADA +6, SUI +55, PEPE +30, MATIC +52,
+TRX -2, SHIB -34, AVAX -54.
+Data-handling flaw found after the run, not rerun: a day with fewer than 23 hourly bars
+blanks the daily close, which switches the rule off for the next 30 days. Four such days
+in 2021 removed about 130 days of that year for every coin (2021 has 350 breaks against
+675-814 in later years). No bias in direction; fewer 2021 trades. Fixed in
+range_break_futures before its run.
+Not licensed: other thresholds, list sizes, exits, flipping NO_PUSH to "push only".
+
+### RANGE_BREAK_FUT (RANGE_BREAK at futures fees and hours, cautious entry) -- FAIL
+scripts/range_break_futures.py, prereg/RANGE_BREAK_FUT_PREREG.md,
+logs/range_break_futures.txt. Seen data (same coins and years as RANGE_BREAK): an
+implementation estimate, not new evidence. Binance spot hourly bars for BTC / ETH cut
+into CME sessions (6pm -> 5pm New York, Monday-Friday); buy the close of the breaking
+hour, sell at the session close; 5 bp a side.
+| row | trades e / r | bp before costs | early / recent Sharpe | blend |
+|---|---|---|---|---|
+| BREAK (judged) | 374 / 532 | +25.8 (t +2.2) | 0.99 / 0.40 | 1.38 |
+| BTC alone | 197 / 270 | +27.8 | 0.92 / 0.71 | 1.50 |
+| ETH alone | 177 / 262 | +23.7 | 0.72 / 0.03 | 1.11 |
+| filled at the level | 386 / 546 | +31.5 | 1.08 / 0.64 | 1.52 |
+| 2 bp a side | | | 1.13 / 0.61 | 1.50 |
+| 10 bp a side | | | 0.76 / 0.05 | 1.16 |
+| all 7 days | 658 / 775 | +24.9 | 1.07 / 0.51 | 1.43 |
+Fails leg 3 (recent 0.40, need 0.7) and leg 4 (blend 1.38); luck share 0.000; 2x costs
++0.35. Recent window: +3.7% a year at 10% volatility, +18.4 bp a trade. Goal measures:
+ratio 0.39, Bitcoin correlation 0.32. By year: 2018 -3.2, 2019 +13.3, 2020 +27.8, 2021
++3.6, 2022 -8.0, 2023 +10.7, 2024 +6.0, 2025 -5.1, 2026 +14.8. Yahoo's real futures
+daily bars, filled at the level, agree on size (BTC +25.9 bp, ETH +23.7).
+Read: lower fees do not rescue it. Even at 2 bp a side the recent Sharpe is 0.61. What
+RANGE_BREAK's pass rested on was the fill at the level (+6 bp), the weekends, 2017, and
+a seen window starting in March 2021 (a strong year); with the cautious entry on
+weekday sessions the last five years are 0.40. RANGE_BREAK stays a pass on its own
+pre-stated terms and is downgraded in practice: small, Bitcoin-linked, not improved by
+a cheaper venue. First draft of the script used a mismatched fake-data generator (14
+false passes of 20 on noise) and Yahoo bars with unclear hours; both replaced before
+any real return.
+
+### BREAK_X (buy the break of the top in 18 stock, bond, metal and oil funds and stocks) -- FAIL x2, effect real before 2012
+scripts/break_x.py, prereg/BREAK_X_PREREG.md, logs/break_x.txt. Yahoo adjusted daily
+bars 1999 -> 2026-11-13, range from 30-day actual movement x 1.13, buy-stop filled at
+the level, sold at the close, 1-2 bp a side + 1 bp slippage. UNSEEN 2000-01 -> 2012-06;
+SEEN 2012-07 on.
+| row | trades u / s | bp before costs | unseen / seen Sharpe | blend | last five years |
+|---|---|---|---|---|---|
+| BOOK (6 classes) | 8,697 / 11,448 | +7.5 (t +5.0) | 0.97 / -0.10 | 0.66 | Sharpe -0.50, +1.3 bp |
+| NONSTOCK (metals, oil, bonds) | 1,602 / 2,947 | +7.4 (t +3.5) | 0.63 / -0.11 | 0.80 | Sharpe -0.45, +1.8 bp |
+Both fail leg 3, leg 4 and 2x costs. EFFECT on unseen years CONFIRMED for both (+12.5 bp
+t +4.7; +11.3 bp t +3.0), luck share 0.000.
+BOOK by period, bp before costs: 2000-04 +15.3, 2004-08 +9.4, 2008-12 +13.9, 2012-17
++7.6, 2017-21 +2.9, 2021-26 +1.3. Per asset the unseen window is positive in 17 of 18
+(IWM +20, EEM +31, FXI +23, AAPL +21, GOOG +20, USO +19); in the last five years the
+largest is GLD +8.2 (t 2.0) and most are within 4 bp of zero.
+Read: breaks of the day's expected range used to continue in every asset class and the
+effect has been competed away, steadily, over twenty years. Crypto is the same effect
+at an earlier stage of the same decline (+103 bp to 2021, +39 after, +18 to +26 on the
+cautious weekday version). The fill at the level flatters all of these by a few bp.
+Not licensed: promoting GLD or any asset, other widths or look-backs.
