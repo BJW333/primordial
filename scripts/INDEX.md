@@ -84,6 +84,9 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `archive/late_trend.py` | S&P last-half-hour trend, only when VIX is above its 1-year median; FAIL (+0.5 bp per trade before costs) |
 | `archive/play_orb.py` | opening-range breakout on the day's 20 busiest stocks (Zarattini-Barbon-Aziz), long-only judged; FAIL (0.93 / 0.71 but blend 1.39, negative at 6 bp slippage and under the strict entry-bar rule); data in `data/play_orb` (640 MB) |
 | `archive/futures_mr_orb.py --daily` | FLY (2s5s10s Treasury curve snap-back) finally run: FAIL (0.15 / 0.43) |
+| `archive/insider_micro.py` | insider buys in stocks too small for funds ($200k-$5M traded a day), 30-day hold; FAIL (0.31 / -0.20; +0.3% vs IWM before a 3% cost); insider buying now closed in every size |
+| `archive/fade_puts.py` | hype-fade with 6-month puts at model prices (stage 1); FAIL (puts lose even priced at the stock's own volatility; break-even multiple 0.78) |
+| `archive/play_orb_tick.py` | the opening breakout, long+short, re-judged on tick data (4,424 trade-by-trade minutes in `data/play_orb/ticks`); FAIL (78% of doubtful entries survive, but measured stop-order slippage is 3-11 bp in and 2-8 bp out against 7 bp of profit) |
 
 ## FX (closed 2026-11-15, 0 of 14 pass)
 

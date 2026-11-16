@@ -1624,3 +1624,32 @@ level computed with a slightly different volatility estimate from the rule's mak
 noise history pass (range_break: +60 bp on noise) -- generator and rule must share the
 estimate exactly; (2) a hedge measured from the START of the fill hour counts the
 market's fall before the fill (+22 bp on noise).
+
+## 2026-11-16 -- Round 3, second batch: insider (small stocks), fade with puts, breakout on ticks -- all FAIL (closed)
+Each frozen in a commit before its real run (13cd1ed, 26b2039, c3bbd02); controls failed correctly.
+- INSIDER_MICRO (scripts/archive/insider_micro.py, kill-only): officer/director purchases >= $25k,
+  stocks trading $200k-$5M a day, buy the day after the filing, hold 30 days, 1.5% a side.
+  11,450 events, 2,276 trades. Sharpe 0.31 / -0.20, blend 0.88. Drift vs IWM over 30 days before
+  costs: +0.3% (t 1.1) and +0.4% (t 1.4), medians negative; "price already up 10%" split no better.
+  Beats random small stocks (-13%/yr) but nowhere near its costs. With the 2026-10-25 FAILs
+  (clusters in liquid stocks, insider dip-buys in S&P names) insider buying is closed in every size.
+  Only 52% of insider rows have a price history here (delisted names missing), which flatters it.
+- FADE_PUTS stage 1 (scripts/archive/fade_puts.py): the 1,002 validated fade entries, 6-month
+  at-the-money puts at Black-Scholes prices, volatility = M x the stock's 63-day volatility, 5%
+  spread. M = 1.25 (judged): Sharpe -0.88 / -0.78, $0.63 back per $1. M = 1.0: $0.78 back.
+  Break-even M = 0.78 (random liquid stocks: 0.68). 50% finish in the money vs 43% for random
+  stocks: the fade is real, but a relative drift of this size does not pay for an option. Second
+  FAIL for "options on a drift edge" (deep_state was the first). No QuantConnect stage.
+- PLAY_ORB_TICK (scripts/archive/play_orb_tick.py): long+short opening breakout, Alpaca SIP trades.
+  (a) Of 2,657 doubtful entries, 577 (22%) were really stopped after the fill, 1,965 survived,
+  115 could not be matched (counted as stopped). (b) Slippage measured on 1,000 random breakouts:
+  worst price in the second after the trigger: entry +11.1 bp, stop exit +7.9 bp; average price in
+  that second: +3.4 / +2.2 bp. Profit before slippage, tick-resolved: +7.4 bp a trade (Sharpe 2.29,
+  commission only), 86% of trades exit at the stop. Judged (worst-price fills): -10.6 bp a trade,
+  Sharpe -2.66 / -3.84. Info, average-price fills: +2.0 bp, Sharpe 1.04 / 0.08, blend 1.41 -- fails
+  the recent leg and the blend even then. Size: a pick trades $12.5M in its first five minutes; a
+  20% position is 16% of that on a $10M account. FAIL -> closed.
+  Process note: the first tick download dropped NYSE-listed trades (their regular-trade condition
+  code is a blank); found and fixed before any result was computed (cd11081); rules unchanged.
+Not licensed: choosing a fill definition between "average" and "worst" after the fact; limit-order
+or delayed-entry variants are new ideas owing their own registration.

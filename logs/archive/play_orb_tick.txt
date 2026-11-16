@@ -1,0 +1,29 @@
+  41,376 breakouts; 2,657 doubtful entries; 1,000 sampled for slippage; tick minutes on disk 4,424/4,424 (4,421 matched their bar)
+  doubtful entries: 2,657 -> really stopped 577 (22%), alive 1,965, not matched to ticks (counted as stopped) 115
+  measured slippage, worst price in the next second: entry +11.1 bp (median +6.7, n 956); stop exit +7.9 bp (median +4.4, n 848)
+  measured slippage, average price in the next second: entry +3.4 bp (median +2.8, n 956); stop exit +2.2 bp (median +1.3, n 848)
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  win  bp/trade net
+  LONG+SHORT (judged)|  -53.5% -2.66 |  -64.2% -3.84 |  -58.9% -3.25  -100% | -0.03 -1.04  -3.9% |  41376   14%  -10.6  
+  L+S 2x slippage  |  -89.1% -7.85 |  -91.6% -9.32 |  -90.3% -8.64  -100% | -0.01 -4.79 -14.8% |  41376   13%  -28.5  
+  L+S average fills|  +28.2%  1.04 |   -1.2%  0.08 |  +13.2%  0.60   -53% | -0.04  1.41  +4.5% |  41376   14%   +2.0  (info)
+  LONG only        |  -33.4% -1.72 |  -44.2% -3.02 |  -38.3% -2.30   -99% | +0.30 -0.61  -4.8% |  21003   14%  -11.4  (info)
+  SHORT only       |  -30.4% -1.86 |  -36.0% -2.17 |  -33.5% -2.08   -99% | -0.32 -0.38  +0.7% |  20373   14%   -9.7  (info)
+  ctl RANDOM_TIME  |  -62.9% -7.26 |  -61.7% -6.81 |  -62.0% -7.13  -100% | +0.22 -3.82  -8.2% | 
+
+  by year, %:   LONG+SHORT
+    2016        -48.5
+    2017        -55.9
+    2018        -45.8
+    2019        -60.6
+    2020        -58.5
+    2021        -53.7
+    2022        -37.9
+    2023        -76.3
+    2024        -66.6
+    2025        -60.1
+    2026        -41.0
+  worst months: 2020-04 -28.1%, 2020-12 -19.5%, 2023-01 -18.6%, 2023-05 -18.6% | months down: 88%
+  size: a pick trades $12.5M in its first 5 minutes (median); a 20% position is 2% of that on a $1M account and 16% on $10M
+
+  pass = LONG+SHORT Sharpe >= 0.5 (2017-02 -> 2021-10) AND >= 0.7 (2021-11 -> 2026-05) AND blend with CHIMERA > 1.42 AND whole Sharpe > 0 at twice the measured slippage
+  VERDICT: LONG+SHORT FAIL -> closed | control RANDOM_TIME fails (good)
