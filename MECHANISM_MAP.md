@@ -1830,3 +1830,35 @@ Plain-English overview of everything: docs/RESEARCH_SUMMARY.md.
   worse than holding); GAPSTEP PASS, weak, SHELVED -> docs/NIGHT_GAPSTEP.md.
 - mine_seismic stage 1: blast counts vs mine output, median yearly correlation +0.06 (coal),
   +0.10 (quarries). FAIL.
+
+## EXPECTED-RANGE IDEA -- CLOSED 2026-11-16 (Blake, 18:53 ET: "if u think close it then we will")
+
+Closed as a line of research on Claude's recommendation and Blake's decision. Eight
+pre-registered runs in one day; scripts stay in scripts/ under their own INDEX heading.
+| run | what | verdict |
+|---|---|---|
+| FLOOR_TOUCH | buy the S&P at the bottom of the option-implied daily range; quiet-volume and dip-count rows | FAIL x4 |
+| FLOOR_TOUCH_X | the same on 19 assets in 7 classes | FAIL x2 |
+| GAMMA_GATE | only on days market makers are positioned against moves (free estimate) | FAIL, gate does not sort |
+| ALONE_TOUCH | only when a stock falls while the market holds up | FAIL |
+| RANGE_BREAK | BTC / ETH: buy a break of the top instead | PASS on the bar, goal fit NO |
+| BREAK_COINS | that rule on 10 other large coins; order-flow, quiet-week, Bitcoin-hedged rows | FAIL x4 |
+| RANGE_BREAK_FUT | that rule at futures hours and fees, cautious entry | FAIL |
+| BREAK_X | that rule on 18 funds and stocks, 2000-2026 | FAIL x2; real before 2012 |
+What is settled:
+1. The edge of the day's expected range is not a wall in any market, with or without a
+   positioning gate or a market-state filter.
+2. A break of the top used to continue everywhere (+15 bp a trade in the early 2000s,
+   Sharpe 0.97 before 2012) and has been competed away (+1 bp over the last five years).
+3. In crypto the same effect is still visible (+18 to +26 bp a trade on a tradable
+   version since 2021), about the size of its fees, and it is the whole market moving:
+   +7 bp with Bitcoin hedged out. It cannot be made independent of Bitcoin.
+4. RANGE_BREAK's pass stands on its pre-stated terms and is not a candidate: it rested on
+   a fill at the level, weekends, 2017 and a seen window that began in March 2021.
+Not tested, and the only way back in: market-maker positioning in Bitcoin options from
+real Deribit history (paid), as a new pre-registered test. Prior: low.
+Do not re-propose: other range widths, look-backs, exits, stops, time-of-day or
+volume filters, other coins, cheaper venues, hedged versions of the same trade.
+Carry-forward for the next search: price-pattern trades on liquid markets keep turning
+out real-but-competed-away (this, noise band, opening range, dip counts). Look for
+edges that exist because someone is forced or paid to be on the other side.

@@ -273,6 +273,11 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `breakout_report.py` | Five-year report on the breakout row (2021-11 .. 2026-10), opens the held-back year: FAIL (Sharpe 0.45 < 0.7); five years +18%/yr, Sharpe 0.69, -36%; trades, drops, costs, neighbouring settings; rules in `prereg/BREAKOUT_5Y_PREREG.md` |
 | `breakout_improve.py` | Six changes to make the breakout steadier (volatility sizing, Bitcoin trend filter, book volatility target, six-setting ensemble, top-5 list, all four together) on 2021-26 and 2018-20; none passes, none meets the 17% / 10% goal; rules in `prereg/BREAKOUT_IMPROVE_PREREG.md` |
 | `btc_insure_stage1.py` | Bitcoin option-insurance screen: Deribit volatility index vs what Bitcoin then did, monthly 2021-04 .. 2026-10; premium real (+6.7 points, sellers won 73% of months) but shrinking every year and crash-exposed; FAIL 2026-11-16; rules in `prereg/BTC_INSURE_PREREG.md` |
+
+## Expected-range idea (closed 2026-11-16, Blake's decision -- see MECHANISM_MAP.md close-out)
+
+| script | what it does |
+|---|---|
 | `floor_touch.py` | Blake's expected-range idea, stage 1: buy SPY at the bottom of the day's VIX-implied range, hold to the close; quiet-volume and dip-count rows; all four rows FAIL 2026-11-16 (-3 to -5 bp per trade before costs); rules in `prereg/FLOOR_TOUCH_PREREG.md` |
 | `floor_touch_x.py` | the same expected-range idea on 19 assets in 7 classes (stock indexes, foreign stocks, big stocks, metals, oil, bonds, crypto), each with its own option volatility index, daily bars, limit order at the floor; both judged rows FAIL 2026-11-16 (+0.8 bp per trade before costs on 10,056 trades); rules in `prereg/FLOOR_TOUCH_X_PREREG.md` |
 | `range_break_crypto.py` | alteration C of the expected-range idea: buy BTC / ETH on a break of the TOP of the day's expected range, sell at the UTC close; PASSES the house bar 2026-11-16 (unseen 2017-2021 Sharpe 2.05, seen 0.75, blend 1.79) but fails goal fit (Bitcoin correlation 0.41, ratio 1.16) and is flat at 20 bp a side since 2021; rules in `prereg/RANGE_BREAK_PREREG.md` |
