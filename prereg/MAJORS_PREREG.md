@@ -79,7 +79,7 @@ NOT hand-signed. Blake proposed the idea in chat on 2026-11-16 at 15:43 ET
 ("what if we applied that idea to crypto"); he did not explicitly say to run it.
 Design, thresholds and verdict rules were set by Claude without his review.
 
-Code frozen before the run (sha256, first 16): majors_screen.py
-e4e2ce5d72a585f5, combo_binance.py ecc6964187457c70.
+Code frozen before the re-run (sha256, first 16): majors_screen.py
+e4e2ce5d72a585f5, combo_binance.py ecc6964187457c70. (First, voided run: commit c55e55b.)
 
 Signed: ______________________   Date: ____________
