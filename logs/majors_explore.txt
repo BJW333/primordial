@@ -1,0 +1,16 @@
+
+coins ever in the top 10: 107   days: 1614
+
+HOLD (not judged): -10.7% a year, Sharpe +0.26, worst drop -90%
+
+row              a year  Sharpe  worst  invested  1st half  2nd half  Sharpe@2x  Sharpe@0.35%  vs HOLD same size
+grid_no_stop      -0.2%  +0.23   -70%      31%    -45.8%    +83.2%     +0.12       -0.06     +11.6%
+grid_stop        -22.2%  -1.40   -69%      13%    -40.4%    -44.6%     -1.65       -2.02     -62.0%
+grid_stop_up     -11.2%  -1.02   -44%       7%    -21.0%    -25.2%     -1.23       -1.54     -38.2%
+breakout         +35.1%  +1.05   -36%      35%    +36.5%   +176.8%     +1.01       +0.94    +291.8%
+above_avg        +16.3%  +0.56   -66%      55%    -28.2%   +171.7%     +0.50       +0.43    +116.9%
+
+winner: breakout  Sharpe +1.05
+  shuffled winners scored +0.68 typically, +1.30 at the 95% mark; chance of this by luck 0.184
+
+EXPLORE FAIL.

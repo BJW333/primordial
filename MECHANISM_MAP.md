@@ -1126,3 +1126,42 @@ shorted) that is not in data/binance_1h.
 Engine note: this family uses a whole-market time shift (all coins moved by one
 common offset) instead of per-coin sliding, so signals keep their clustering.
 False-alarm rate on fake noise 5/200 at the 5% bar.
+
+## MAJORS (video grid vs trend ride on the 10 biggest coins) -- EXPLORE FAIL 2026-11-16
+
+scripts/majors_screen.py, result of record from commit 2f6e3b0,
+prereg/MAJORS_PREREG.md (not hand-signed; Blake proposed the idea in chat, did
+not explicitly say run it). Idea: apply the TikTok grid-bot video to BTC / ETH /
+SOL etc.; tested next to the trend ride the research sweep pointed to.
+Ground: data/binance_1h, each day the 10 most-traded USDT coins (107 coins ever
+in it), 10 equal slots, long only, decisions at closes traded one hour later,
+0.10% a side. Explore 2021-06 -> 2025-10 (1,614 days).
+HOLD (own every top-10 coin): -10.7% a year, Sharpe +0.26, worst drop -90%.
+Rows (a year / Sharpe / worst drop / avg invested / 1st half / 2nd half / Sharpe at 2x cost):
+  grid_no_stop    -0.2% / +0.23 / -70% / 31% / -45.8% / +83.2% / +0.12
+  grid_stop      -22.2% / -1.40 / -69% / 13% / -40.4% / -44.6% / -1.65
+  grid_stop_up   -11.2% / -1.02 / -44% /  7% / -21.0% / -25.2% / -1.23
+  breakout       +35.1% / +1.05 / -36% / 35% / +36.5% / +176.8% / +1.01   <- winner
+  above_avg      +16.3% / +0.56 / -66% / 55% / -28.2% / +171.7% / +0.50
+Shuffle test (200 runs; hourly moves re-dealt in a common random order with
+each coin's volatility path kept; best of 5): shuffled best +0.68 median, +1.30
+at 95%, 36 of 200 at or above +1.05 -> p 0.184. FAIL on the luck leg only;
+breakout met the other three (Sharpe >= 0.7, both halves up, positive at 2x).
+Read: (1) the grid fails on big coins in all three forms -- same answer as
+HYDRAGRID's backtest (Jul 2026) and fx_grid (2026-11-15); stops and the
+200-day lockout make it worse, not better. Grid family closed on crypto.
+(2) breakout (20-day high in, 10-day low out) is the best row of the day and
+beat holding the same coins by a wide margin, but 4.4 years cannot tell a
+Sharpe-1 trend rule from luck: on patternless re-deals of the same moves the
+best of five rows reaches +1.05 about one time in five. Not proven, not dead.
+Holdout 2025-11 -> 2026-10: NOT looked at.
+Process faults, recorded: (a) first run voided -- LUNAUSDT was delisted at
+$0.00005 on 2022-05-13 and a different token relisted under the same ticker 438
+hours later at $8.56; the hole was filled and grid_no_stop was credited a
+171,000x jump (+635% a year). Fix: a hole > 24h ends the coin. The four other
+rows had been seen before the fix and did not change. (b) commit 3fb5d1a claims
+the fix but carried the old script (copy to the Mac had not landed); its run
+repeated the void table; corrected in 2f6e3b0.
+Not licensed: other look-backs, exits, top-N, sizing, short side, promoting
+above_avg. Licensed as a NEW pre-registered confirmation, rules unchanged: the
+frozen breakout row on data not yet fetched or seen (Binance 2017-08 -> 2020-12).
