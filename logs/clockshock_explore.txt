@@ -1,0 +1,14 @@
+
+coins ever in the top 10: 107   days: 1614
+
+row           trades   a year  Sharpe  worst  1st half  2nd half  Sharpe before costs  Sharpe@2x  Sharpe 1h late
+late_us        21088   -45.3%  -2.32   -93%    -83.7%    -57.4%               +0.64     -5.27          -2.32
+us_hours       15062   -47.6%  -1.31   -95%    -82.8%    -66.6%               -0.08     -2.53          -1.31
+rebound_6h      1430    -4.1%  -0.22   -23%     -4.7%    -12.6%               +0.14     -0.58          -0.34
+rebound_24h     1268    -7.8%  -0.19   -56%    -38.3%    +13.1%               -0.02     -0.37          -0.26
+rebound_mkt      761    +1.9%  +0.20   -52%    -33.0%    +62.4%               +0.32     +0.09          +0.18
+
+winner: rebound_mkt  Sharpe +0.20
+  shuffled winners scored +0.16 typically, +0.90 at the 95% mark; chance of this by luck 0.433
+
+EXPLORE FAIL.

@@ -1165,3 +1165,33 @@ repeated the void table; corrected in 2f6e3b0.
 Not licensed: other look-backs, exits, top-N, sizing, short side, promoting
 above_avg. Licensed as a NEW pre-registered confirmation, rules unchanged: the
 frozen breakout row on data not yet fetched or seen (Binance 2017-08 -> 2020-12).
+
+## CLOCKSHOCK (time-of-day and crash-rebound on the 10 biggest coins) -- EXPLORE FAIL 2026-11-16
+
+scripts/clockshock_screen.py, frozen at commit 9531125, prereg/CLOCKSHOCK_PREREG.md
+(not hand-signed; Blake stated the goal "a higher frequency structural strategy
+in crypto", did not ask for this specific test). Same data, universe, slots,
+costs (0.10% a side) and shuffle test as MAJORS. Explore 2021-06 -> 2025-10.
+Rows (trades over the whole file / a year / Sharpe / before-cost Sharpe / Sharpe at 2x / 1h late):
+  late_us      hold 21:00-23:00 UTC daily      21,088 / -45.3% / -2.32 / +0.64 / -5.27 / n.a.
+  us_hours     hold 15:00-21:00 UTC Mon-Fri    15,062 / -47.6% / -1.31 / -0.08 / -2.53 / n.a.
+  rebound_6h   buy a crash hour, hold 6h        1,430 /  -4.1% / -0.22 / +0.14 / -0.58 / -0.34
+  rebound_24h  hold 24h                         1,268 /  -7.8% / -0.19 / -0.02 / -0.37 / -0.26
+  rebound_mkt  24h, only if BTC crashed too       761 /  +1.9% / +0.20 / +0.32 / +0.09 / +0.18   <- winner
+(crash hour = down >= 2% and >= 4x the coin's usual hourly move)
+Shuffle test: see logs/clockshock_explore.txt for the luck number; FAIL on
+Sharpe (0.20 < 0.7) and on the first half (-33.0%) regardless.
+Read: (1) the 21:00-23:00 UTC effect is still there before costs (Sharpe +0.64
+on the top-10 basket) but it is a few hundredths of a percent an hour against
+0.20% a day of costs: only someone trading at ~zero cost, or already trading at
+that time for another reason, can use it. (2) US stock-market hours: nothing,
+even before costs. (3) Buying crash hours on big coins earns about zero before
+costs; the market-wide version is slightly positive, lost a third in the first
+half (2022 crashes kept going) and made it back after. No rebound edge at an
+hourly close. Same answer as the washout row in VOLRIDE2 and the grid rows in
+MAJORS: dips on Binance-listed coins are not reliably bought back within a day.
+Holdout 2025-11 -> 2026-10: NOT looked at.
+Note: the trades column counts the whole file (2021-01 -> 2026-10), not only
+the explore window; no holdout return was computed or printed.
+Not licensed: other hours or weekdays, other crash sizes / holds, a zero-cost
+rerun of late_us, a short version.
