@@ -27,8 +27,8 @@ Control (must NOT pass): RANDOM -- every slice is randomly sold or bought, hairc
 Info rows: each leg alone; STOCK (VIX / SPY) for comparison; premium table; by-year table.
 
 Run (repo root):
-    python3.10 scripts/insure_screen.py --smoke
-    python3.10 scripts/insure_screen.py | tee logs/insure_screen.txt
+    python3.10 scripts/archive/insure_screen.py --smoke
+    python3.10 scripts/archive/insure_screen.py | tee logs/archive/insure_screen.txt
 """
 import argparse
 import os
@@ -42,8 +42,8 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(HERE, "archive"))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import fx_screen as fx  # noqa: E402  (windows, CHIM table)
 import structural_screen as ss  # noqa: E402  (stats helpers)
 

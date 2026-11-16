@@ -76,6 +76,15 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `archive/night_screen.py` | the NIGHT idea on cheap, liquid funds: a STOCK version and a COMMODITY version. |
 | `archive/structural_screen.py` | four STRUCTURAL ideas from the 2026-11-15 list that can be tested on data |
 
+## Second-strategy search, round 3 (2026-11-16, all four FAIL -- see MECHANISM_MAP.md)
+
+| script | what it does |
+|---|---|
+| `archive/insure_screen.py` | INSURE stage 1: selling option insurance on oil / gold / long bonds / silver (CBOE volatility indexes vs the moves that followed); FAIL (BOOK 0.14 / 0.65, blend 1.03) |
+| `archive/late_trend.py` | S&P last-half-hour trend, only when VIX is above its 1-year median; FAIL (+0.5 bp per trade before costs) |
+| `archive/play_orb.py` | opening-range breakout on the day's 20 busiest stocks (Zarattini-Barbon-Aziz), long-only judged; FAIL (0.93 / 0.71 but blend 1.39, negative at 6 bp slippage and under the strict entry-bar rule); data in `data/play_orb` (640 MB) |
+| `archive/futures_mr_orb.py --daily` | FLY (2s5s10s Treasury curve snap-back) finally run: FAIL (0.15 / 0.43) |
+
 ## FX (closed 2026-11-15, 0 of 14 pass)
 
 | script | what it does |

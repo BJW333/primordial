@@ -29,8 +29,8 @@ Data: SPY 1-minute bars already cached in data/minute (Alpaca SIP, raw prices), 
       VIX daily closes from CBOE.
 
 Run (repo root):
-    python3.10 scripts/late_trend.py --smoke
-    python3.10 scripts/late_trend.py | tee logs/late_trend.txt
+    python3.10 scripts/archive/late_trend.py --smoke
+    python3.10 scripts/archive/late_trend.py | tee logs/archive/late_trend.txt
 """
 import argparse
 import glob
@@ -43,9 +43,9 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
+ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
-sys.path.insert(0, os.path.join(HERE, "archive"))
+sys.path.insert(0, HERE)
 import fx_screen as fx  # noqa: E402
 import structural_screen as ss  # noqa: E402
 import insure_screen as ins  # noqa: E402  (CBOE loader)

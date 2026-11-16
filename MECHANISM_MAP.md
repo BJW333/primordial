@@ -1327,3 +1327,30 @@ this one return stream cannot get there (same lesson as the CHIMERA drawdown
 work). Both periods are now spent for these changes.
 Not licensed: lowering the margin; mixing the best parts of this table into a
 new variant and calling it tested.
+
+## 2026-11-16 -- Second-strategy search round 3: four ideas, four FAIL (closed)
+All pre-registered in the script docstrings and committed before their real runs (2a53d38, 80f25d6,
+ba1eaff); controls failed correctly; smokes (noise fails, planted passes) verified. Bar unless
+noted: Sharpe >= 0.5 early window, >= 0.7 from 2021-11, blend with CHIMERA > 1.42, > 0 at 2x costs.
+- FLY (2s5s10s Treasury curve snap-back; scripts/archive/futures_mr_orb.py --daily, registered
+  2026-11-04, first real run): 0.15 / 0.43, blend 1.26. FAIL.
+- INSURE stage 1 (scripts/archive/insure_screen.py): selling 21-day variance on oil (OVX/USO), gold
+  (GVZ/GLD), long bonds (VXTLT/TLT), silver (VXSLV/SLV), 1 vol-point haircut. Insurance IS dear on
+  73-80% of days (oil 41.8 implied vs 36.7 realised) but BOOK = 0.14 / 0.65, blend 1.03, negative
+  at a 2-point haircut; -35% in March 2020, -19% on 2013-04-15 (gold crash); loses in CHIMERA's bad
+  months (-2.5%). No leg passes alone. FAIL -> no QuantConnect stage.
+- LATE_TREND (scripts/archive/late_trend.py): SPY 3:30pm -> close in the direction of the day's
+  move, only when yesterday's VIX > its 252-day median; 2016-2026, ES costs. +0.46 bp per trade
+  before costs (t 0.4), Sharpe -0.39 / -0.30. Every-day version +0.02 bp. FAIL (kill-only run) ->
+  no 2004-2015 test.
+- PLAY_ORB (scripts/archive/play_orb.py; Zarattini-Barbon-Aziz opening breakout on the 20 highest
+  relative-volume stocks; 51,820 picks, 2016-02 -> 2026-05, Alpaca SIP). Judged row LONG, 3 bp
+  slippage: 0.93 / 0.71 (both window legs pass) but blend 1.39, Sharpe -0.31 at 6 bp, -4.11 under
+  the strict entry-bar rule. FAIL on three legs. The paper replicates at its own costs (long+short,
+  commission only: Sharpe 3.20 vs 2.81 claimed; 2.92 after publication), so the result is a cost
+  and fill question: 12 bp per trade before costs, break-even slippage ~5 bp a side, and the whole
+  edge sits in the 6% of trades whose entry minute touched the stop before closing above it
+  (+272 bp each if kept, -36 bp if counted as stopped) -- 1-minute bars cannot say which.
+Not licensed: picking a slippage or entry-bar rule after the fact; promoting the long+short info
+row; promoting a single INSURE leg. A tick-data version of PLAY_ORB (long+short) would be a new
+pre-registered test.

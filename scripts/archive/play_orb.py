@@ -33,9 +33,9 @@ Data: Alpaca SIP (raw prices): daily bars, first 5-minute bars, 1-minute bars fo
   Symbols come from data/us_universe (5,618 active + 930 delisted names; reused tickers skipped).
 
 Run (repo root; needs ALPACA_API_KEY / ALPACA_SECRET_KEY for the fetch only):
-    python3.10 scripts/play_orb.py --smoke
-    python3.10 scripts/play_orb.py fetch          # resumable; ~35 minutes at Alpaca's free rate limit
-    python3.10 scripts/play_orb.py | tee logs/play_orb.txt
+    python3.10 scripts/archive/play_orb.py --smoke
+    python3.10 scripts/archive/play_orb.py fetch          # resumable; ~35 minutes at Alpaca's free rate limit
+    python3.10 scripts/archive/play_orb.py | tee logs/archive/play_orb.txt
 """
 import argparse
 import glob
@@ -52,8 +52,8 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(HERE, "archive"))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
 import structural_screen as ss  # noqa: E402
 
 DIR = os.path.join(ROOT, "data", "play_orb")

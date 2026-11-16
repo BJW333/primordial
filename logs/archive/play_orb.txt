@@ -1,0 +1,28 @@
+  2,591 days 2016-02-09 -> 2026-05-29; 51,820 picks (20.0 a day, median relative volume 4.2); 41,376 breakouts (51% of setups long)
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  win  bp/trade net
+  LONG (judged)    |  +20.2%  0.93 |  +13.7%  0.71 |  +17.1%  0.84   -28% | +0.32  1.39  -0.1% |  21003   15%   +4.3  
+  LONG 6bp slip    |   -5.9% -0.17 |  -11.0% -0.45 |   -8.4% -0.31   -68% | +0.31  0.68  -2.0% |  21003   14%   -1.7  
+  LONG strict      |  -45.3% -3.46 |  -53.2% -5.43 |  -47.5% -4.11  -100% | -0.05 -2.46  -4.8% |  21003   10%  -15.5  
+  LONG paper costs |  +53.6%  2.02 |  +45.3%  1.87 |  +49.5%  1.99   -16% | +0.32  2.08  +1.9% |  21003   15%  +10.3  (info)
+  LONG+SHORT       |  +54.5%  1.71 |  +33.2%  1.17 |  +42.2%  1.43   -37% | +0.01  1.89  +5.7% |  41376   15%   +4.8  (info: the paper's strategy, 3 bp)
+  L+S paper costs  | +150.6%  3.46 | +115.4%  2.91 | +130.2%  3.20   -32% | +0.01  2.91 +10.0% |  41376   15%  +10.8  (info)
+  ctl RANDOM_TIME  |  -28.3% -2.41 |  -25.8% -2.09 |  -26.5% -2.24   -96% | +0.23 -0.58  -3.2% |  26002   21%   -6.0  
+  ctl RANDOM 6bp   |  -47.1% -4.65 |  -45.3% -4.28 |  -45.7% -4.50  -100% | +0.22 -2.06  -5.5% |  26002   20%  -12.0  
+  after publication (2024-03-01 ->): LONG Sharpe +0.83; LONG+SHORT at paper costs +2.92 (paper, 2016-2023: 2.81)
+
+  by year, %:   LONG   L+S paper costs
+    2016        +21.1     +113.6
+    2017        +13.1     +116.1
+    2018         +4.7     +195.2
+    2019         +9.6     +104.9
+    2020        +34.0     +113.0
+    2021        +26.6     +206.4
+    2022        +15.2     +255.5
+    2023         +3.8      +26.8
+    2024         +4.5      +74.1
+    2025        +42.1     +186.8
+    2026         +7.0      +29.2
+
+  pass = LONG Sharpe >= 0.5 (2017-02 -> 2021-10) AND >= 0.7 (2021-11 -> 2026-05) AND blend with CHIMERA > 1.42
+         AND whole Sharpe > 0 at 6 bp slippage AND whole Sharpe > 0 under the STRICT entry-bar rule
+  VERDICT: LONG FAIL -> closed | control RANDOM_TIME fails (good)
