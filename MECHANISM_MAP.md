@@ -1019,3 +1019,30 @@ any ground without a fresh prereg carrying this double holdout leak; no
 window/dead-zone/threshold re-tuning on either holdout. FX family
 remains closed per the 2026-11-15 verdict; this run was its charged
 exception and found nothing.
+
+## Combo screen (small-coin pre-jump), Binance hourly -- EXPLORE FAIL 2026-11-16
+
+scripts/combo_binance.py, frozen at commit c2e700c, prereg/COMBO_BINANCE_PREREG.md
+(not hand-signed: run authorized by Blake in chat, recorded in the prereg).
+Ground: Binance USDT spot incl. delisted, hourly, 582 coins; universe = >= $1M/day
+and not top-20 by volume (~225 coins/hour). Trade: buy next open, +10% target or
+4h, 0.70% round trip. 12 conditions, every single/pair/triple = 298 rules (223
+with >= 1,000 trades on >= 250 days). Explore 2021-06 -> 2025-10, 9.34M coin-hours.
+Controls: ALL -0.69%/trade (= costs, gross ~0); SPIKE (+10% hour) -1.92%, n=8,009;
+RANDOM -0.69%.
+Winner: rotation + us_daytime + quiet_dip, 1,645 trades, +0.01% after costs,
+-0.69% at 2x costs -> FAIL (needs > 0 at 2x). By year: 2021 +0.67, 2022 -0.12,
+2023 -0.33, 2024 -0.04, 2025 -1.43.
+Shuffle test (300 runs, max over all rules): real best score +0.04 vs shuffled
+best -7.21 median, -6.09 at 95% -> p 0.003. The conditions DO sort trades (10 of
+the top 12 rules contain quiet_dip: a low-volume drop of 4%+ in 3h bounces, gross
+about +0.5%/trade) but only up to break-even at 0.70% costs, and it fades by year.
+None of the "before the jump" conditions (small_buyers, hidden_buying,
+volume_waking, quiet_climb, leader_moved, repeat_jumper) reached the top.
+Holdout 2025-11 -> 2026-10 NOT looked at (--final refuses after an explore FAIL).
+Closed on this ground. Not licensed: lower-cost reruns, threshold/target/hold
+changes, promoting another rule, flipped rules -- each is a new family.
+Engine notes (found on fake data before the run): shuffle offsets must stay
+beyond the longest look-back; score daily TOTALS, not daily averages.
+pump.fun version (scripts/pumpfun_recorder.py, prereg/COMBO_PREREG.md): parked,
+not started -- its trigger was "only if Binance history shows an edge".

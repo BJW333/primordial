@@ -1,0 +1,31 @@
+582 coins on disk (397 still trading at the end, 185 delisted or ended), 17,459,878 hourly bars
+first bar 2021-01-01, last bar 2026-10-31
+explore 2021-06-01 .. 2025-10-31   holdout 2025-11-01 .. 2026-10-31
+
+moments in the universe: 9,342,331   days: 1614   rules with enough trades: 223 of 298
+
+controls (not judged):
+  ALL (every coin)       trades 1871147  avg trade  -0.69%  score -31.01
+  SPIKE (just jumped 10%) trades   8009  avg trade  -1.92%  score  -8.61
+  RANDOM 5%              trades 421977  avg trade  -0.69%  score -35.79
+
+top rules by score:
+  rotation + us_daytime + quiet_dip                trades  1645  days 326  avg  +0.01%  2x-cost  -0.69%  score  +0.04
+  dip_count + quiet_climb + down_on_week           trades  1629  days 373  avg  -0.04%  2x-cost  -0.74%  score  -0.13
+  rotation + quiet_dip + down_on_week              trades  3230  days 349  avg  -0.08%  2x-cost  -0.78%  score  -0.18
+  dip_count + quiet_dip                            trades  1118  days 387  avg  -0.19%  2x-cost  -0.89%  score  -0.65
+  not_pumped + rotation + quiet_dip                trades  5555  days 679  avg  -0.21%  2x-cost  -0.91%  score  -0.76
+  rotation + quiet_dip                             trades  5594  days 680  avg  -0.21%  2x-cost  -0.91%  score  -0.76
+  dip_count + leader_moved + down_on_week          trades  1078  days 262  avg  -0.22%  2x-cost  -0.92%  score  -0.78
+  dip_count + not_pumped + quiet_dip               trades  1103  days 387  avg  -0.25%  2x-cost  -0.95%  score  -0.86
+  us_daytime + quiet_dip + down_on_week            trades  3875  days 504  avg  -0.34%  2x-cost  -1.04%  score  -0.98
+  rotation + quiet_dip + repeat_jumper             trades  4490  days 662  avg  -0.31%  2x-cost  -1.01%  score  -1.25
+  not_pumped + quiet_dip + down_on_week            trades 13424  days 863  avg  -0.24%  2x-cost  -0.94%  score  -1.31
+  quiet_dip + down_on_week                         trades 13509  days 863  avg  -0.25%  2x-cost  -0.94%  score  -1.36
+
+winner: rotation + us_daytime + quiet_dip
+  score +0.04; lucky winners scored -7.21 typically, -6.09 at the 95% mark; chance of this by luck 0.003
+  avg trade +0.01% after costs, -0.69% at double costs
+
+EXPLORE FAIL.
+  winner by year: 2021 +0.67% (n=457)  2022 -0.12% (n=695)  2023 -0.33% (n=39)  2024 -0.04% (n=332)  2025 -1.43% (n=122)

@@ -1,0 +1,34 @@
+{
+ "passed": false,
+ "rule": [
+  4,
+  6,
+  8
+ ],
+ "rule_name": "rotation + us_daytime + quiet_dip",
+ "score": 0.03928357787042333,
+ "p": 0.0033222591362126247,
+ "mean": 0.00012618563815957264,
+ "mean2x": -0.006886949055944264,
+ "trades": 1645,
+ "null95": -6.085345746023672,
+ "cfg": {
+  "h_first": 447072,
+  "h_judge": 450696,
+  "h_hold": 489432,
+  "h_end": 498192,
+  "target": 0.1,
+  "hold_bars": 4,
+  "cost_side": 0.0035,
+  "min_dollar_day": 1000000,
+  "drop_top": 20,
+  "min_trades": 1000,
+  "min_days": 250,
+  "perms": 300,
+  "alpha": 0.05,
+  "final_min_trades": 100,
+  "final_min_score": 2.0,
+  "shuffle_guard": 750
+ },
+ "forced": false
+}
