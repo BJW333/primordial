@@ -1,0 +1,23 @@
+  2,703 full days 2016-01-05 -> 2026-11-09
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  bp/trade before cost (t)  leverage
+  GATED (judged)   |   -4.9% -0.39 |   -2.7% -0.30 |   -3.9% -0.35   -40% | -0.05  0.72  +0.5% |  1244   +0.46 (+0.4)   2.4x
+  ALWAYS (info)    |  -10.6% -0.96 |   -7.9% -0.91 |   -9.3% -0.93   -66% | -0.04  0.40  -0.0% |  2701   +0.02 (+0.0)   2.2x
+  CALM (info)      |  -14.4% -1.59 |  -12.7% -1.23 |  -13.6% -1.41   -79% | +0.01  0.33  -1.2% |  1457   -0.35 (-0.8)   5.0x
+  ctl RANDOM       |   -2.3% -0.15 |   -4.0% -0.46 |   -3.1% -0.26   -38% | -0.10  0.89  +0.9% |  1245   +0.77 (+0.7)   2.4x
+  GATED at 2x costs: whole Sharpe -0.83
+
+  by year, % at 10% vol:   GATED  ALWAYS    CALM
+    2016                    -1.0   -13.8   -27.5
+    2017                    -3.2   -16.8   -30.1
+    2018                    -1.5    -4.0    -6.1
+    2019                    -4.3    -7.2    -7.8
+    2020                   -10.9   -11.4    -4.7
+    2021                    -3.0    -5.8    -7.8
+    2022                    +3.8    +7.3    +8.4
+    2023                    +3.2    -6.3   -19.9
+    2024                   -11.9   -16.6   -14.5
+    2025                    -9.0    -9.7    -4.2
+    2026                    -2.8   -13.5   -24.1
+
+  pass = GATED Sharpe >= 0.5 (2016-01 -> 2021-10) AND >= 0.7 (2021-11 -> end) AND blend with CHIMERA > 1.42 AND whole Sharpe > 0 at 2x costs
+  VERDICT: GATED FAIL -> closed | control RANDOM fails (good)
