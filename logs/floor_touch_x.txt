@@ -1,0 +1,104 @@
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  bp/trade before cost (t by day)  win%  leverage
+  BOOK (judged)    |   -9.1% -0.93 |   -9.1% -0.87 |   -9.1% -0.91   -76% | +0.30  0.35  -3.4% | 10056   +0.81 (+7.9)   51%   6.3x
+  NONSTOCK (judged)|  -11.5% -1.19 |   -9.3% -0.90 |  -10.7% -1.08   -81% | +0.19  0.29  -2.9% |  3417   +0.51 (+3.3)   51%   4.9x
+  ctl RANDOM       |   -4.1% -0.38 |   -8.0% -0.75 |   -5.5% -0.52   -58% | +0.40  0.48  -2.7% | 10173   +2.30 (+0.6)   52%   7.2x
+    US_INDEX       |   -1.2% -0.07 |   -5.4% -0.52 |   -2.7% -0.22   -39% | +0.26  0.70  -2.2% |  1840   +0.64 (+4.0)   51%   2.8x
+    INTL           |   -1.0% -0.05 |   -4.7% -0.45 |   -2.3% -0.18   -37% | +0.24  0.72  -1.6% |  1804   +1.65 (+4.0)   52%   5.7x
+    STOCKS         |   -5.7% -0.52 |   -0.8% -0.03 |   -4.0% -0.36   -53% | +0.20  0.78  -2.0% |  2995   +0.76 (+5.8)   51%   4.0x
+    METALS         |   -8.9% -0.77 |   +2.0%  0.32 |   -5.3% -0.49   -66% | +0.12  0.85  -2.3% |  1321   -4.05 (+1.2)   50%   4.4x
+    OIL            |   -6.5% -0.56 |   +3.9%  0.52 |   -3.0% -0.25   -56% | +0.05  0.85  -0.8% |   587   +4.07 (+0.7)   52%   2.7x
+    BONDS          |  -10.4% -1.03 |  -11.7% -1.22 |  -10.8% -1.09   -81% | +0.19  0.40  -2.2% |   568   -6.84 (-3.0)   46%   3.1x
+    CRYPTO         |  +14.4%  1.44 |   -8.7% -0.86 |   -6.5% -0.62   -42% | +0.04  0.33  -1.2% |   941   +9.14 (+3.0)   56%   1.5x
+    SPY (seen)     |   -5.9% -0.57 |   -4.6% -0.41 |   -5.5% -0.51   -61% | +0.23  0.67  -2.5% |   521   -1.96 (-0.5)   49%   2.5x
+  BOOK HALF        |   -9.1% -0.96 |  -13.8% -1.31 |  -10.8% -1.09   -83% | +0.35  0.20  -4.0% | 19030   -0.28 (+7.7)   52%   4.6x
+  BOOK WIDE        |   -5.2% -0.52 |   -1.5% -0.08 |   -3.9% -0.35   -54% | +0.12  0.91  -1.4% |  4418   +5.57 (+6.0)   52%   9.3x
+  BOOK CEIL (short)|  -15.8% -1.82 |  -16.5% -1.54 |  -16.0% -1.70   -93% | -0.33 -0.23  +0.9% | 10627   -7.21 (+2.7)   47%   7.4x
+  NONSTOCK CEIL    |  -12.7% -1.36 |  -18.2% -1.83 |  -14.7% -1.54   -91% | -0.26  0.01  +0.9% |  3487  -15.68 (-0.6)   47%   5.2x
+  whole Sharpe at 2x costs: BOOK -1.50  NONSTOCK -1.66
+
+  per asset, 2012-07 on (crypto 2021 on), before costs:
+    asset class      days  touch    % |  floor: bp/trade (t)  win closed under |   ceiling short: n, bp (t)
+    QQQ   US_INDEX   3614    610   17 |         -6.5 (-1.7)   49%          51% |      614     -8.7 (-2.6)
+    IWM   US_INDEX   3614    717   20 |         +7.1 (+2.1)   53%          47% |      658     -1.1 (-0.3)
+    DIA   US_INDEX   3614    513   14 |         +0.1 (+0.0)   51%          49% |      546     -1.9 (-0.7)
+    EEM   INTL       3614    462   13 |         -0.7 (-0.2)   50%          50% |      464     -4.7 (-1.6)
+    EFA   INTL       3614    417   12 |         +1.8 (+0.6)   51%          49% |      442     +0.1 (+0.0)
+    FXI   INTL       3614    316    9 |        +10.9 (+2.8)   56%          44% |      310     -2.3 (-0.6)
+    EWZ   INTL       3614    609   17 |         -1.5 (-0.3)   50%          50% |      620     -2.6 (-0.6)
+    AAPL  STOCKS     3614    578   16 |         +0.4 (+0.1)   50%          50% |      698     -5.7 (-1.2)
+    AMZN  STOCKS     3614    612   17 |         +7.3 (+1.4)   55%          45% |      667     -8.3 (-1.8)
+    GOOG  STOCKS     3614    587   16 |        -11.0 (-2.3)   47%          53% |      690     -3.7 (-0.9)
+    GS    STOCKS     3614    656   18 |         +3.1 (+0.6)   51%          49% |      788     +3.5 (+0.9)
+    IBM   STOCKS     3614    562   16 |         +3.5 (+0.7)   53%          47% |      643     -1.7 (-0.5)
+    GLD   METALS     3614    441   12 |         +2.4 (+0.8)   54%          46% |      506     -5.3 (-2.0)
+    SLV   METALS     3614    345   10 |         +8.4 (+1.3)   57%          43% |      360     -6.6 (-1.3)
+    GDX   METALS     3614    535   15 |        -17.4 (-2.2)   42%          58% |      589    -22.1 (-3.2)
+    USO   OIL        3614    587   16 |         +4.1 (+0.7)   52%          48% |      550     -5.2 (-1.0)
+    TLT   BONDS      3614    568   16 |         -6.8 (-3.0)   46%          54% |      614     -0.9 (-0.4)
+    BTC   CRYPTO     2047    436   21 |         +9.7 (+0.7)   56%          44% |      406    -34.8 (-3.0)
+    ETH   CRYPTO     2047    505   25 |         +8.7 (+0.5)   56%          44% |      462    -41.2 (-2.6)
+    SPY   SPY_SEEN   3614    521   14 |         -2.0 (-0.5)   49%          51% |      520     -3.3 (-1.2)
+  classes with a positive average floor trade before costs: 5 of 7 (US_INDEX, INTL, STOCKS, OIL, CRYPTO)
+
+  by year, % at 10% vol:         BOOK   NONSTOCK
+    2012                       -2.8       -8.1
+    2013                       -8.8      -15.3
+    2014                      -23.5      -23.6
+    2015                       -9.1       -6.7
+    2016                       -4.3      -10.3
+    2017                       -8.4      -10.1
+    2018                      -24.5      -18.1
+    2019                       -3.2      -11.6
+    2020                       -4.9       -7.1
+    2021                       +7.0       +3.0
+    2022                      -14.8      -13.2
+    2023                      -13.3      -16.0
+    2024                       -9.2       -6.5
+    2025                       -1.6       -2.8
+    2026                       -6.6       -6.6
+
+  pass = >= 100 trades AND Sharpe >= 0.5 (2012-07 -> 2021-10) AND >= 0.7 (2021-11 -> end) AND blend with CHIMERA > 1.42 AND whole Sharpe > 0 at 2x costs
+  VERDICT: BOOK FAIL | NONSTOCK FAIL
+           -> closed on this ground too | control RANDOM fails (good)
+
+  stage-1 rules (buy one minute after the touch, sell 3:59) on the minute data on disk
+    SPY: 2705 full days 2016-01-04 -> 2026-11-09; touch days daily-bars 388, minutes 394, both 380
+      BASE       368 trades   -2.83 bp (-0.6)  win  47%   (already seen)
+      QUIET      181 trades   -4.68 bp (-0.8)  win  43%   (already seen)
+      DIPCOUNT   298 trades   -3.92 bp (-0.9)  win  48%   (already seen)
+      BOTH       158 trades   -5.11 bp (-0.9)  win  45%   (already seen)
+      CEIL       354 trades   -3.68 bp (-1.0)  win  41%   (already seen)
+    QQQ: 2701 full days 2016-01-04 -> 2026-11-04; touch days daily-bars 448, minutes 453, both 445
+      BASE       436 trades   -9.55 bp (-2.0)  win  47%
+      QUIET      240 trades  -18.60 bp (-3.0)  win  41%
+      DIPCOUNT   343 trades   -6.77 bp (-1.4)  win  49%
+      BOTH       182 trades  -13.15 bp (-1.9)  win  44%
+      CEIL       437 trades  -11.56 bp (-2.7)  win  37%
+    GLD: 2703 full days 2016-01-04 -> 2026-11-09; touch days daily-bars 331, minutes 335, both 323
+      BASE       327 trades   +0.56 bp (+0.2)  win  51%
+      QUIET      162 trades   +2.46 bp (+0.7)  win  54%
+      DIPCOUNT   227 trades   +0.28 bp (+0.1)  win  54%
+      BOTH       109 trades   -0.07 bp (-0.0)  win  53%
+      CEIL       379 trades   -2.74 bp (-0.9)  win  45%
+
+ADDENDUM (after the verdict; info only). The '(t by day)' column in the run averaged each day's trades,
+which flatters the rule (days with many fills are the days that kept falling and get the same weight as
+a one-fill day). Recomputed on each day's TOTAL, before costs:
+  BOOK            10056 trades on  2749 days   +0.81 bp/trade  t +0.35  win 51%
+  NONSTOCK         3417 trades on  1901 days   +0.51 bp/trade  t +0.12  win 51%
+  BOOK CEIL       10627 trades on  3016 days   -7.21 bp/trade  t -3.73  win 47%
+  NONSTOCK CEIL    3487 trades on  1990 days  -15.68 bp/trade  t -4.31  win 47%
+  US_INDEX         1840 trades on  1027 days   +0.64 bp/trade  t +0.21  win 51%
+  INTL             1804 trades on  1093 days   +1.65 bp/trade  t +0.66  win 52%
+  STOCKS           2995 trades on  1565 days   +0.76 bp/trade  t +0.25  win 51%
+  METALS           1321 trades on   852 days   -4.05 bp/trade  t -0.91  win 50%
+  OIL               587 trades on   587 days   +4.07 bp/trade  t +0.67  win 52%
+  BONDS             568 trades on   568 days   -6.84 bp/trade  t -3.05  win 46%
+  CRYPTO            941 trades on   536 days   +9.14 bp/trade  t +0.71  win 56%
+  floor fills by how many assets filled the same day (count known only at the close):
+    1-1 assets:   830 trades    +33.5 bp
+    2-3 assets:  2251 trades    +23.7 bp
+    4-7 assets:  3639 trades     +8.4 bp
+    8-+ assets:  3336 trades    -31.0 bp
+  BOOK 2012-07 -> 2021-11: 6240 trades +0.02 bp
+  BOOK 2021-11 -> 2100-01: 3816 trades +2.11 bp

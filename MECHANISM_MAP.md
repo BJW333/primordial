@@ -1470,3 +1470,61 @@ Not licensed: other range widths, exits, stops, time-of-day filters, flipping to
 "follow the break". The market-maker ceiling / floor from real option chains is
 untested; running it would be a new pre-registered test (QuantConnect chains),
 with this result as its prior.
+
+## FLOOR_TOUCH_X (the expected-range idea on 19 assets in 7 classes) -- FAIL 2026-11-16
+
+scripts/floor_touch_x.py, prereg/FLOOR_TOUCH_X_PREREG.md (not hand-signed; Blake, 17:46
+ET: "why are we just testing it on SPY why not a bunch of asset classes"). Log:
+logs/floor_touch_x.txt. Second ground for FLOOR_TOUCH stage 1.
+PROCESS VIOLATION: the freeze commit failed (no git identity in the device shell) and
+the run, chained after it, executed anyway. The script and prereg were staged, not
+committed, when the real numbers printed. sha256 9a849a57243456ec in the prereg is the
+file that ran; committed unchanged afterwards (39cdd08). Not backdated.
+Rule: floor = yesterday's close x (1 - yesterday's option volatility index / 100 /
+sqrt(252)); day must open above it; a resting buy at the floor fills at the floor when
+the day's low is under it; sold at the close; sized 1% / expected move; 1-2 bp a side
+(crypto 10). Daily bars 2012-07 -> 2026-11-13 (Yahoo, adjusted), CBOE indexes; BTC / ETH
+on Binance daily bars with Deribit's index, 2021-03 -> 2026-10. Market-maker levels NOT
+tested.
+| row | trades | bp/trade before costs (t, daily totals) | early / recent Sharpe | blend | 2x costs |
+|---|---|---|---|---|---|
+| BOOK (7 classes, judged) | 10,056 | +0.8 (+0.4) | -0.93 / -0.87 | 0.35 | -1.50 |
+| NONSTOCK (metals, oil, bonds, crypto; judged) | 3,417 | +0.5 (+0.1) | -1.19 / -0.90 | 0.29 | -1.66 |
+| control RANDOM | 10,173 | +2.3 | -0.38 / -0.75 | 0.48 | |
+| info BOOK ceiling short | 10,627 | -7.2 (-3.7) | -1.82 / -1.54 | | |
+| info NONSTOCK ceiling short | 3,487 | -15.7 (-4.3) | -1.36 / -1.83 | | |
+| info HALF / WIDE (0.5x / 1.5x range) | 19,030 / 4,418 | -0.3 / +5.6 | | | |
+Both judged rows fail every leg; control fails correctly. BOOK lost in 14 of 15 years.
+By class, floor buy before costs (t on daily totals): US_INDEX +0.6 (+0.2), INTL +1.7
+(+0.7), STOCKS +0.8 (+0.3), METALS -4.1 (-0.9), OIL +4.1 (+0.7), BONDS -6.8 (-3.1),
+CRYPTO +9.1 (+0.7; cost is 20 bp a round trip). No class clears the five legs.
+By asset (bp): QQQ -6.5, IWM +7.1, DIA +0.1, EEM -0.7, EFA +1.8, FXI +10.9, EWZ -1.5,
+AAPL +0.4, AMZN +7.3, GOOG -11.0, GS +3.1, IBM +3.5, GLD +2.4, SLV +8.4, GDX -17.4,
+USO +4.1, TLT -6.8, BTC +9.7, ETH +8.7; SPY (seen) -2.0. Two of 19 above t +2, three
+under -2: what noise looks like.
+Stage-1 rules on the other minute data on disk: QQQ BASE -9.6 bp (t -2.0), QUIET -18.6
+(-3.0), DIPCOUNT -6.8, BOTH -13.2, ceiling short -11.6 (-2.7); GLD BASE +0.6, QUIET
++2.5, DIPCOUNT +0.3, BOTH -0.1, ceiling short -2.7. Daily-bar and minute versions
+agree to within about 3 bp (SPY -2.0 / -2.8, QQQ -6.5 / -9.6, GLD +2.4 / +0.6).
+Read: (1) the edge of the option-implied range is not a wall in any asset class. A
+buy at the floor earns about nothing before costs (+0.8 bp on 10,056 trades) and
+loses the costs. (2) The top of the range is worse to fade: shorts lose 7 bp before
+costs across the book and 35-41 bp in BTC / ETH -- a break above the range tends to
+continue, the breakout effect already measured. (3) Neither carry-over helped on QQQ
+or GLD either; on QQQ quiet touches were the worst. (4) Moves with CHIMERA (+0.30)
+and loses in its bad months (-3.4%).
+Reporting error found after the run: the printed "(t by day)" column averaged each
+day's trades (+7.9 for BOOK). That is the ratio bias from the combo screen (lesson 2):
+days that keep falling collect many fills and get the weight of a one-fill day. On
+daily TOTALS the t is +0.35. The verdict legs never used that column. The frozen
+script is left as run; the corrected figures are appended to the log.
+Seen after the verdict, NOT licensed: fills on days when only 1 asset filled averaged
++33.5 bp (830), 2-3 assets +23.7, 4-7 +8.4, 8 or more -31.0 (3,336). The count is only
+known at the close and is mostly the same look-ahead (a day that keeps falling adds
+fills), so it is not a tradable split as measured. A tradable form ("few other assets
+have hit their floor SO FAR today") needs minute data for every asset and would be a
+new pre-registered test.
+Not licensed: other range widths, exits, stops, dropping assets, promoting a class or
+an asset, flipping to "follow the break". The expected-range half of the idea is now
+closed on the S&P and on 19 other assets. The market-maker ceiling / floor from real
+option chains is still untested; this result and stage 1 are its prior.
