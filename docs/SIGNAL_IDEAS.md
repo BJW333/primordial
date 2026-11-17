@@ -557,3 +557,175 @@ Sources for batch 5 (looked up by the chat that wrote the plan):
 - Technical rules after costs and a false-discovery cut: https://archive-ouverte.unige.ch/unige:79889
 - Technical indicators forecasting the stock premium: https://files.stlouisfed.org/files/htdocs/wp/2010/2010-008.pdf
 - Moving averages predicting Bitcoin: https://ideas.repec.org/a/bla/finmgt/v50y2021i1p107-137.html
+
+
+## BATCH 6 (added 2026-11-17): 150 chart signals (351-500): 56 dips, 52 trends, 42 bar patterns
+Blake, 11:59 ET: "lastly 150 signals that are focused towards dips, trends and bar patterns, and test
+them". Exact rules: header of `scripts/signal_bench6.py`, frozen before the run. Groups: IDX (4 US index
+funds), SECT (9 sector funds, 1999-), WORLD (11 foreign stock funds, 2004-), STK (10 very large US
+stocks, 2004-), X (24 funds), COIN (Bitcoin, Ether), ALT (8 large coins, 2020-).
+Known in advance from batch 5: US stock funds bounce after a weak day; coins held only in an uptrend have
+half the worst drop; trend indicators and bar patterns did nothing on funds. So odds are not given one by
+one: dips in US stock funds are expected to pass as relatives of #211 / #302 (each prints its score with
+the known dip days taken out, which is the number that matters); coin trend rules about 15% each as
+relatives of #342; everything else about 3%. Candlestick patterns have a poor record in the papers
+(Marshall, Young, Rose 2006 found no value in US stocks).
+
+| # | Signal | Group | Family |
+|---|---|---|---|
+| 351 | Two down days | IDX | dip |
+| 352 | Four down days | IDX | dip |
+| 353 | Close below yesterday's low | IDX | dip |
+| 354 | Close below the 3-day low | IDX | dip |
+| 355 | Gap down and fall | IDX | dip |
+| 356 | Gap down and recover | IDX | dip |
+| 357 | Fall of 1.5% | IDX | dip |
+| 358 | Fall of 2.5% | IDX | dip |
+| 359 | 5-day return in bottom tenth | IDX | dip |
+| 360 | 3% under the 10-day average | IDX | dip |
+| 361 | Pullback in an uptrend | IDX | dip |
+| 362 | Dip in a downtrend | IDX | dip |
+| 363 | RSI(3) under 20 | IDX | dip |
+| 364 | RSI(5) under 25 | IDX | dip |
+| 365 | Two-day RSI(2) under 35 | IDX | dip |
+| 366 | Williams %R under -90 | IDX | dip |
+| 367 | Very weak close | IDX | dip |
+| 368 | Weak close two days running | IDX | dip |
+| 369 | Weak close on a wide down day | IDX | dip |
+| 370 | 20-day closing low | IDX | dip |
+| 371 | Double seven | IDX | dip |
+| 372 | RSI(2) dip, out above 5-day avg | IDX | dip |
+| 373 | RSI(2) dip, out above prior high | IDX | dip |
+| 374 | Weak close, out on first up close | IDX | dip |
+| 375 | Correction (10% under 1-year high) | IDX | dip |
+| 376 | 5% under the 10-day high | IDX | dip |
+| 377 | Weak close, sectors | SECT | dip |
+| 378 | Three down days, sectors | SECT | dip |
+| 379 | RSI(2) under 10, sectors | SECT | dip |
+| 380 | Under the lower band, sectors | SECT | dip |
+| 381 | Yesterday's worst sector | SECT | dip |
+| 382 | Two worst sectors of 5 days | SECT | dip |
+| 383 | Sector fell, S&P rose | SECT | dip |
+| 384 | Sector fell with the S&P | SECT | dip |
+| 385 | Weak close, foreign funds | WORLD | dip |
+| 386 | Three down days, foreign funds | WORLD | dip |
+| 387 | RSI(2) under 10, foreign funds | WORLD | dip |
+| 388 | Open under yesterday's low, foreign | WORLD | dip |
+| 389 | Down 3% in three days, foreign | WORLD | dip |
+| 390 | Under the lower band, foreign | WORLD | dip |
+| 391 | Weak close, large stocks | STK | dip |
+| 392 | Three down days, large stocks | STK | dip |
+| 393 | RSI(2) under 10, large stocks | STK | dip |
+| 394 | Fall of 3%, large stocks | STK | dip |
+| 395 | Under the lower band, large stocks | STK | dip |
+| 396 | Pullback in an uptrend, stocks | STK | dip |
+| 397 | Down 5% in a week, stocks | STK | dip |
+| 398 | Stock fell, S&P rose | STK | dip |
+| 399 | Weak close, 8 coins | ALT | dip |
+| 400 | Three down days, 8 coins | ALT | dip |
+| 401 | Fall of 8%, 8 coins | ALT | dip |
+| 402 | Down 15% in three days, coins | ALT | dip |
+| 403 | RSI(2) dip in an uptrend, coins | ALT | dip |
+| 404 | Weak close above the cloud, coins | ALT | dip |
+| 405 | Coin fell, Bitcoin rose | ALT | dip |
+| 406 | 20% under the 20-day high, coins | ALT | dip |
+| 407 | Above the 50-day average, BTC ETH | COIN | trend |
+| 408 | Above the 100-day average, BTC ETH | COIN | trend |
+| 409 | 10-day above 30-day, BTC ETH | COIN | trend |
+| 410 | 20-day above 50-day, BTC ETH | COIN | trend |
+| 411 | Above 30 days ago, BTC ETH | COIN | trend |
+| 412 | Above 90 days ago, BTC ETH | COIN | trend |
+| 413 | 20-day average rising, BTC ETH | COIN | trend |
+| 414 | Heikin-Ashi up, BTC ETH | COIN | trend |
+| 415 | Kaufman average rising, BTC ETH | COIN | trend |
+| 416 | Hull average rising, BTC ETH | COIN | trend |
+| 417 | 20-day slope up, BTC ETH | COIN | trend |
+| 418 | Above the cloud, not overheated | COIN | trend |
+| 419 | Conversion above base line, BTC ETH | COIN | trend |
+| 420 | Above the 10-week average, BTC ETH | COIN | trend |
+| 421 | Above the cloud, 8 coins | ALT | trend |
+| 422 | Above the 20-day average, 8 coins | ALT | trend |
+| 423 | Supertrend, 8 coins | ALT | trend |
+| 424 | MACD, 8 coins | ALT | trend |
+| 425 | Above the 50-day average, 8 coins | ALT | trend |
+| 426 | Above 30 days ago, 8 coins | ALT | trend |
+| 427 | Coins while Bitcoin is above its cloud | ALT | trend |
+| 428 | 3 strongest of 8 coins | ALT | trend |
+| 429 | MACD, index funds | IDX | trend |
+| 430 | Supertrend, index funds | IDX | trend |
+| 431 | Above the cloud, index funds | IDX | trend |
+| 432 | 10-day above 30-day, index funds | IDX | trend |
+| 433 | Above 12 months ago, index funds | IDX | trend |
+| 434 | Above 3 months ago, index funds | IDX | trend |
+| 435 | Recent 50-day high, index funds | IDX | trend |
+| 436 | Heikin-Ashi up, index funds | IDX | trend |
+| 437 | 20-day average rising, index funds | IDX | trend |
+| 438 | Calm uptrend, index funds | IDX | trend |
+| 439 | Above 12 months ago, 24 funds | X | trend |
+| 440 | Above 3 months ago, 24 funds | X | trend |
+| 441 | 10-day above 30-day, 24 funds | X | trend |
+| 442 | Above the 100-day average, 24 funds | X | trend |
+| 443 | Heikin-Ashi up, 24 funds | X | trend |
+| 444 | Kaufman average rising, 24 funds | X | trend |
+| 445 | 60-day slope up, 24 funds | X | trend |
+| 446 | Recent 6-month high, 24 funds | X | trend |
+| 447 | Above the 50-day average, sectors | SECT | trend |
+| 448 | MACD, sectors | SECT | trend |
+| 449 | Sector beat the S&P over 20 days | SECT | trend |
+| 450 | Sector / S&P at a 50-day high | SECT | trend |
+| 451 | Above the cloud, foreign funds | WORLD | trend |
+| 452 | Above the 50-day average, foreign | WORLD | trend |
+| 453 | Above 12 months ago, foreign funds | WORLD | trend |
+| 454 | MACD, foreign funds | WORLD | trend |
+| 455 | Above the cloud, large stocks | STK | trend |
+| 456 | Above the 50-day average, stocks | STK | trend |
+| 457 | Above 12 months ago, large stocks | STK | trend |
+| 458 | Recent 50-day high, large stocks | STK | trend |
+| 459 | Hammer after a fall | IDX | pattern |
+| 460 | Shooting star: out | IDX | pattern |
+| 461 | Bullish engulfing | IDX | pattern |
+| 462 | Bearish engulfing: out | IDX | pattern |
+| 463 | Doji after three down days | IDX | pattern |
+| 464 | Morning star | IDX | pattern |
+| 465 | Piercing line | IDX | pattern |
+| 466 | Three white soldiers | IDX | pattern |
+| 467 | Three black crows, bought | IDX | pattern |
+| 468 | Inside day | IDX | pattern |
+| 469 | Inside day after a down day | IDX | pattern |
+| 470 | Outside day down | IDX | pattern |
+| 471 | Key reversal up | IDX | pattern |
+| 472 | Swing low confirmed | IDX | pattern |
+| 473 | Narrowest day of 4 | IDX | pattern |
+| 474 | Two inside days | IDX | pattern |
+| 475 | Gap up that holds | IDX | pattern |
+| 476 | Gap down that fills | IDX | pattern |
+| 477 | Close above yesterday's high | IDX | pattern |
+| 478 | Close above the 3-day high | IDX | pattern |
+| 479 | Three-bar reversal | IDX | pattern |
+| 480 | Strong close | IDX | pattern |
+| 481 | Hammer, 24 funds | X | pattern |
+| 482 | Bullish engulfing, 24 funds | X | pattern |
+| 483 | Inside day, 24 funds | X | pattern |
+| 484 | Narrowest day of 4, 24 funds | X | pattern |
+| 485 | Close above the 3-day high, 24 funds | X | pattern |
+| 486 | Key reversal up, 24 funds | X | pattern |
+| 487 | Gap down that fills, 24 funds | X | pattern |
+| 488 | Strong close, 24 funds | X | pattern |
+| 489 | Hammer, BTC ETH | COIN | pattern |
+| 490 | Bullish engulfing, BTC ETH | COIN | pattern |
+| 491 | Inside day, BTC ETH | COIN | pattern |
+| 492 | Narrowest day of 4, BTC ETH | COIN | pattern |
+| 493 | Close above the 3-day high, BTC ETH | COIN | pattern |
+| 494 | Key reversal up, BTC ETH | COIN | pattern |
+| 495 | Strong close, BTC ETH | COIN | pattern |
+| 496 | Three up closes, BTC ETH | COIN | pattern |
+| 497 | Weak weekly close, index funds | IDX | pattern |
+| 498 | Three down weeks, index funds | IDX | pattern |
+| 499 | Strong weekly close, BTC ETH | COIN | pattern |
+| 500 | Inside week, index funds | IDX | pattern |
+
+Sources for batch 6:
+- Candlestick strategies tested: https://ideas.repec.org/a/eee/jbfina/v30y2006i8p2303-2323.html
+- Time-series momentum (price above N months ago): https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250
+- Connors' dip rules (double seven, cumulative RSI) tested by others: https://strategyquant.com/blog/larry-connors-double-7-strategy-tested-on-spy-and-8-other-markets/ ; https://cxoadvisory.com/technical-trading/a-few-notes-on-short-term-trading-strategies-that-work
+- Named without a link: Crabel (narrow-range days), Bulkowski (bar patterns), Kaufman (adaptive average), Hull (Hull average).
