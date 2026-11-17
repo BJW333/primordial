@@ -1997,3 +1997,54 @@ above ("Live status") is superseded. Read: every deep_state pass (US mid-caps, U
 lists of surviving companies, and the 2026-10-25 dip work showed such lists manufacture
 dip-rebound edges; a poor live record is what that explanation predicts. Lesson: a backtest pass
 on our strictest test still failed live. Do not count deep_state as a working signal.
+
+## SIGNAL BENCH, batch 1 (2026-11-16) -- 22 of 50 signal ideas on one scorecard: 3 KEEP (#1, #39, #3), each with a caveat
+scripts/signal_bench.py, frozen at commit 5e28332 before any real-data run (Blake, 22:49 ET: "write a
+script to test all 50"; rule sheet = the script's docstring, not hand-signed). Ideas and sources:
+docs/SIGNAL_IDEAS.md. Logs: logs/signal_bench.txt, logs/signal_bench_noise.txt. Results: out/signal_bench/.
+Scorecard: each signal against the same asset or universe at the same average size (timing and
+selection: yearly mean of the difference over its yearly swing; size dials: Sharpe difference); luck
+p from 500 versions with the signal broken (moved in time, or random stocks / coins / signs). KEEP =
+passes a 10% false-discovery cut across all signals run, score > 0 in both halves and at double
+costs, own return positive at double costs, enough trades. Checks before the run: fake-data
+self-test (40 patternless signals: none kept; planted edge and planted dial found); every signal on
+fake prices: nothing kept (two low p-values, 0.006 and 0.018, did not repeat on five other sets).
+| # | signal | window | score | halves | luck p | verdict |
+|---|---|---|---|---|---|---|
+| 1 | overnight-persistence picker (20 stocks with the highest overnight return over 63 nights, held overnight only) | 2017-04 -> 2026-06 | +3.45 | +4.68 / +2.16 | 0.002 | KEEP |
+| 39 | Bitcoin 21:00-23:00 UTC, no costs | 2017-08 -> 2021-05 | +1.87 | +1.37 / +2.68 | 0.002 | KEEP |
+| 38 | volatility cap on momentum picks | 2017-04 -> 2026-06 | +0.05 | -0.12 / +0.22 | 0.004 | beats luck, fails halves |
+| 3 | pension rebalancing (S&P minus Treasuries against their recent relative move) | 2002-08 -> 2026-11 | +0.36 | +0.41 / +0.29 | 0.010 | KEEP |
+| 2 | VIX-curve size dial | 2009-09 -> 2026-11 | +0.05 | 0.00 / +0.08 | 0.036 | no |
+| 29 | Fed and jobs days | 2003 -> 2026-11 | +0.32 | +0.58 / +0.04 | 0.036 | no |
+| 43 | Coinbase price gap | 2017-08 -> 2026-10 | +0.61 | +0.77 / +0.40 | 0.046 | no |
+| 27 | turn of the month | 1993 -> 2026-11 | +0.18 | +0.27 / +0.08 | 0.080 | no |
+| 42 | stablecoin supply | 2018-12 -> 2026-10 | +0.38 | +0.68 / -0.06 | 0.124 | no |
+| 32 | expected minus actual swings | 1995 -> 2026-11 | +0.15 | +0.15 / +0.15 | 0.140 | no |
+| 6 | dividend month | 2017-02 -> 2026-06 | -0.42 | | 0.208 | no |
+| 8 | dealer-positioning dial | 2012-05 -> 2026-11 | -0.05 | | 0.463 | no |
+| 5 | buy at the close on rebalance day (+0.02% a year) | 2017-04 -> 2026-06 | +0.01 | | 0.481 | no |
+| 34, 36, 33, 28 | bonds lead stocks; buyback blackout; off-exchange buying; option expiry week | | about 0 | | 0.50-0.55 | no |
+| 48, 31, 45, 15, 50 | weekly coin winners; total insider buying; weekend futures gap; activist filings; Bitcoin expected-swing dial | | negative | | 0.59-0.88 | no |
+Not run: #37 Fed liquidity (FRED would not download). Not testable from free data yet (27, listed
+with reasons in the log): #4, 7, 9-14, 16-26, 30, 35, 40, 41, 44, 46, 47, 49.
+Read:
+- #1 passes the rule and is NOT usable as tested. Picks earned +80% a year overnight before costs
+  (all stocks +16%) and lost 66% a year in the daytime. Looked at after the verdict (info only):
+  the picks swing about 100% a year and are mostly micro-cap speculative stocks (most picked FCEL,
+  BNGO, WKHS, GNPX, SENS, NVAX; 452 distinct names; many now trade under $2M a day). FLAW in the
+  frozen filter: the $5 price floor used split-adjusted prices, so former penny stocks pass (later
+  reverse splits raise their adjusted history). The pattern (gap up overnight, fade in the day) is
+  real in the data and published (Lou, Polk, Skouras 2019); nothing here shows it can be traded.
+  Positive overnight in 9 of 10 years (2022 -3%), smaller in the second half.
+- #39 confirms on unseen years what CLOCKSHOCK found on 2021-25: the two hours earned 13.9 bp a day
+  against a fair share of 2.3 bp (Bitcoin, 2017-08 -> 2021-05). No costs in the test, so it is an
+  execution-timing finding only; CLOCKSHOCK measured it at 0.64 Sharpe before costs since 2021.
+- #3 is small and steady: 0.36, both halves, 0.31 at double costs, own Sharpe 0.31 after costs, on
+  a simplified form of the published signals, including years after the paper's sample. Below the
+  house bar alone. A cousin of the Treasury month-end leg (0.75 / 0.67 on paper).
+- None of the size dials passed (VIX curve, dealer positioning, expected-swing index, volatility
+  cap). The VIX-curve dial was slightly negative on CHIMERA's stock picker (-0.07).
+Not licensed: changing any threshold, window or cost of the 22; promoting a near miss (#38, #2, #29,
+#43); treating a KEEP as a strategy. Licensed as NEW registered tests: #1 on stocks trading $50M+ a
+day with unadjusted prices and real auction prices; #3 on futures with the paper's exact signals.

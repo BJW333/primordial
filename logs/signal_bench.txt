@@ -1,0 +1,74 @@
+
+  SIGNAL BENCH -- real data: 22 signals judged
+    # signal                                 from       to         kind   score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+    1 overnight-persistence picker           2017-04-03 2026-06-02 edge   +3.45    +4.68    +2.16   +3.45      +3.13   0.002  KEEP
+   39 late-evening crypto                    2017-08-17 2021-05-31 edge   +1.87    +1.37    +2.68   +1.87      +2.20   0.002  KEEP
+   38 volatility cap on picks                2017-04-03 2026-06-01 dial   +0.05    -0.12    +0.22   +0.05      +0.90   0.004  beats luck, fails halves
+    3 pension rebalancing                    2002-08-29 2026-11-13 edge   +0.36    +0.41    +0.29   +0.31      +0.31   0.010  KEEP
+    2 VIX-curve dial                         2009-09-21 2026-11-13 dial   +0.05    +0.00    +0.08   +0.05      +0.91   0.036  no
+   29 Fed and jobs days                      2003-01-02 2026-11-13 edge   +0.32    +0.58    +0.04   +0.24      +0.49   0.036  no
+   43 Coinbase price gap                     2017-08-24 2026-10-31 edge   +0.61    +0.77    +0.40   +0.56      +0.95   0.046  no
+   27 turn of the month                      1993-02-01 2026-11-13 edge   +0.18    +0.27    +0.08   +0.15      +0.45   0.080  no
+   42 stablecoin supply                      2018-12-30 2026-10-31 edge   +0.38    +0.68    -0.06   +0.34      +0.93   0.124  no
+   32 expected minus actual swings           1995-04-03 2026-11-13 edge   +0.15    +0.15    +0.15   +0.14      +0.53   0.140  no
+    6 dividend month                         2017-02-01 2026-06-01 edge   -0.42    -0.21    -0.62   -0.89      +0.73   0.208  no
+    8 dealer-positioning dial                2012-05-01 2026-11-13 dial   -0.05    -0.06    -0.06   -0.07      +0.83   0.463  no
+    5 buy at the close on rebalance day      2017-04-03 2026-06-01 edge   +0.01    +0.85    -0.57   +0.01      +0.01   0.481  no
+   34 bonds lead stocks                      2002-08-01 2026-11-13 edge   -0.00    +0.13    -0.15   -0.01      +0.48   0.497  no
+   36 buyback blackout                       1993-02-01 2026-11-13 edge   -0.02    +0.24    -0.33   -0.03      +0.47   0.499  no
+   33 off-exchange buying                    2012-05-07 2026-11-13 edge   -0.01    -0.04    +0.01   -0.03      +0.60   0.517  no
+   28 option expiry week                     1993-02-01 2026-11-13 edge   -0.06    +0.18    -0.36   -0.09      +0.26   0.549  no
+   48 weekly winners, big coins              2021-06-07 2026-10-31 edge   -0.28    -0.17    -0.42   -0.46      -0.08   0.587  no
+   31 total insider buying                   2008-02-01 2026-10-30 edge   -0.16    -0.23    -0.09   -0.17      +0.22   0.766  no
+   45 weekend futures gap                    2017-12-20 2026-10-31 edge   -0.30    -0.21    -0.51   -0.37      -0.35   0.776  no
+   15 activist filings                       2016-01-06 2026-06-01 edge   -1.22    +0.29    -2.40   -1.36      -0.10   0.872  no
+   50 Bitcoin protection price (substitute)  2021-09-20 2026-10-31 dial   -0.19    -0.18    -0.22   -0.22      +0.26   0.876  no
+      #1 picks overnight, % a year before costs: 80.4; all stocks overnight, % a year before costs: 16.3; same picks in the daytime, % a year: -66.0 | universe = stocks with opens on disk
+      #2 same dial on CHIMERA's stock picker: -0.07
+      #3 a simplified form of the paper's two signals
+      #5 gain, % a year: 0.02 | a gain only if the live system now buys the next morning
+      #6 surviving companies only (dividend history from Yahoo)
+      #8 same dial on CHIMERA's stock picker: -0.21
+      #15 events: 3953
+      #29 jobs day = first Friday (approximation); inflation days not included
+      #36 fixed calendar windows stand in for real blackout dates
+      #38 average size after the cap: 0.81
+      #39 the two hours, bp a day: 13.85; a fair share of the day, bp: 2.26 | no costs: an execution-timing claim
+      #43 Binance prices are in a dollar token, Coinbase in dollars
+      #45 weekends with a gap of 1% or more: 252; all weekends: 462 | spot prices stand in for the future
+      #48 weeks: 281
+      #50 uses the expected-swing index, not crash-protection prices
+
+  score: edge = yearly mean of (signal - comparison) / its yearly swing; dial = Sharpe(signal) - Sharpe(fixed size).
+  luck p = share of 500 broken versions scoring at least as well. KEEP = passes a 10% false-discovery cut across all 22 signals, score > 0 in both halves and at double costs, own return positive at double costs, enough trades.
+  VERDICT: KEEP #1, #39, #3
+  NOT RUN #37: FRED WALCL not downloaded (--fetch)
+
+  NOT TESTABLE FROM THIS SCRIPT (27 of 50):
+    #4  winners around earnings: needs earnings announcement dates: one pull from the SEC, which requires a contact e-mail
+    #7  token unlock calendar: needs a history of unlock dates (calendar sites; not pulled yet)
+    #9  text-based peer catch-up: the free peer lists are keyed to a paid company identifier
+    #10 merger premium: needs a list of announced deals built from SEC filings
+    #11 earnings surprise, announcement day: needs earnings announcement dates (as #4)
+    #12 expected announcers: needs earnings announcement dates (as #4)
+    #13 unchanged annual reports: needs the text of several thousand annual reports (large SEC pull)
+    #14 headlines scored by a language model: needs a news pull and a model to score each headline
+    #16 index deletion rebound: needs prices of delisted companies (paid)
+    #17 momentum-fund rebalance: needs the fund's past holdings
+    #18 leveraged single-stock funds: needs minute bars for each stock and the funds' sizes
+    #19 new-listing quiet period: needs a clean list of IPO dates
+    #20 drug-decision run-up: needs a history of FDA decision dates
+    #21 government contract awards: needs the federal award files matched to companies
+    #22 congressional leaders' trades: needs the disclosure files matched to tickers
+    #23 true short interest: needs the FINRA short-interest files (free, not pulled yet)
+    #24 small-investor order flow: needs trade-by-trade data for every stock
+    #25 call-versus-put price gap: needs option prices (QuantConnect)
+    #26 pre-earnings option run-up: needs option prices (QuantConnect)
+    #30 total short interest: needs the FINRA short-interest files (as #23)
+    #35 survey gloom: needs the survey history file
+    #40 bond-fund discount in stress: needs the funds' daily asset values
+    #41 basis carry with a switch: needs each futures contract's price and expiry; also switched off today
+    #44 Bitcoin fund flows: needs the daily flow tables
+    #46 funding-payment clock: needs Binance funding history (not reachable from a US connection)
+    #47 listing footprints: cannot be backtested: it is a forward monitor
+    #49 copying large wallets: no usable history

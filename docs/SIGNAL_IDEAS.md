@@ -1,17 +1,41 @@
 # 50 signal ideas to run through the scorecard (compiled 2026-11-16)
 
 Blake asked for a wide search (papers, practitioner blogs, forum and desk rumours) for signals with
-the best chance of working. Nothing here has been tested. Each idea was checked against
+the best chance of working. Batch 1 results are in the next section; the rest is untested. Each idea was checked against
 `MECHANISM_MAP.md` so nothing already dead is repeated; where a relative was tested, it is named.
 
 How to read the odds: my judgment of the chance the idea passes a fixed scorecard as usable after
-costs. They are not computed. Expect roughly one keeper in ten even from this list.
+costs. They are not computed, and they are better for ranking than as absolute numbers: added up
+they imply about eight keepers in fifty, and our own history says to expect nearer five.
 
 Screens applied: no shorting of stocks; prefers markets that can take $10M+; free data preferred;
 price patterns on liquid markets are avoided (the record says they are competed away); preference
 for cases where someone is forced or paid to be on the other side.
 
 Sources marked (R) are rumour-mill or vendor claims with no independent test.
+
+## RESULTS, batch 1 (run 2026-11-16, `scripts/signal_bench.py`, log `logs/signal_bench.txt`)
+22 of the 50 were judged on one scorecard (rules frozen in commit 5e28332 before the run). 27 cannot
+be tested from free data yet; one (#37) failed to download. Three passed, each with a caveat.
+
+| # | Signal | Result |
+|---|---|---|
+| 1 | Overnight-persistence picker | KEEP by the rule, NOT usable as tested: the picks are tiny speculative stocks (see below) |
+| 39 | Late-evening crypto (21:00-23:00 UTC) | KEEP: confirmed on 2017-2021 Bitcoin, years the earlier test never used. No costs in the test; weaker since 2021 |
+| 3 | Pension rebalancing | KEEP: small but steady, both halves, 2002-2026. Sharpe 0.31 after costs alone |
+| 38 | Volatility cap on picks | Beat luck, failed the two-halves check (first half negative) |
+| 2 | VIX-curve dial | No (luck p 0.036; slightly negative on CHIMERA's picker) |
+| 29 | Fed and jobs days | No (first half only) |
+| 43 | Coinbase price gap | No (luck p 0.046) |
+| 27, 42, 32 | Turn of month, stablecoin supply, expected-minus-actual swings | No |
+| 6, 5, 8, 34, 36, 33, 28, 48, 31, 45, 15, 50 | Dividend month, buy at the close, dealer dial, bonds lead stocks, buyback blackout, off-exchange buying, expiry week, weekly coin winners, total insider buying, weekend gap, activist filings, Bitcoin protection dial | No |
+
+Why #1 is not usable yet: the 20 stocks it picks each month swing about 100% a year and are mostly
+micro-cap speculative names (most picked: FCEL, BNGO, WKHS, GNPX, SENS, NVAX), many trading under
+$2M a day. The $5 price floor used split-adjusted prices, which lets former penny stocks through.
+The pattern (up overnight, down in the day) is real in the data and published, but nothing shows it
+can be traded in size. Next: a new registered run on stocks trading $50M+ a day with unadjusted
+prices, plus a check of real auction prices.
 
 ## Tier 1: best odds (about 25-35%)
 
@@ -79,7 +103,7 @@ Real but switched off today: **crypto basis carry** (#41 below).
 
 | # | Idea | What you do | Evidence and caveat | Data | Odds |
 |---|---|---|---|---|---|
-| 41 | Basis carry with a switch | Hold Bitcoin through a fund, sell the futures against it, only when the futures premium is well above T-bill yield | Real and large in 2021 and 2024. In 2026 the premium is about 5% against 4.5% risk-free and has sat below the 2-year Treasury yield since February, so it is OFF now | CME and fund prices (free) | 60% real when on; pays nothing extra today |
+| 41 | Basis carry with a switch | Hold Bitcoin through a fund, sell the futures against it, only when the futures premium is well above T-bill yield | Real: the premium ran above 20% a year at the 2021 peak. In 2026 the premium is about 5% against 4.5% risk-free and has sat below the 2-year Treasury yield since February, so it is OFF now | CME and fund prices (free) | 60% real when on; pays nothing extra today |
 | 42 | Stablecoin supply growth | Hold Bitcoin when total stablecoin supply is growing fast | Popular on-chain measure (R); academic work on Tether issuance is mixed | DefiLlama (free) | 10-15% |
 | 43 | Coinbase price gap | Hold Bitcoin when it trades higher on Coinbase than on Binance | On-chain vendors' favourite (R); no independent test found | On disk | 10% |
 | 44 | Bitcoin fund flows | Follow yesterday's net buying of the spot funds | Flows mostly follow price; weak | Public daily tables | 10% |
