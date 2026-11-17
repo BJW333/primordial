@@ -1925,3 +1925,36 @@ holding less). Only the monthly REGIME sizer survived, and it is in CHIMERA.
   means a new pre-registered QuantConnect test with auction orders, not a re-score of the old run.
 - Flagged as the two results in the ledger closest to the goal: the hype-fade short book with a
   50% stop (never run forward; dropped only because it shorts stocks) and NIGHT.
+
+## CORRECTION 2026-11-16 -- the attention FADE "PASS" (2026-10-27) was a benchmark artifact
+Applies to the entries above titled "FADE TRADE FOUND", "Fade 50% stop-loss validated on SMALL
+caps", "Three-engine stack" and "Volatility reduction: risk-balanced stack WORKS".
+The fade was dropped from CHIMERA at the end of October as a benchmark artifact (project plan:
+"Dead engines: futures trend (QC -6%/yr), attention fade (benchmark artifact)"), but no entry here
+said so, and the 2026-11-16 audit first repeated the PASS as a lead before finding this.
+Check from the recorded trades (data/fade_trades.csv, 1,002 trades, median hold 333 days):
+- the shorted stocks rose 9.0% on average (2017-21 +17.1%; 2021-25 +1.2%);
+- the hedge used in every fade test, the equal-weight average of same-size stocks, rose 21.7%;
+- IWM over the same windows rose 10.8%.
+Hedged short per trade: +12.7% vs the equal-weight average; +1.8% vs IWM (2017-21 -0.6%, 2021-25
++4.2%; MID +0.7%, SMALL +3.4%), before borrow fees and trading costs.
+Read: hyped weak-trend stocks lag an equal-weight average of their peers, but that average cannot
+be bought (it is rebalanced daily across hundreds of names and built from stocks with price
+history). Against a fund one can hold, the short earns about nothing. Status: DEAD, not "blocked
+by shorting". FADE_PUTS (2026-11-16) failed for the same underlying reason.
+Lesson: judge every hedged or relative result against something that can actually be held.
+
+## Recorded 2026-11-16 from other chats (results and ideas that were not in the repo)
+- Wikipedia + Google Trends attention spikes on a hand-picked list of well-known stocks (chat
+  "Wikipedia views stock signal backtest", script attn_spike_study.py, not in the repo): down-spikes
+  with both signals, 39 events, +4.0% median vs SPY over 21 days (mean +11.5%, five winners MSTR x2,
+  COIN, SMCI, HOOD, SOFI), positive median each year 2022-2026; Wikipedia-only -1.4%, Trends-only
+  +0.3%. Set aside as hindsight (the list is survivors). Unproven; needs a list fixed in advance
+  that includes dead companies.
+- Exchange-listing footprints (research + one check, claude project note 2026-11-16): 10 memecoins
+  added to BitGo's public code for Robinhood Chain: +7 days mean +3.4%, median -10.5%; two winners
+  carry it. Not a signal alone; a forward monitor was proposed, not built.
+- Proposed, not tested: Kalshi crypto contracts as a maker; 21:00-23:00 UTC as execution time for
+  crypto trades made anyway (the effect is Sharpe +0.64 before costs, destroyed by daily trading);
+  two-sided trend on big coins through futures.
+- QuantConnect files recovered into qc/ (see qc/README.md).

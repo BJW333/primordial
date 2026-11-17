@@ -254,6 +254,15 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `archive/test_volume_rotation.py` | Industry rotation on BUYING VOLUME vs on PRICE momentum. |
 | `archive/test_weekly_rotation.py` | Weekly (or monthly) cross-sectional rotation on S&P 400 / 500 / 600 names. |
 
+## Recovered from the chat workspace 2026-11-16 (were never copied into the repo; not re-run)
+
+| script | what it does |
+|---|---|
+| `archive/attention_short_trade.py` | the attention fade as an actual short trade on fresh mid caps, hedged with the equal-weight average (the hedge later shown to be the source of the profit) |
+| `archive/commodity_spikes.py` | after a commodity spikes on news, does it snap back or keep going? |
+| `archive/momentum_stop_math.py` | how much room a stop-and-buy-back on momentum has, before refining any signal |
+| `../qc/` | QuantConnect algorithm files (CHIMERA versions, TSY_CAL v1 / v2, the three-engine stack, Brain sentiment, futures lab); see `qc/README.md` |
+
 ## Other
 
 | script | what it does |
