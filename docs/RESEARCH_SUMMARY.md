@@ -83,13 +83,17 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 50 signals judged the same way
-`docs/SIGNAL_IDEAS.md` lists 73 ideas; 50 were testable on free data and were judged by
-`scripts/signal_bench.py` (22) and `scripts/signal_bench2.py` (28). Seven passed the rule, none is a
-strategy yet: late-evening crypto hours, pension rebalancing, an overnight stock picker (tiny stocks,
-unusable as tested), Treasury month-end on a bond fund, crypto funding carry (off since 2025),
-overnight persistence in funds (fading), and the new-coin-listing sag (an avoid rule). All eleven
-size dials failed.
+## Signal scorecard (2026-11-16 / 17): 100 signals judged the same way
+`docs/SIGNAL_IDEAS.md` lists 123 ideas; 100 were testable on free data and were judged by
+`scripts/signal_bench.py` (22), `signal_bench2.py` (28) and `signal_bench3.py` (50). Eleven passed the
+rule; none is a strategy yet. They come down to about five findings:
+- Bond funds rise into month-end (Treasury and corporate funds, pension rebalancing). Small, tradable
+  in size, weak over the last year.
+- The overnight-up / daytime-down pattern (stocks, funds). Real, fading, hard to trade.
+- Crypto funding carry and late-evening hours. Carry has been switched off since 2025.
+- "The hot coin sags": new listings, young coins and crowded coins lag old and uncrowded ones.
+- One size dial (financial conditions) passed but rests on revised data and is unverified.
+Rumour-mill ideas: 0 of about 45. Macro lead-lag: 0 of 14. Size dials: 1 of 18.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.

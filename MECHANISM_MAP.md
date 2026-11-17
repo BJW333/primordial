@@ -2104,3 +2104,53 @@ Not licensed: other windows, thresholds or universes for any signal; promoting a
 a KEEP a strategy. Each KEEP's next step is a separate pre-registered test on data not used here.
 Pooled information (not a verdict): of batch 1's signals, #1, #3, #38, #39 still pass the luck cut
 across all 50.
+
+## SIGNAL BENCH, BATCH 3 (50 more signals, 101-150) -- 4 KEEP by the rule, each with a caveat 2026-11-17
+scripts/signal_bench3.py, frozen at commit 176a2cf before any real-data run (fake-price run kept
+nothing: logs/signal_bench3_noise.txt). Log: logs/signal_bench3.txt (with after-the-verdict notes from
+scripts/signal_bench3_notes.py). Ideas and sources: docs/SIGNAL_IDEAS.md, "BATCH 3". Not hand-signed
+(Blake, 00:06 ET: "another 50 signal ideas completely different then write a script to test them").
+Same judge. Pass rule: luck p passes a 10% false-discovery cut across all 100 signals of batches 1-3;
+score positive in both halves and at double costs; own return positive at double costs; 100+ active
+periods. 2,000 broken versions per signal.
+
+KEEP by the rule (score; halves; luck p):
+- #112 financial-conditions dial (half size in the S&P when the Chicago Fed index is higher than 4
+  weeks ago): +0.24 (Sharpe 0.88 against 0.64 at a fixed size); +0.16 / +0.34; p 0.0005; +0.17 on
+  CHIMERA's picker. The first size dial of 18 to pass. UNVERIFIED: the index is re-estimated every
+  week, so today's file contains later knowledge. Of 136 archived releases recovered, the tighter /
+  looser reading as published differs from today's file in 11% of weeks. The archive blocked the
+  rest of the download, so the rule has not been run on as-published data. Treat as not proven.
+- #137 old coins (of the 30 most-traded coins, the 10 listed longest, monthly): +1.36; +0.91 /
+  +1.78; p 0.001. Picks +31% a year (plain average) against -7% for the 30 and +25% for Bitcoin.
+  Picks: XRP, BNB, ETH, BTC, ADA, LTC, LINK, TRX. Against Bitcoin alone the edge is +0.17 Sharpe;
+  worst drop -83%; correlation with Bitcoin 0.85. So: the 30 most-traded coins as a group lose, the
+  old ones do about as well as Bitcoin. A second confirmation of "avoid young, hot coins" (#67),
+  not a strategy.
+- #140 uncrowded coins (of Bitcoin and 12 large coins, hold the 3 with the lowest 7-day futures
+  funding, weekly): +0.68; +0.67 / +0.71; p 0.0125. Picks +81% a year (plain average) against +56%
+  for the 13 and +31% for Bitcoin; Sharpe 1.07 against Bitcoin's 0.55. Most picked: BNB, TRX, BCH,
+  DOT, SOL, AVAX; their funding averaged -7.3% a year against +9.5% for the group. CAVEATS:
+  concentrated (against Bitcoin: 2021 +263%, 2024 +42%, about zero in 2022, 2023, 2025, 2026);
+  worst drop -87%; correlation with Bitcoin 0.72. Daily correlation with #137's edge +0.11, so a
+  separate finding.
+- #102 corporate-bond month-end (LQD, last 4 trading days): +0.47; +0.42 / +0.56; p 0.0095. +2.8% a
+  year, Sharpe 0.70. Monthly correlation with #55 (Treasury month-end) +0.70: the same bet on
+  another fund, not a second edge. Sharpe 0.44 over 2021-26; 4 of the last 13 month-ends positive.
+
+Beat luck, failed a leg: #139 funding carry on the best 3 of 13 coins (second half -1.51: picking
+the highest payers stopped beating carrying all 13; negative at double costs); #110 the week before
+earnings (+0.16, both halves, p 0.0015; negative at double costs: the run-up is the size of a
+10 bp round trip).
+Not kept, luck p under 0.1: credit-spread dial (0.017, score +0.05), quarter-end window dressing
+(0.030), coins leaving exchanges (0.033; +0.54, both halves), inflation pricing -> commodities
+(0.035), fear stretch (0.039), crowd positioning (0.059), Asian-hours persistence (0.082), leverage
+build-up dial (0.083). The other 34: no (list in the log).
+Read: (1) of 100 signals judged, 11 passed the rule; they reduce to about five separate findings:
+bond month-end flows (#3, #55, #102), the overnight pattern (#1, #69, fading), crypto timing and
+carry (#39, #65, off since 2025), "the hot coin sags" (#67, #137, #140), and one unverified dial
+(#112). (2) Rumour-mill ideas scored 0 of about 45 across the three batches. (3) Macro lead-lag
+(dollar, real yields, mortgage rates, money supply, gold, oil, copper, chips) scored 0 of 14.
+Not licensed: other windows, thresholds, universes or lags; promoting a non-KEEP; treating #112 as
+proven before a run on as-published data; treating #137 / #140 as strategies before a test on
+another exchange's coins.

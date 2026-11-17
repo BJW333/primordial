@@ -1,0 +1,29 @@
+{
+ "id": 139,
+ "name": "funding carry, best coins",
+ "kind": "edge",
+ "ann": 365,
+ "start": "2020-01-27",
+ "end": "2026-10-25",
+ "n": 2464,
+ "n_act": 169,
+ "T": 1.6585829402828032,
+ "T_h1": 3.4553736570063673,
+ "T_h2": -1.5093060730613705,
+ "T_2x": -1.1525496284677004,
+ "own_sh": 5.73213973998447,
+ "own_sh_2x": 3.673721156608475,
+ "bench_sh": 6.423048577190837,
+ "ann_ret": 0.101656841862824,
+ "worst": -0.014978946954327554,
+ "p": 0.0004997501249375312,
+ "null_med": -4.1464624115175095,
+ "null_95": -3.5666415630767405,
+ "K": 2000,
+ "note": "price gaps between the spot and futures legs are not modelled",
+ "info": {
+  "weeks on": 169,
+  "weeks": 352,
+  "most carried": "LINK XRP ADA DOGE LTC"
+ }
+}

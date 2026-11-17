@@ -303,3 +303,5 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 - `signal_bench.py` -- one scorecard for the 50 ideas in `docs/SIGNAL_IDEAS.md`: 23 run on free or on-disk data, 27 listed with the reason they cannot run yet. Rules in its docstring. `--smoke`, `--fetch`, `--status`, `--run [--noise]`, `--report`.
 - `signal_bench2.py` -- batch 2 of the scorecard: 28 more signals (23 new, 5 of batch 1's made testable), all on free data; rules in its docstring. `--smoke`, `--fetch`, `--status`, `--run [--noise]`, `--report`. Result 2026-11-17: 4 KEEP by the rule, each with a caveat (`logs/signal_bench2.txt`).
 - `signal_bench2_notes.py` -- after-the-verdict descriptions of batch 2's four KEEPs (which funds, which years); info only.
+- `signal_bench3.py` -- batch 3 of the scorecard: 50 new signals (101-150) on free data; rules in its docstring. Result 2026-11-17: 4 KEEP by the rule, each with a caveat (`logs/signal_bench3.txt`).
+- `signal_bench3_notes.py` -- after-the-verdict descriptions of batch 3's four KEEPs; info only.

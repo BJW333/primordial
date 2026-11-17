@@ -219,6 +219,24 @@ Sources for batch 2:
 - Korean premium claims: https://cryptopotato.com/negative-kimchi-premium-suggests-upcoming-bitcoin-btc-rally/ ; https://www.financemagnates.com/cryptocurrency/news/bitcoin-price-looks-bullish-as-kimchi-premium-surges-to-11/
 - Named without a link (not looked up tonight): Ariel 1990; Lakonishok and Smidt 1988; Driesprong, Jacobsen and Maat 2008; Gayed 2014; Heston, Korajczyk and Sadka 2010; Gervais, Kaniel and Mingelgrin 2001; Da, Engelberg and Gao 2015.
 
+## RESULTS, batch 3 (run 2026-11-17, `scripts/signal_bench3.py`, log `logs/signal_bench3.txt`)
+All 50 judged (rules frozen in commit 176a2cf). 100 signals have now been judged on one scorecard;
+11 passed the rule. Four in this batch:
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 140 | Uncrowded coins: the 3 of 13 large coins with the lowest futures funding | KEEP: Sharpe 1.07 against Bitcoin's 0.55 | Nearly all from 2021 and 2024; worst drop 87% |
+| 137 | Old coins: the 10 longest-listed of the 30 most-traded | KEEP: +31% a year against -7% for the 30 | No better than Bitcoin alone; confirms "avoid young, hot coins" |
+| 102 | Corporate-bond month-end | KEEP: +2.8% a year, Sharpe 0.70 | The same bet as #55 (correlation 0.70); weak over the last year |
+| 112 | Financial-conditions dial | KEEP: Sharpe 0.88 against 0.64 | The index is rewritten every week with later data; not yet run on as-published figures |
+| 110, 139 | Week before earnings; funding carry on the best coins | Beat luck, failed costs / second half | |
+| 113, 103, 143, 118, 123, 141, 148, 142 | Credit dial, window dressing, exchange outflows, breakevens, fear stretch, crowd positioning, Asian hours, leverage dial | Luck p 0.02-0.08, not kept | |
+| the other 34 | | No | |
+
+Across all three batches: rumour-mill ideas 0 of about 45; macro lead-lag 0 of 14; size dials 1 of 18
+(and that one unverified). What passes is forced or paid flow, and avoiding whatever is new, hot or
+crowded.
+
 ## BATCH 3 (added 2026-11-17): 50 more (101-150), none a repeat, all testable from free data
 Blake, 00:06 ET: "another 50 signal ideas completely different then write a script to test them".
 Script: `scripts/signal_bench3.py` (rules in its header, frozen before the run). Odds are my judgment
