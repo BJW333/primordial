@@ -119,8 +119,8 @@ Passed the rule but did not hold up: industry seasonality, small caps in January
 bounce, last week's losers, the overbought exit, the inside day.
 Tallies: trend rules outside coins 0 of 39; bar patterns 0 real of 50; size dials 2 of 34; macro and
 cross-market lead-lag 0 of about 17; sky, weather and calendar lore 0 of 8; fear gauges 0 of 12; company
-events from filings 0 of 9; new data in batch 8 (implied correlation, dispersion, yield-curve hump, 9-day
-fear, Bitcoin order book) 0 of 9; prunings of CHIMERA's picks 0 of 2. Batch 4's fake-price run kept one
+events from filings 0 of 9; new data and cross-market rules in batch 8 (implied correlation,
+dispersion, yield-curve hump, 9-day fear, Bitcoin order book, VIX with stocks, coins against stocks) 0 of 11; prunings of CHIMERA's picks 0 of 2. Batch 4's fake-price run kept one
 signal of 100 from noise: expect about one false pass per large batch.
 - Thin fifth: large coins bounce in the 6 hours after a 6% fall in 6 hours (#596; relatives #625, #648).
   Most of it in 2021, twice as large in an uptrend as in a downtrend, and it needs fills in a falling
