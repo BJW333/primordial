@@ -1,0 +1,116 @@
+  SMOKE
+  calendar windows land on the right days (last 4, 8th- to 4th-last, business days 5-9); unfinished months are blank -> ok
+  option-expiry week is the week of the third Friday; the week after follows it -> ok
+  chosen-months rule: a planted month-end gain in a third of months is found (score +1.09, broken versions' 99th pct +0.73); 'out' works -> ok
+  night against day: a planted night gain is found (score +0.58, broken versions' median -1.43) -> ok
+  the weekend flag marks only the Monday after Bitcoin fell from Friday's close to Sunday's -> ok
+  SMOKE OK
+
+  LOOK-AHEAD CHECK
+  CHECK (24 conditional daily rules) OK: none uses later data
+  CHECK OK: none of the signals checked uses later data
+
+  SIGNAL BENCH, BATCH 9 -- FAKE PRICES (nothing should be kept): 50 signals judged
+
+  NIGHT AGAINST DAY
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  656 night only, gold and silver                  2006-05-01 2026-11-13  -0.19    -0.43    +0.05   -0.73      +0.07  0.0565  no
+  657 night only, 5 bond funds                     2007-05-01 2026-11-13  -1.95    -1.84    -2.05   -4.15      -1.65  0.1269  no
+  652 night only, 5 Asian funds                    2004-11-01 2026-11-13  -0.62    -0.59    -0.65   -1.43      -0.47  0.1744  no
+  651 night only, 11 foreign stock funds           2004-11-01 2026-11-13  -1.10    -0.98    -1.23   -2.37      -0.77  0.2249  no
+  654 night only, 4 US index funds                 2000-06-01 2026-11-13  -0.84    -1.08    -0.60   -1.74      -0.68  0.3588  no
+  655 night only, 9 US sector funds                1999-01-04 2026-11-13  -1.31    -1.16    -1.46   -2.61      -1.28  0.5327  no
+  653 night only, 4 European and American funds    2004-11-01 2026-11-13  -1.21    -0.73    -1.69   -1.95      -0.89  0.9855  no
+
+  FORCED AND SCHEDULED FLOWS
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  666 stocks into month-end when they led: out     2002-08-22 2026-11-13  +0.32    +0.08    +0.55   +0.30      +0.00  0.0295  no
+  665 stocks into month-end when they lagged       2002-08-22 2026-11-13  +0.21    +0.21    +0.21   +0.19      +0.17  0.0325  no
+  661 bond month-end in refunding months           2002-08-22 2026-11-13  +0.31    -0.14    +0.75   +0.29      +0.34  0.0845  no
+  687 stocks after pensions sold                   2002-08-28 2026-11-13  +0.23    +0.16    +0.30   +0.20      +0.19  0.1254  no
+  673 commodity index roll: out                    2006-03-01 2026-10-30  +0.12    +0.37    -0.13   +0.09      +0.07  0.2484  no
+  664 bond give-back                               2002-08-01 2026-10-30  +0.04    -0.15    +0.23   -0.00      +0.14  0.3263  no
+  663 bond quarter-end                             2002-08-22 2026-11-13  +0.08    +0.04    +0.13   +0.06      +0.11  0.4768  no
+  660 municipal coupons                            2007-10-01 2026-10-30  -0.18    -0.45    +0.10   -0.30      -0.07  0.5572  no
+  671 before the auction: out                      2002-07-31 2026-11-13  -0.15    -0.11    -0.19   -0.19      +0.06  0.6697  no
+  672 volatility falling fast                      2000-07-12 2026-11-13  -0.15    +0.34    -0.60   -0.19      -0.13  0.7171  no
+  658 month-end, Treasury and aggregate bond funds 2003-10-01 2026-10-30  -0.28    -0.24    -0.33   -0.42      -0.09  0.7306  no
+  670 after the auction                            2002-07-31 2026-11-13  -0.18    -0.05    -0.31   -0.22      -0.09  0.7831  no
+  669 dash for cash: out                           1993-03-01 2026-10-30  -0.18    -0.47    +0.12   -0.21      -0.13  0.8071  no
+  668 threshold rebalancing, stocks: out           2003-08-06 2026-11-13  -0.27    -0.41    -0.12   -0.31      -0.19  0.8671  no
+  662 bond month-end in the other months           2002-08-22 2026-11-13  -0.05    -0.03    -0.07   -0.09      -0.00  0.9045  no
+  659 month-end, junk and emerging-market bonds    2008-01-02 2026-10-30  -0.40    -0.17    -0.61   -0.48      -0.35  0.9090  no
+  667 threshold rebalancing, bonds                 2003-08-06 2026-11-13  -0.44    -0.57    -0.31   -0.50      -0.36  0.9690  no
+
+  THE FEAR PREMIUM IN NEW PLACES
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  681 weak close around a Fed decision             2003-01-23 2026-11-13  +0.23    +0.47    +0.02   +0.18      +0.25  0.0905  no
+  682 lone weak close                              2000-06-13 2026-11-13  +0.16    +0.09    +0.23   +0.09      +0.17  0.1059  no
+  677 weak close, 12 industry funds                2006-07-03 2026-11-13  +0.04    -0.11    +0.18   -0.18      -0.08  0.1109  no
+  686 Bitcoin fell over the weekend                2017-08-21 2026-10-30  +0.21    -0.26    +0.62   +0.08      +0.18  0.1724  no
+  685 weak close the week after expiry             2000-06-01 2026-11-13  +0.00    -0.18    +0.20   -0.09      +0.01  0.3133  no
+  684 weak close in option-expiry week             2000-06-01 2026-11-13  -0.01    +0.20    -0.26   -0.09      -0.00  0.3458  no
+  700 the day everything was sold                  2002-08-01 2026-11-13  -0.10    -0.31    +0.08   -0.19      -0.06  0.5082  no
+  679 weak close on a Monday                       2000-06-01 2026-11-13  -0.10    -0.12    -0.09   -0.20      -0.09  0.5382  no
+  683 weak closes in a cluster                     2000-06-06 2026-11-13  -0.13    +0.08    -0.37   -0.22      -0.11  0.5507  no
+  678 weak close on a Friday                       2000-06-01 2026-11-13  -0.18    -0.29    -0.07   -0.28      -0.18  0.6632  no
+  676 junk bonds after a weak stock close          2008-01-02 2026-11-13  -0.37    -0.21    -0.54   -0.62      -0.36  0.7236  no
+  674 short-volatility fund after a weak close     2011-10-05 2026-11-13  -0.33    -0.05    -0.60   -0.50      -0.36  0.7341  no
+  675 short-volatility fund after a VIX jump       2011-10-05 2026-11-13  -0.29    -0.40    -0.19   -0.41      -0.31  0.7386  no
+  680 weak close, Tuesday to Thursday              2000-06-01 2026-11-13  -0.47    -0.41    -0.55   -0.63      -0.43  0.9525  no
+
+  COIN STRUCTURE
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  690 crash bounce, the coin fell alone            2020-10-12 2026-10-25  -0.39    -0.17    -0.73   -1.23      -0.27  0.1249  no
+  693 the stronger of Bitcoin and Ether            2017-10-07 2026-10-31  +0.32    -0.39    +1.06   +0.28      +0.05  0.1554  no
+  692 uptrend, crowded                             2021-01-06 2026-10-31  +0.38    +0.45    +0.31   +0.35      +0.11  0.1994  no
+  691 uptrend, uncrowded                           2021-01-06 2026-10-31  +0.22    +0.20    +0.23   +0.17      +0.02  0.2669  no
+  689 crash bounce, Bitcoin crashed too            2020-10-12 2026-10-25  -0.79    -0.64    -1.11   -1.73      -0.65  0.3338  no
+  698 Bitcoin near its high                        2020-09-01 2026-10-31  +0.09    +0.01    +0.17   +0.05      -0.50  0.3428  no
+  688 old coins with the trend gate                2021-03-01 2026-10-30  +0.05    +0.08    +0.01   +0.01      +0.14  0.3958  no
+  699 rising floor                                 2020-09-01 2026-10-31  -0.18    -0.38    +0.02   -0.35      -0.67  0.4828  no
+  696 funding falling                              2021-01-04 2026-10-25  -0.28    -0.68    +0.10   -0.37      -0.31  0.6552  no
+  694 uptrend, not stretched                       2020-09-30 2026-10-31  -0.35    +0.12    -0.78   -0.51      -0.78  0.6607  no
+  695 uptrend, stretched                           2020-09-30 2026-10-31  -0.24    -0.30    -0.15   -0.31      -0.54  0.6722  no
+  697 both quiet measures with the trend gate      2021-01-11 2026-10-25  -0.34    -0.31    -0.37   -0.38      -0.35  0.7356  no
+
+      #651 night % a year before costs: 0.3; day % a year: -1.0
+      #652 night % a year before costs: 0.4; day % a year: -2.0
+      #653 night % a year before costs: -3.8; day % a year: 2.6
+      #654 night % a year before costs: 0.8; day % a year: 0.2
+      #655 night % a year before costs: -0.7; day % a year: -0.6
+      #656 night % a year before costs: 6.1; day % a year: -0.4
+      #657 night % a year before costs: 0.1; day % a year: -1.1
+      #661 months chosen: 97 of 291; % per window, chosen / other months: +0.32 / +0.02
+      #662 months chosen: 194 of 291; % per window, chosen / other months: +0.02 / +0.32
+      #663 months chosen: 97 of 291; % per window, chosen / other months: +0.13 / +0.11
+      #665 months chosen: 111 of 291; % per window, chosen / other months: +0.21 / -0.31
+      #666 months chosen: 180 of 291; % per window, chosen / other months: -0.31 / +0.21
+      #672 share of days in: 0.17; next-period % on its days / other days: -0.010 / +0.003
+      #676 share of days in: 0.18; next-period % on its days / other days: -0.009 / +0.001
+      #677 share of days in: 0.22; next-period % on its days / other days: +0.009 / -0.014
+      #678 share of days in: 0.04; next-period % on its days / other days: -0.018 / +0.002
+      #679 share of days in: 0.04; next-period % on its days / other days: -0.000 / +0.002
+      #680 share of days in: 0.12; next-period % on its days / other days: -0.034 / +0.006
+      #681 share of days in: 0.01; next-period % on its days / other days: +0.112 / +0.004
+      #682 share of days in: 0.02; next-period % on its days / other days: +0.067 / +0.000
+      #683 share of days in: 0.06; next-period % on its days / other days: -0.003 / +0.002
+      #684 share of days in: 0.05; next-period % on its days / other days: +0.016 / +0.001
+      #685 share of days in: 0.05; next-period % on its days / other days: +0.019 / +0.001
+      #686 share of days in: 0.05; next-period % on its days / other days: +0.049 / -0.006
+      #687 months chosen: 180 of 290; % per window, chosen / other months: +0.16 / -0.13
+      #688 weeks in: 172; weeks: 336
+      #689 trades a week, each: 0.47; trades a week, group: 3.7; share of time in: 0.023; net return per trade, %: -0.138
+      #690 trades a week, each: 0.34; trades a week, group: 2.7; share of time in: 0.015; net return per trade, %: -0.064
+      #691 share of days in: 0.2; next-period % on its days / other days: +0.021 / -0.073
+      #692 share of days in: 0.32; next-period % on its days / other days: +0.038 / -0.098
+      #693 share of days in: 0.32; next-period % on its days / other days: +0.023 / -0.096
+      #694 share of days in: 0.41; next-period % on its days / other days: -0.096 / -0.075
+      #695 share of days in: 0.08; next-period % on its days / other days: -0.168 / -0.076
+      #697 weeks in: 154; weeks: 302
+      #698 share of days in: 0.56; next-period % on its days / other days: -0.090 / -0.064
+      #699 share of days in: 0.59; next-period % on its days / other days: -0.075 / -0.075
+
+  score = Sharpe of (signal - the same things at the signal's average size). luck p = share of 2000 broken versions scoring at least as well.
+  KEEP = passes a 10% false-discovery cut across all 50 signals judged in batches 1-9, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active periods.
+  VERDICT, BATCH 9: nothing kept

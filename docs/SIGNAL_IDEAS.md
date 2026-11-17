@@ -1002,3 +1002,81 @@ Sources for batch 8 (looked up):
 - Order-book imbalance in crypto: https://towardsdatascience.com/price-impact-of-order-book-imbalance-in-cryptocurrency-markets-bf39695246f6 ; https://arxiv.org/pdf/2602.00776
 - Dividend month premium (the ex-day idea that could not be tested): https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660
 - Named without a link: Cochrane and Piazzesi 2005; Cheng and Madhavan 2009.
+
+## BATCH 9 (added 2026-11-17): 50 price and structural patterns (651-700)
+Blake, 13:08 ET: "do some research and come up with 50 more price or structural pattern ideas that have a
+high probability of working; be very creative, come up with new ideas, and test them".
+Exact rules: header of `scripts/signal_bench9.py`, frozen before the run. After 550 signals everything that
+survived is a flow or a premium with a mechanical reason, and nothing that was only a shape on a chart did.
+So all 50 have a mechanism: who trades when (night against day), forced and scheduled flows, the fear
+premium of batch 8 in new places, and the structure of coin markets. Stated odds before the run: night
+against day in foreign funds about 60%; month-end in the other bond funds about 50%; the slices of the
+weak close mostly pass as relatives of the known bounce, so what matters there is each pair; the gated
+coin picks about 50%; everything else 5-20%.
+Looked up and left out because they were already tested: the day before a holiday (#54), option-expiry week
+(#28), the Bitcoin weekend futures gap (#45), the month-end dollar (#242), turn of the month (#27).
+New luck tests: for night against day, a coin toss each day for which half is held; for rules that pick
+months, the same number of months picked at random.
+
+| # | Signal | Family | The idea / source |
+|---|---|---|---|
+| 651 | Night only, 11 foreign stock funds | night against day | Foreign funds trade in New York while their home markets are shut: the home session arrives in the night. Overnight drift: Knuteson; Lachance |
+| 652 | Night only, 5 Asian funds | night against day | Asian markets have no overlap with New York: all of their session is in the night |
+| 653 | Night only, 4 European and American funds | night against day | European and American markets overlap New York for part of the day: prediction, less than Asia |
+| 654 | Night only, 4 US index funds | night against day | The overnight drift in US stocks (well documented; batch 7 saw it in 2016-26) |
+| 655 | Night only, 9 US sector funds | night against day | The same across sectors |
+| 656 | Night only, gold and silver | night against day | Gold is bought in Asian and London hours and sold in New York hours (R) |
+| 657 | Night only, 5 bond funds | night against day | Foreign official buyers of Treasuries work outside US hours (my own; low odds) |
+| 658 | Month-end, Treasury and aggregate bond funds | forced and scheduled flows | Finding B in funds not yet tested: index extension buying at month-end |
+| 659 | Month-end, junk and emerging-market bonds | forced and scheduled flows | The same in credit: corporate and emerging-market indexes also rebalance at month-end |
+| 660 | Municipal coupons | forced and scheduled flows | Municipal coupons and principal are paid on the 1st: the cash is reinvested in the first days (LPL, Western Asset on muni seasonals) |
+| 661 | Bond month-end in refunding months | forced and scheduled flows | New 10- and 30-year bonds from the quarterly refunding enter the indexes at the end of those months: the largest extensions (ITC Markets) |
+| 662 | Bond month-end in the other months | forced and scheduled flows | The other half |
+| 663 | Bond quarter-end | forced and scheduled flows | Quarterly pension and balanced-fund rebalancing on top of the monthly |
+| 664 | Bond give-back | forced and scheduled flows | Is the month-end gain handed back in the first days? (my own) |
+| 665 | Stocks into month-end when they lagged | forced and scheduled flows | The stock side of #3: pensions buy stocks at month-end after stocks lagged |
+| 666 | Stocks into month-end when they led: out | forced and scheduled flows | The mirror: pensions sell stocks at month-end after stocks led |
+| 667 | Threshold rebalancing, bonds | forced and scheduled flows | Harvey, Mazzoleni, Melone 2025: funds that rebalance on a threshold buy bonds after stocks outrun them |
+| 668 | Threshold rebalancing, stocks: out | forced and scheduled flows | The same paper: stocks are lower the next day |
+| 669 | Dash for cash: out | forced and scheduled flows | Etula, Rinne, Suominen, Vaittinen 2020: institutions sell before month-end to raise cash for payments |
+| 670 | After the auction | forced and scheduled flows | Lou, Yan, Zhang 2013: yields rise into Treasury auctions and fall after |
+| 671 | Before the auction: out | forced and scheduled flows | The same paper: the days into the auction are weak |
+| 672 | Volatility falling fast | forced and scheduled flows | Funds that target a volatility level buy as realised volatility falls (my own; dials on the level failed, this is the change) |
+| 673 | Commodity index roll: out | forced and scheduled flows | Mou 2011: commodity index funds roll on business days 5-9 and are front-run |
+| 674 | Short-volatility fund after a weak close | the fear premium in new places | Batch 8: the bounce is a fear premium. A short-volatility fund is paid the fear premium directly (my own) |
+| 675 | Short-volatility fund after a VIX jump | the fear premium in new places | The same, with the fear measured by the VIX itself |
+| 676 | Junk bonds after a weak stock close | the fear premium in new places | Junk bonds trade like stocks in a panic: does credit collect the same premium? (my own) |
+| 677 | Weak close, 12 industry funds | the fear premium in new places | Does the bounce live in narrow industry funds (chips, biotech, banks, builders, miners)? |
+| 678 | Weak close on a Friday | the fear premium in new places | A weekend is two more days of risk: is fear before a weekend paid more? (my own) |
+| 679 | Weak close on a Monday | the fear premium in new places | Traders' 'turnaround Tuesday' (R) |
+| 680 | Weak close, Tuesday to Thursday | the fear premium in new places | The other half |
+| 681 | Weak close around a Fed decision | the fear premium in new places | Fear of a scheduled event (my own) |
+| 682 | Lone weak close | the fear premium in new places | Is a first scare paid, or only repeated ones? (my own) |
+| 683 | Weak closes in a cluster | the fear premium in new places | The other half |
+| 684 | Weak close in option-expiry week | the fear premium in new places | Option dealers' hedging damps moves into expiry and releases them after (R) |
+| 685 | Weak close the week after expiry | the fear premium in new places | The other half |
+| 686 | Bitcoin fell over the weekend | the fear premium in new places | Bitcoin trades through the weekend: a weekend fall is Monday's fear, known before the open (my own) |
+| 687 | Stocks after pensions sold | forced and scheduled flows | Harvey and others: rebalancing pressure reverses within days |
+| 688 | Old coins with the trend gate | coin structure | Batch 8 gated two of the three quiet-coin picks; this is the third |
+| 689 | Crash bounce, Bitcoin crashed too | coin structure | In stocks the bounce belongs to the market's fall. Is that true in coins? |
+| 690 | Crash bounce, the coin fell alone | coin structure | The other half: a coin that crashed alone |
+| 691 | Uptrend, uncrowded | coin structure | Findings C and D through time instead of across coins: an uptrend nobody is paying up for (my own) |
+| 692 | Uptrend, crowded | coin structure | The other half: an uptrend with crowded futures |
+| 693 | The stronger of Bitcoin and Ether | coin structure | Relative strength between the two largest coins (dual momentum) |
+| 694 | Uptrend, not stretched | coin structure | Do blow-offs pay? An uptrend that is not yet stretched (my own) |
+| 695 | Uptrend, stretched | coin structure | The other half |
+| 696 | Funding falling | coin structure | Crowding measured against a coin's own past instead of against other coins (my own) |
+| 697 | Both quiet measures with the trend gate | coin structure | Both quiet measures at once, with the gate that worked in batch 8 |
+| 698 | Bitcoin near its high | coin structure | A trend gate that is not a moving average: distance from the high |
+| 699 | Rising floor | coin structure | A trend gate from price structure: higher weekly lows (my own) |
+| 700 | The day everything was sold | the fear premium in new places | A day when stocks and bonds both fall is forced selling by funds that hold both (my own; bonds side of #614) |
+
+Sources for batch 9 (looked up):
+- Cash raised before month-end: https://academic.oup.com/rfs/article/33/1/75/5494694
+- Rebalancing pressure, calendar and threshold: https://www.nber.org/papers/w33554
+- Treasury auction cycle: https://econpapers.repec.org/RePEc:oup:rfinst:v:26:y:2013:i:8:p:1891-1912
+- Commodity index roll: https://papers.ssrn.com/abstract=1716841
+- Overnight against intraday returns: https://arxiv.org/pdf/2010.01727 ; https://www.advisorperspectives.com/articles/2022/06/24/night-moves-is-the-overnight-drift-the-grandmother-of-all-market-anomalies
+- Month-end index extensions: https://www.itcmarkets.com/itc-egb-gilt-and-ust-month-end-extensions/
+- Municipal reinvestment seasonals: https://www.lpl.com/research/blog/summer-seasonal-technicals-in-municipal-bonds-a-reliable-tailwind.html
+- Already tested, looked up again: option-expiry week https://quantpedia.com/strategies/option-expiration-week-effect ; pre-holiday https://quantpedia.com/strategies/pre-holiday-effect
