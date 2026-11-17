@@ -2792,3 +2792,154 @@ funds; and #665 inside the dip-bounce test as a separate leg. #686 once more on 
 (Bitstamp from 2012).
 Not licensed: trading the Friday, cluster or expiry-week slices; night-only holding; the give-back
 (#664); #695 as a strategy (it is 2021); sizing anything on batch 8's -40% figure for the gated coins.
+
+## SIGNAL BENCH, BATCH 10 (50 structural signals with no scheduled fund flows, 701-750: twins and baskets, carry, stale prices and venues, anchors, coin market structure, capital structure) -- 4 KEEP by the rule, no new finding: two are the dip bounce seen through a spread (#705, #748), two are the coin uptrend (#726, #731). Carry 0 of 9 2026-11-17
+scripts/signal_bench10.py, frozen at commit b5ee233 before any real-data run (smoke test passes;
+look-ahead check passes for the 49 daily rules and the hourly rule; the fake-price run kept nothing:
+logs/signal_bench10_noise.txt). Log: logs/signal_bench10.txt (with after-the-verdict notes from
+scripts/signal_bench10_notes.py). Ideas and sources: docs/SIGNAL_IDEAS.md, "BATCH 10". Not hand-signed
+(Blake, 13:41 ET: "create 50 new signals that are structural, completely new and creative, and are not
+based on any scheduled fund selling, and test them").
+Data: batches 5-9, plus 20 stocks and funds from Yahoo, the USDC/USDT price from Binance, and FRED
+series for spot oil, spot gas, 3-month interest rates and the Baa spread (data/signal_bench10/). Changed
+before the freeze and said so in the rules: CCL/CUK dropped (Yahoo has no CUK history); the Baa spread
+used for #718 instead of the high-yield spread (FRED now serves only 3 years of it).
+"Structural" here means a relation that holds because of how things are built, not because a fund must
+trade on a date: two wrappers of one asset, a fund and its parts, who is paid to hold, prices that
+cannot update at the same time, where orders and holders' cost sit. Pass rule as before, false-discovery
+cut across all 650 signals.
+
+KEEP by the rule: #705, #726, #731, #748 (4). Stated before the run: 3 to 8 passes; share-class twins
+about 40% (failed, close); stale bond funds about 40% (failed two legs); "above holders' cost" about 50%
+(failed); carry about 25% (0 of 9).
+
+1. TWINS AND BASKETS (12): 2 KEEP, both the dip bounce.
+- #705 S&P fund when it is cheap to its own sectors (3-day gap in the bottom tenth of its past year) ->
+  next day: +0.46; +0.45 / +0.47; p 0.006. +0.19% on its days (11% of days) against +0.02%; bought at
+  the next open and held to the open after +0.19%; a day late +0.20%; +4.6% a year. WHAT IT MARKS: the
+  S&P fund fell 0.32% over the 3 days into its days; 63% of them are in rough months; in calm months its
+  days made +0.03%, in rough months +0.27%; 27% follow a weak close (+0.37% after one, +0.12%
+  otherwise). The gap between the fund and its sectors is 0.22% on a typical day and closes; what pays
+  is that the gap opens when the market is being sold. Finding A through a different window.
+- #748 country twins (EWA/EWC, EWY/EWT, EWG/EWU; hold the leg that is 2 standard deviations cheap until
+  the gap closes): +0.63; +0.88 / +0.28; p 0.0005. +5.5% a year against +2.9% for the same funds at the
+  same size; a day late +0.46; by third +1.04 / +0.48 / +0.21 (fading). 20% of held days follow the
+  leg's own weak close: those made +0.27%, the rest +0.03% (other days +0.03%). So nearly all of it is
+  the foreign-fund weak-close bounce (#385).
+- NOT KEPT: share-class twins (#701: GOOG/GOOGL, BRK-A/B and four more) +0.46, p 0.0335, first half
+  +0.14; junk-fund twins (#702) +0.33, second half negative; aggregate bond fund cheap to its parts
+  (#709) beat luck, second half negative; gold-fund, Treasury-fund and industry twins, EFA, EEM and the
+  dollar fund against their parts, sectors against their biggest stocks: nothing.
+
+2. CARRY (9): 0 KEEP. Oil fund in contango +0.26 and in backwardation -0.28 (the wrong way round for
+carry); gas fund +0.05; currency carry -0.06 and -0.12; short volatility in contango +0.19 (p 0.14), in
+backwardation -0.23, near-end calm -0.05; junk bonds when the spread is wide +0.11. Being paid to hold
+did not show up as an edge over holding the same funds at the same size.
+
+3. STALE PRICES AND VENUES (8): 0 KEEP. Slow bond funds after their own up day (#721): beat luck (p
+0.004), second half negative and negative at double costs: +0.74 in the first half
+  (2011-2018), -0.12 since.
+After their liquid cousin rose: -0.36. Crypto stocks from open to close after Bitcoin rose 3%+ overnight
+(#723): +0.33% against -0.15%, +0.34, p 0.08, not kept. Coins an hour behind Bitcoin (#725): beat luck,
+dies at costs. Index funds after Bitcoin fell on a weeknight: nothing. The control behaved: fast funds
+do not follow their own up days (-1.01).
+
+4. ANCHORS (8): 2 KEEP, both the coin uptrend.
+- #726 a coin for 5 days after a close above a round price level (1, 2, 5, 10, 20, 50...) that no close
+  of the prior 30 days was above: +1.06; +1.22 / +0.95; p 0.0005. +9.8% over the 5 days (88 events)
+  against +3.8% after a new 30-day high that crossed no level (1,568) and +1.1% for all days. The level
+  adds to the breakout. CAVEATS: by year (crossing / plain new high) 2021 +17.6% / +9.1% (36 events),
+  2024 +13.8% / +3.6% (14), 2022, 2023, 2025, 2026 about zero; Dogecoin +29.7% a time (16), Bitcoin
+  -0.2%, Litecoin -0.9%; the book's return is 2021 (+70%) and 2024 (+20%); in the market 2% of
+  coin-days.
+- #731 a coin while under 10% of the past 180 days' volume traded on days that closed above today's
+  close: +0.93; +1.11 / +0.71; p 0.007. +0.51% next day; 96% of its days are within 10% of the 180-day
+  high. But near the high WITH supply overhead made -0.02%, so the overhead measure adds something to
+  "near the high". By year 2021 +75%, 2022 -3%, 2023 +11%, 2024 +56%, 2025 -13%, 2026 -3%; since 2022
+  +0.28% a day. The coin trend (finding D) with a volume twist.
+- NOT KEPT: back above the holders' cost (#729) +0.73, p 0.0485; above last year's close, 8 coins (#733)
+  +1.05, second half +0.02; above the 180-day volume-weighted price (#728) +0.41, p 0.08; far under
+  holders' cost +0.09; just under a round number: out -0.88 (being just under a level is good, not bad);
+  above last year's close, index funds -0.13.
+
+5. COIN MARKET STRUCTURE (7): 0 KEEP. USDT in demand against USDC (#734) +0.58 in both halves, p 0.0775:
+the best of the misses. Funding evenly spread -0.94, dollar coins off their peg: out -0.98, futures
+share low -0.23, coins moving on their own +0.04, coins while liquid +0.05.
+
+6. CAPITAL STRUCTURE AND PARITY (6): 0 KEEP. Property cheap to bonds +0.23 (p 0.10); credit calm with
+stocks weak +0.09; utilities, oil stocks, inflation bonds against their anchors: nothing.
+
+VERDICT. 4 of 50; none is a new finding. Structure that is not a scheduled flow mostly failed: carry 0
+of 9, stale prices 0 of 8, coin market structure 0 of 7, capital structure 0 of 6. The two "twin" passes
+are the dip bounce measured as a spread; the two "anchor" passes are the coin uptrend. Near misses worth
+one more look on more data: share-class twins (#701), USDT in demand (#734), crypto stocks after an
+overnight Bitcoin rise (#723).
+Licensed next: nothing new from this batch; #705 and #748 belong inside the dip-bounce test as
+descriptive splits. Not licensed: trading round numbers or supply overhead as strategies (2021 and 2024
+are all of it); any carry rule.
+
+## SIGNAL AUDIT (all 650 signals of batches 1-10 checked: result files, price files, look-ahead by cutting the data, main passes worked out again from raw files, the pass rule applied once over everything) -- no signal uses later data; 10 verdicts change when the rule is applied once over all 650 (131 pass); one of my own audit recomputations was wrong and was fixed; caveats listed 2026-11-17
+scripts/signal_audit.py; full output logs/signal_audit.txt; re-run luck tests in out/signal_audit/.
+Asked by Blake, 14:06 ET: "review every single signal we have created; make sure they are valid and
+there are no issues and you haven't made any mistakes, and then list the ones that worked or passed".
+Nothing here changes a rule. Verdict changes below come only from applying the written pass rule
+consistently.
+
+WHAT WAS CHECKED AND WHAT CAME OUT
+1. RESULT FILES. 650 judged signals (1 planned signal, #37, was never run for lack of data), ids unique,
+no missing or non-finite numbers, no two signals with identical results. Own Sharpe above 3 only where
+already known and explained: #1 (tiny speculative stocks), #65 and #139 (funding carry).
+2. PRICE FILES. 101 daily files: no repeated or unsorted dates, no zero or negative prices, no high or
+low that contradicts the open or close. Days with no range (high = low) exist in 9 foreign funds, all
+before 2004 and before those funds' tests start. Moves over 25% a day are real (Amazon 1999-2001, crypto
+stocks, Dogecoin). One gap over 6 days in old files: September 2001.
+3. LOOK-AHEAD. Every signal was rebuilt with every data file cut at 2024-06-28 as it is read; a signal
+that uses only the past must give the same daily results before the cut. 612 of 650: identical. 32:
+results identical but the test could not cut their data files (Ken French files, some coin files), so
+they are not proven this way; none of them is on the list of signals that work today. 6 could not be
+rebuilt under the cut (#12, #238, #268, #269, #632, #638); none of them passed. 8 event rules (#15, #72,
+#258-#262, #266) differ only in the weeks before the cut, because they leave out an event whose holding
+period runs past the end of the data; compared 150 days before the cut they are identical. This is the
+first look-ahead test batches 1-4 have had.
+4. WORKED OUT AGAIN from the raw price files with plain code that shares nothing with the scorecard:
+#302 +0.18% against +0.01% (logged +0.19% / +0.01%); #211 +0.26% / +0.03% (same); #385 +0.22% / 0.00%
+(same); month-end TLT +0.34%, IEF +0.23%, LQD +0.23% (same); #667 +0.12% / +0.01% (same); #671 -0.18%
+over 486 auctions (same); #665 +1.02% in 111 months against -0.05% in 180 (same); #407 Sharpe 1.32
+against 0.79, worst drop -55% against -88% (logged 1.33); #596 +0.75% a trade, 1,627 trades, 62% gain
+(logged +0.74%, 1,683, 61%).
+   A MISTAKE OF MINE IN THE AUDIT: my first recomputation of #596 gave +0.48% a trade. The fault was in
+  the recomputation, not the signal: it ended a hold 6 hours after the first run of falling hours and
+  ignored later falls inside the hold, which is a different rule. Written as the rule is defined it
+  gives +0.75%. Both versions are in the log.
+5. THE PASS RULE, APPLIED ONCE. The rule says the luck p must pass a 10% false-discovery cut across
+every signal tested. Each batch applied that cut over the signals tested up to then, so early verdicts
+were made against a smaller pool. Applied once over all 650 (cut: p <= 0.0255): 131 pass. Against the
+batch-time verdicts, #668 (p 0.028) no longer passes, and 9 earlier signals now do: #29, #113, #212,
+#240, #278, #305, #340, #358, #362. Second look at those nine: #305, #358, #362 are the dip bounce
+(relatives of finding A); #340 is the coin trend; #278 (Ether while Ether/Bitcoin is above its 50-day
+average, else Bitcoin) holds in every third (+1.04 / +0.49 / +0.61, +0.47 since 2022): a real relative
+of the coin trend; #29 (Fed and jobs days) passes by a hair with a second half of +0.04; #113
+(credit-spread dial) lowers the return; #212 (winter half) is nothing before 1960 and negative since
+2022; #240 (steep curve -> bonds) is gone since about 2018. Those four go under "passed, not usable".
+6. FEWER BROKEN VERSIONS IN BATCHES 1 AND 2 (500 and 1,000 instead of 2,000). The 13 signals with p
+under 0.06 were judged again with 2,000: scores unchanged; p moved a little (#29 0.036 -> 0.025; #55
+0.009 -> 0.0065; #3 0.010 -> 0.0105). The list uses the 2,000 figures.
+
+ERRORS FOUND IN EARLIER WORK, ALL ALREADY RECORDED: the gated coins' worst drop depended on reading the
+gate on Mondays (corrected in batch 9); "bought at the next open" in batches 5 and 6 meant held to the
+open after (clarified in batch 7); batch 4's random-stock luck test left market exposure in (#251, moved
+to "not real"); batch 4's fake-price run kept one signal by chance.
+
+CAVEATS THAT STAND (not errors; limits of what a bar test can show)
+- Daily rules read the signal from a close and trade at that same close. Bought at the next open
+  instead: the dip bounce keeps about two-thirds; #667 keeps +0.07% of +0.12%; #665 keeps +0.81% of
+  +1.02%; foreign funds keep little.
+- The 8 and 13 large coins and the 10 largest stocks were chosen knowing which ones grew large. Scores
+  compare against holding the same names, so the edges stand, but the yearly returns quoted for coin
+  rules are returns of survivors.
+- Coin histories are 5 to 9 years: one or two bear markets. Most coin passes rest on 2021.
+- #112 is still unverified (its index is revised with later data); #39 was tested without costs.
+- A pass is a candidate. No signal has had its own pre-registered strategy test with real fills.
+
+THE LIST AFTER THE AUDIT: 650 judged, 131 pass the rule, 105 hold up on a second look (6 findings), 20
+real but not usable or nothing extra, 6 not real. docs/SIGNAL_CATALOG.md has every one with its numbers.

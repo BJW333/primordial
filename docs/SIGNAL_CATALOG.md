@@ -6,13 +6,13 @@ Ideas, sources and the reasoning behind each signal: `docs/SIGNAL_IDEAS.md`. Ful
 ## Count
 | | Signals |
 |---|---|
-| Ideas written down | 623 |
-| Tested on the scorecard | 600 |
-| Passed the test rule | 119 |
-| Work today after a second look | 97 (6 separate findings) |
-| Passed and real, but not usable now or nothing extra | 16 |
+| Ideas written down | 673 |
+| Tested on the scorecard | 650 |
+| Passed the test rule | 131 |
+| Work today after a second look | 105 (6 separate findings) |
+| Passed and real, but not usable now or nothing extra | 20 |
 | Passed the rule, not real | 6 |
-| Beat luck but failed one leg of the rule | 21 |
+| Beat luck but failed one leg of the rule | 24 |
 | Written down, not testable on free data | 23 |
 
 The scorecard: each signal's return is compared with holding the same thing at a fixed size. To pass it must beat 2,000 broken
@@ -21,7 +21,7 @@ be positive in both halves of its history and at double trading costs, earn a po
 periods. Rules are frozen in a commit before the real run. A pass is a candidate, not a strategy: none has had its own
 pre-registered strategy test yet, and nothing reaches 17% a year with a 10% worst drop on its own.
 
-## 1. Work today (97 signals, 6 findings)
+## 1. Work today (105 signals, 6 findings)
 
 **A. US stock funds bounce the day after a weak day**
 | # | Signal | Numbers | Catch |
@@ -41,7 +41,7 @@ pre-registered strategy test yet, and nothing reaches 17% a year with a 10% wors
 | 392 | The 10 largest US stocks the day after three down days | +0.22% against +0.06%; +0.47 bought at the next open | 5 bp a side assumed; the weak close itself does not survive costs in single stocks |
 | 618 | Index funds the day after a weak close while under the 200-day average | +0.34% next day against +0.11% for a weak close above the average; score +0.68 against +0.32 | Shows where the bounce is biggest (also rough months, VIX jumps, month-end); read off the same history, so not a filter to trade on yet |
 
-The same finding seen another way (42 more passes; score in brackets; * = holds only when bought at the close, not at the next open): #351 two down days (+0.58), #352 four down days (+0.48), #354 close below the 3-day low (+0.55), #357 fall of 1.5% (+0.40), #363 RSI(3) under 20 (+0.73), #364 RSI(5) under 25 (+0.71), #365 two-day RSI(2) under 35 (+0.60), #366 Williams %R under -90 (+0.74), #367 very weak close (+0.68), #368 weak close two days running (+0.64), #369 weak close on a wide down day (+0.62), #370 20-day closing low (+0.50), #372 RSI(2) dip, out above 5-day avg (+0.48), #373 RSI(2) dip, out above prior high (+0.56), #378 three down days, sectors (+0.43), #379 RSI(2) under 10, sectors (+0.43), #384 sector fell with the S&P (+0.26), #393 RSI(2) under 10, large stocks (+0.29), #394 fall of 3%, large stocks (+0.27), #395 under the lower band, large stocks (+0.43), #353 close below yesterday's low (+0.52)*, #355 gap down and fall (+0.38)*, #380 under the lower band, sectors (+0.38)*, #386 three down days, foreign funds (+0.44)*, #387 RSI(2) under 10, foreign funds (+0.60)*, #389 down 3% in three days, foreign (+0.39)*, #390 under the lower band, foreign (+0.41)*, #611 weak close with panic (+0.53), #613 weak close, bonds up (+0.64), #614 weak close, bonds down (+0.39), #615 broad weak day (6+ sectors) (+0.46), #617 weak close above the 200-day average (+0.32), #619 weak close in a rough month (+0.70), #620 weak close in a calm month (+0.36), #627 weak close in the last 4 days of a month (+0.61), #636 dip score (+0.73), #643 US weak close -> foreign funds overnight (+0.39), #677 weak close, 12 industry funds (+0.86), #679 weak close on a Monday (+0.67), #680 weak close, Tuesday to Thursday (+0.51), #683 weak closes in a cluster (+0.63), #685 weak close the week after expiry (+0.54).
+The same finding seen another way (47 more passes; score in brackets; * = holds only when bought at the close, not at the next open): #351 two down days (+0.58), #352 four down days (+0.48), #354 close below the 3-day low (+0.55), #357 fall of 1.5% (+0.40), #363 RSI(3) under 20 (+0.73), #364 RSI(5) under 25 (+0.71), #365 two-day RSI(2) under 35 (+0.60), #366 Williams %R under -90 (+0.74), #367 very weak close (+0.68), #368 weak close two days running (+0.64), #369 weak close on a wide down day (+0.62), #370 20-day closing low (+0.50), #372 RSI(2) dip, out above 5-day avg (+0.48), #373 RSI(2) dip, out above prior high (+0.56), #378 three down days, sectors (+0.43), #379 RSI(2) under 10, sectors (+0.43), #384 sector fell with the S&P (+0.26), #393 RSI(2) under 10, large stocks (+0.29), #394 fall of 3%, large stocks (+0.27), #395 under the lower band, large stocks (+0.43), #353 close below yesterday's low (+0.52)*, #355 gap down and fall (+0.38)*, #380 under the lower band, sectors (+0.38)*, #386 three down days, foreign funds (+0.44)*, #387 RSI(2) under 10, foreign funds (+0.60)*, #389 down 3% in three days, foreign (+0.39)*, #390 under the lower band, foreign (+0.41)*, #611 weak close with panic (+0.53), #613 weak close, bonds up (+0.64), #614 weak close, bonds down (+0.39), #615 broad weak day (6+ sectors) (+0.46), #617 weak close above the 200-day average (+0.32), #619 weak close in a rough month (+0.70), #620 weak close in a calm month (+0.36), #627 weak close in the last 4 days of a month (+0.61), #636 dip score (+0.73), #643 US weak close -> foreign funds overnight (+0.39), #677 weak close, 12 industry funds (+0.86), #679 weak close on a Monday (+0.67), #680 weak close, Tuesday to Thursday (+0.51), #683 weak closes in a cluster (+0.63), #685 weak close the week after expiry (+0.54), #705 S&P fund cheap to its sectors (+0.46), #748 country twins (+0.63), #305 down 3% in three days (+0.34), #358 fall of 2.5% (+0.32), #362 dip in a downtrend (+0.34).
 
 **B. Scheduled and forced flows in bonds**
 | # | Signal | Numbers | Catch |
@@ -53,7 +53,6 @@ The same finding seen another way (42 more passes; score in brackets; * = holds 
 | 658 | Treasury and aggregate bond funds (IEF, AGG) on the last 4 trading days | +0.23% and +0.19% a month; 61% and 67% of months positive; every third | The same flow as #55; lost about 1% over the last 13 month-ends |
 | 659 | Junk and emerging-market bond funds (HYG, EMB) on the last 4 trading days | +0.24% and +0.29% a month | EMB has faded: +0.63% / +0.17% / +0.06% by third |
 | 667 | TLT the day after stocks outran bonds over 5 days by a top-tenth margin (rebalancing on a threshold) | +0.12% that day against +0.01%; +0.10% / +0.20% / +0.07% by third; same with month-end days left out; +2.9% a year, Sharpe 0.61, worst drop -9% | Small; in the market 10% of days |
-| 668 | S&P fund always, but out the day after stocks outran bonds | S&P fund -0.04% that day against +0.06% | The stock side of #667; about zero since 2010 |
 | 671 | TLT always, but out on the 3 days ending on a 10- or 30-year auction | TLT -0.18% over those 3 days (486 auctions) against +0.05% for an average 3 days; -0.14% / -0.09% / -0.30% by third | An avoid rule; the rebound after auctions is gone since 2020 |
 
 **C. Avoid the coins speculators are crowded into**
@@ -75,8 +74,11 @@ The same finding seen another way (42 more passes; score in brackets; * = holds 
 | 407 | Hold Bitcoin and Ether only while above the 50-day average | +62% a year against +56% holding; Sharpe 1.33 against 0.79; worst drop -55% against -88%; still passes a day late and on 2022-26 alone | The simplest form; trails holding in strong years |
 | 427 | Hold 8 large coins only while Bitcoin is above its cloud | +82% a year against +78%; Sharpe 1.58 against 1.03; worst drop -49% against -78% | 2020-2026 only: one bear market |
 | 695 | 8 coins while more than 30% above the 50-day average (the steepest part of an uptrend) | +1.15% next day against +0.14%; a day late +1.09%; alone +35% a year, Sharpe 1.40, worst drop -20% | 2021 is 772 of 1,434 coin-days and nearly all the return; the 10 best days are 44%; buys blow-offs; +0.57% a day since 2022 |
+| 278 | Ether while Ether/Bitcoin is above its 50-day average, else Bitcoin | +75% a year against +56% for the two held; score +1.04 / +0.49 / +0.61 by third; +0.47 since 2022 | Passed only when the cut was taken over all 650 (audit); always in the market, so the worst drop is a coin's |
+| 726 | 8 coins for 5 days after a close above a round price level (1, 2, 5, 10, 20, 50...) not closed above in 30 days | +9.8% over the 5 days (88 events) against +3.8% after a new 30-day high that crossed no level | 2021 (+70%) and 2024 (+20%) are all of it; Dogecoin +29.7% a time, Bitcoin and Litecoin about zero; in the market 2% of coin-days |
+| 731 | 8 coins while under 10% of the past 180 days' volume traded above today's close (little supply overhead) | +0.51% next day; near the high but with supply overhead -0.02% | 96% of its days are within 10% of the 180-day high: the coin trend again; 2021 +75%, 2024 +56%, 2025 -13% |
 
-The same finding seen another way (12 more passes; score in brackets): #408 above the 100-day average, BTC ETH (+0.70), #409 10-day above 30-day, BTC ETH (+0.82), #410 20-day above 50-day, BTC ETH (+0.68), #411 above 30 days ago, BTC ETH (+0.88), #413 20-day average rising, BTC ETH (+0.67), #418 above the cloud, not overheated (+0.73), #419 conversion above base line, BTC ETH (+0.79), #421 above the cloud, 8 coins (+1.08), #425 above the 50-day average, 8 coins (+1.01), #426 above 30 days ago, 8 coins (+1.03), #496 three up closes, BTC ETH (+0.63), #568 20-hour above 100-hour average (+0.70).
+The same finding seen another way (13 more passes; score in brackets): #408 above the 100-day average, BTC ETH (+0.70), #409 10-day above 30-day, BTC ETH (+0.82), #410 20-day above 50-day, BTC ETH (+0.68), #411 above 30 days ago, BTC ETH (+0.88), #413 20-day average rising, BTC ETH (+0.67), #418 above the cloud, not overheated (+0.73), #419 conversion above base line, BTC ETH (+0.79), #421 above the cloud, 8 coins (+1.08), #425 above the 50-day average, 8 coins (+1.01), #426 above 30 days ago, 8 coins (+1.03), #496 three up closes, BTC ETH (+0.63), #568 20-hour above 100-hour average (+0.70), #340 supertrend, coins (+0.64).
 
 **E. Large coins bounce in the hours after a fast fall**
 | # | Signal | Numbers | Catch |
@@ -95,7 +97,7 @@ The same finding seen another way (4 more passes; score in brackets): #625 coin 
 Finding A is stock exposure taken on weak days: its monthly correlation with CHIMERA is about +0.45, so it is not a diversifier.
 Finding F is stock exposure after falls and should be expected to move with A.
 
-## 2. Passed and real, but not usable now or nothing extra (16)
+## 2. Passed and real, but not usable now or nothing extra (20)
 | # | Signal and why not |
 |---|---|
 | 39 | Crypto late-evening hours: only improves the timing of trades made anyway; tested without costs |
@@ -114,6 +116,10 @@ Finding F is stock exposure after falls and should be expected to move with A.
 | 607 | Three-down-days bounce since 1929 with a self-check: the check kept it off through 1960-92, when the rule lost, and costs a little since 1993 |
 | 646 | On a weak S&P day, the 3 sectors that fell most: no better than the S&P fund itself on those days |
 | 664 | TLT out on the first 3 days of a month (the month-end gain handed back): -0.32% a month until 2018, 0.00% since |
+| 29 | S&P fund on Fed decision days and jobs-report Fridays: passes by a hair (luck p 0.025 against a cut of 0.0255); second half +0.04 |
+| 113 | Credit-spread size dial: the dial lowers the return (+11.2% a year against +11.6%); nothing since 2022 |
+| 212 | Stocks in the winter half of the year (since 1926): nothing before 1960, +0.18 since 1993, negative since 2022 |
+| 240 | Long bonds when the yield curve is steep: +0.44 / +0.53 / -0.06 by third; gone since about 2018 |
 
 ## 3. Passed the rule, not real on a second look (6)
 | # | Signal and why not |
@@ -125,7 +131,7 @@ Finding F is stock exposure after falls and should be expected to move with A.
 | 309 | Overbought exit: fails bought at the next open; nothing in 2009-2018 |
 | 483 | Inside day on 24 funds: nothing in the middle third; gone bought at the next open |
 
-## 4. Beat luck but failed one leg of the rule (21)
+## 4. Beat luck but failed one leg of the rule (24)
 | # | Signal | Failed on |
 |---|---|---|
 | 38 | volatility cap on picks | first half negative |
@@ -149,6 +155,9 @@ Finding F is stock exposure after falls and should be expected to move with A.
 | 655 | night only, 9 US sector funds | second half negative; negative at double costs |
 | 656 | night only, gold and silver | negative at double costs |
 | 697 | both quiet measures with the trend gate | second half negative |
+| 709 | aggregate bond fund cheap to its parts | second half negative |
+| 721 | slow bond funds after their own up day | second half negative; negative at double costs |
+| 725 | coins an hour behind Bitcoin | second half negative; negative at double costs |
 
 ## 5. Every tested signal, with its numbers
 Score: for most signals, the Sharpe of (signal minus the comparison); for size dials, Sharpe with the dial minus Sharpe at a fixed size.
@@ -157,25 +166,25 @@ Luck: the share of broken versions that scored at least as well (lower is better
 ### Batch 1 (22 signals; `scripts/signal_bench.py`, log `logs/signal_bench.txt`, rules frozen at 5e28332)
 | # | Signal | Kind | From | To | Score | 1st half | 2nd half | 2x costs | Own Sharpe | Luck | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | overnight-persistence picker | edge | 2017 | 2026 | +3.45 | +4.68 | +2.16 | +3.45 | +3.13 | 0.0020 | PASS: not usable now |
-| 2 | VIX-curve dial | dial | 2009 | 2026 | +0.05 | +0.00 | +0.08 | +0.05 | +0.91 | 0.0359 | close |
-| 3 | pension rebalancing | edge | 2002 | 2026 | +0.36 | +0.41 | +0.29 | +0.31 | +0.31 | 0.0100 | PASS: works today |
+| 1 | overnight-persistence picker | edge | 2017 | 2026 | +3.45 | +4.68 | +2.16 | +3.45 | +3.13 | 0.0005 | PASS: not usable now |
+| 2 | VIX-curve dial | dial | 2009 | 2026 | +0.05 | +0.00 | +0.08 | +0.05 | +0.91 | 0.0355 | close |
+| 3 | pension rebalancing | edge | 2002 | 2026 | +0.36 | +0.41 | +0.29 | +0.31 | +0.31 | 0.0105 | PASS: works today |
 | 5 | buy at the close on rebalance day | edge | 2017 | 2026 | +0.01 | +0.85 | -0.57 | +0.01 | +0.01 | 0.4810 | no |
 | 6 | dividend month | edge | 2017 | 2026 | -0.42 | -0.21 | -0.62 | -0.89 | +0.73 | 0.2076 | no |
 | 8 | dealer-positioning dial | dial | 2012 | 2026 | -0.05 | -0.06 | -0.06 | -0.07 | +0.83 | 0.4631 | no |
 | 15 | activist filings | edge | 2016 | 2026 | -1.22 | +0.29 | -2.40 | -1.36 | -0.10 | 0.8723 | no |
 | 27 | turn of the month | edge | 1993 | 2026 | +0.18 | +0.27 | +0.08 | +0.15 | +0.45 | 0.0798 | no |
 | 28 | option expiry week | edge | 1993 | 2026 | -0.06 | +0.18 | -0.36 | -0.09 | +0.26 | 0.5489 | no |
-| 29 | Fed and jobs days | edge | 2003 | 2026 | +0.32 | +0.58 | +0.04 | +0.24 | +0.49 | 0.0359 | close |
+| 29 | Fed and jobs days | edge | 2003 | 2026 | +0.32 | +0.58 | +0.04 | +0.24 | +0.49 | 0.0250 | PASS: not usable now |
 | 31 | total insider buying | edge | 2008 | 2026 | -0.16 | -0.23 | -0.09 | -0.17 | +0.22 | 0.7665 | no |
 | 32 | expected minus actual swings | edge | 1995 | 2026 | +0.15 | +0.15 | +0.15 | +0.14 | +0.53 | 0.1397 | no |
 | 33 | off-exchange buying | edge | 2012 | 2026 | -0.01 | -0.04 | +0.01 | -0.03 | +0.60 | 0.5170 | no |
 | 34 | bonds lead stocks | edge | 2002 | 2026 | -0.00 | +0.13 | -0.15 | -0.01 | +0.48 | 0.4970 | no |
 | 36 | buyback blackout | edge | 1993 | 2026 | -0.02 | +0.24 | -0.33 | -0.03 | +0.47 | 0.4990 | no |
-| 38 | volatility cap on picks | dial | 2017 | 2026 | +0.05 | -0.12 | +0.22 | +0.05 | +0.90 | 0.0040 | beat luck, failed a leg |
-| 39 | late-evening crypto | edge | 2017 | 2021 | +1.87 | +1.37 | +2.68 | +1.87 | +2.20 | 0.0020 | PASS: not usable now |
+| 38 | volatility cap on picks | dial | 2017 | 2026 | +0.05 | -0.12 | +0.22 | +0.05 | +0.90 | 0.0010 | beat luck, failed a leg |
+| 39 | late-evening crypto | edge | 2017 | 2021 | +1.87 | +1.37 | +2.68 | +1.87 | +2.20 | 0.0005 | PASS: not usable now |
 | 42 | stablecoin supply | edge | 2018 | 2026 | +0.38 | +0.68 | -0.06 | +0.34 | +0.93 | 0.1238 | no |
-| 43 | Coinbase price gap | edge | 2017 | 2026 | +0.61 | +0.77 | +0.40 | +0.56 | +0.95 | 0.0459 | close |
+| 43 | Coinbase price gap | edge | 2017 | 2026 | +0.61 | +0.77 | +0.40 | +0.56 | +0.95 | 0.0385 | close |
 | 45 | weekend futures gap | edge | 2017 | 2026 | -0.30 | -0.21 | -0.51 | -0.37 | -0.35 | 0.7764 | no |
 | 48 | weekly winners, big coins | edge | 2021 | 2026 | -0.28 | -0.17 | -0.42 | -0.46 | -0.08 | 0.5868 | no |
 | 50 | Bitcoin protection price (substitute) | dial | 2021 | 2026 | -0.19 | -0.18 | -0.22 | -0.22 | +0.26 | 0.8762 | no |
@@ -183,8 +192,8 @@ Luck: the share of broken versions that scored at least as well (lower is better
 ### Batch 2 (28 signals; `scripts/signal_bench2.py`, log `logs/signal_bench2.txt`, rules frozen at ea91c5a)
 | # | Signal | Kind | From | To | Score | 1st half | 2nd half | 2x costs | Own Sharpe | Luck | Verdict |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 4 | winners around earnings (step aside after) | edge | 2017 | 2026 | +0.45 | +0.65 | +0.28 | +0.42 | +0.93 | 0.0539 | no |
-| 12 | expected announcers | edge | 2017 | 2026 | +0.17 | -0.06 | +0.37 | -0.05 | +0.69 | 0.0310 | close |
+| 4 | winners around earnings (step aside after) | edge | 2017 | 2026 | +0.45 | +0.65 | +0.28 | +0.42 | +0.93 | 0.0545 | no |
+| 12 | expected announcers | edge | 2017 | 2026 | +0.17 | -0.06 | +0.37 | -0.05 | +0.69 | 0.0285 | close |
 | 19 | new-listing quiet period | edge | 2016 | 2026 | -0.83 | +0.62 | -1.79 | -0.90 | -0.66 | 0.9830 | no |
 | 37 | Fed liquidity | edge | 2010 | 2026 | +0.28 | +0.40 | +0.19 | +0.26 | +0.80 | 0.1149 | no |
 | 46 | funding clock | edge | 2020 | 2026 | -0.25 | -0.46 | +0.34 | -0.63 | -0.16 | 0.2228 | no |
@@ -192,7 +201,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 52 | volatility-managed Bitcoin | dial | 2018 | 2026 | -0.16 | -0.26 | -0.06 | -0.18 | +0.65 | 0.7433 | no |
 | 53 | Fed-cycle even weeks | edge | 2003 | 2026 | +0.22 | +0.57 | -0.17 | +0.17 | +0.63 | 0.1099 | no |
 | 54 | day before a holiday | edge | 1993 | 2026 | +0.09 | +0.08 | +0.11 | +0.03 | +0.24 | 0.2218 | no |
-| 55 | Treasury month-end, on a fund | edge | 2002 | 2026 | +0.55 | +0.57 | +0.53 | +0.50 | +0.65 | 0.0090 | PASS: works today |
+| 55 | Treasury month-end, on a fund | edge | 2002 | 2026 | +0.55 | +0.57 | +0.53 | +0.50 | +0.65 | 0.0065 | PASS: works today |
 | 56 | Bitcoin weekend -> Monday | edge | 2017 | 2026 | -0.84 | -0.54 | -1.22 | -1.06 | -0.00 | 0.9660 | no |
 | 57 | oil leads stocks | edge | 2000 | 2026 | +0.12 | -0.00 | +0.26 | +0.11 | +0.39 | 0.2238 | no |
 | 58 | copper / gold leads bonds | edge | 2002 | 2026 | +0.26 | +0.29 | +0.23 | +0.25 | +0.38 | 0.0889 | no |
@@ -202,11 +211,11 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 62 | miner-stress dial | dial | 2017 | 2026 | +0.00 | +0.03 | -0.04 | -0.00 | +0.81 | 0.3556 | no |
 | 63 | Korean premium dial | dial | 2018 | 2026 | -0.00 | +0.04 | -0.08 | -0.01 | +0.81 | 0.4246 | no |
 | 64 | funding froth dial | dial | 2021 | 2026 | -0.07 | -0.09 | -0.05 | -0.08 | +0.44 | 0.7962 | no |
-| 65 | funding carry with a switch | edge | 2020 | 2026 | +3.85 | +5.76 | +0.82 | +1.44 | +5.31 | 0.0010 | PASS: not usable now |
+| 65 | funding carry with a switch | edge | 2020 | 2026 | +3.85 | +5.76 | +0.82 | +1.44 | +5.31 | 0.0005 | PASS: not usable now |
 | 66 | hour-of-day persistence | edge | 2017 | 2026 | -0.37 | -0.56 | -0.09 | -0.37 | +0.07 | 0.8761 | no |
 | 67 | new-listing sag | edge | 2021 | 2026 | +1.15 | +1.04 | +1.26 | +1.13 | +1.22 | 0.0020 | PASS: works today |
 | 68 | weekly buying-pressure picker | edge | 2021 | 2026 | +0.09 | +0.36 | -0.22 | -0.06 | +0.10 | 0.2857 | no |
-| 69 | overnight persistence, funds | edge | 2000 | 2026 | +1.13 | +2.03 | +0.42 | +1.13 | +0.99 | 0.0010 | PASS: not usable now |
+| 69 | overnight persistence, funds | edge | 2000 | 2026 | +1.13 | +2.03 | +0.42 | +1.13 | +0.99 | 0.0005 | PASS: not usable now |
 | 70 | day-night tug of war | edge | 2016 | 2026 | +0.00 | +0.25 | -0.24 | -0.09 | +0.61 | 0.3107 | no |
 | 71 | volume shock | edge | 2016 | 2026 | -0.36 | -0.44 | -0.29 | -0.45 | +0.35 | 0.7323 | no |
 | 72 | earnings-day jump drift | edge | 2016 | 2026 | -0.45 | -0.12 | -0.71 | -0.54 | +0.65 | 0.3147 | no |
@@ -227,7 +236,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 110 | the week before earnings | edge | 2016 | 2026 | +0.16 | +0.21 | +0.10 | -0.18 | +0.70 | 0.0015 | beat luck, failed a leg |
 | 111 | policy-uncertainty spike | edge | 1993 | 2026 | -0.01 | -0.05 | +0.05 | -0.01 | +0.31 | 0.5312 | no |
 | 112 | financial-conditions dial | dial | 1993 | 2026 | +0.24 | +0.16 | +0.34 | +0.23 | +0.88 | 0.0005 | PASS: not usable now |
-| 113 | credit-spread dial | dial | 1993 | 2026 | +0.05 | +0.03 | +0.05 | +0.05 | +0.69 | 0.0165 | close |
+| 113 | credit-spread dial | dial | 1993 | 2026 | +0.05 | +0.03 | +0.05 | +0.05 | +0.69 | 0.0165 | PASS: not usable now |
 | 114 | consumer gloom | edge | 1993 | 2026 | -0.10 | -0.40 | +0.26 | -0.10 | +0.33 | 0.7751 | no |
 | 115 | dollar down -> emerging | edge | 2006 | 2026 | +0.11 | +0.03 | +0.26 | +0.11 | +0.38 | 0.2539 | no |
 | 116 | mortgage rates -> builders | edge | 2006 | 2026 | +0.16 | +0.51 | -0.28 | +0.15 | +0.31 | 0.2094 | no |
@@ -280,7 +289,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 209 | overstretched dial | dial | 1993 | 2026 | -0.02 | -0.05 | +0.01 | -0.02 | +0.62 | 0.5002 | no |
 | 210 | new-moon fortnight | edge | 1926 | 2026 | +0.03 | -0.00 | +0.07 | +0.01 | +0.47 | 0.2289 | no |
 | 211 | after three down days | edge | 1993 | 2026 | +0.63 | +0.65 | +0.60 | +0.59 | +0.72 | 0.0005 | PASS: works today |
-| 212 | winter half | edge | 1926 | 2026 | +0.20 | +0.11 | +0.29 | +0.20 | +0.61 | 0.0245 | close |
+| 212 | winter half | edge | 1926 | 2026 | +0.20 | +0.11 | +0.29 | +0.20 | +0.61 | 0.0245 | PASS: not usable now |
 | 213 | pre-election year | edge | 1926 | 2026 | +0.19 | +0.14 | +0.24 | +0.19 | +0.51 | 0.0375 | close |
 | 214 | January barometer | edge | 1927 | 2026 | +0.07 | +0.04 | +0.11 | +0.07 | +0.55 | 0.2409 | no |
 | 215 | industries moving together | edge | 1931 | 2026 | +0.15 | +0.25 | +0.06 | +0.15 | +0.50 | 0.0650 | no |
@@ -308,7 +317,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 237 | oil panic | edge | 2009 | 2026 | -0.16 | -0.28 | -0.13 | -0.16 | -0.13 | 0.7416 | no |
 | 238 | heavy short selling | edge | 2019 | 2026 | +0.11 | +0.16 | +0.04 | +0.10 | +0.72 | 0.3978 | no |
 | 239 | put/call panic | edge | 2007 | 2019 | +0.08 | -0.12 | +0.46 | +0.07 | +0.26 | 0.3843 | no |
-| 240 | steep curve -> bonds | edge | 2002 | 2026 | +0.31 | +0.34 | +0.27 | +0.30 | +0.43 | 0.0165 | close |
+| 240 | steep curve -> bonds | edge | 2002 | 2026 | +0.31 | +0.34 | +0.27 | +0.30 | +0.43 | 0.0165 | PASS: not usable now |
 | 241 | strong auction | edge | 2009 | 2026 | +0.07 | +0.46 | -0.29 | +0.05 | +0.13 | 0.4153 | no |
 | 242 | month-end dollar | edge | 2005 | 2026 | -0.20 | -0.49 | +0.16 | -0.28 | -0.19 | 0.7396 | no |
 | 243 | gold/silver stretched | edge | 2009 | 2026 | +0.30 | +0.01 | +0.56 | +0.30 | +0.60 | 0.1044 | no |
@@ -346,7 +355,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 275 | exchange-inflow dial | dial | 2017 | 2026 | +0.00 | +0.04 | -0.07 | -0.01 | +0.81 | 0.3443 | no |
 | 276 | holder growth | edge | 2017 | 2026 | +0.57 | +0.87 | +0.12 | +0.55 | +0.95 | 0.0445 | close |
 | 277 | Bitcoin's share | edge | 2021 | 2026 | -0.37 | -0.25 | -0.55 | -0.42 | +0.11 | 0.8206 | no |
-| 278 | alt-season switch | edge | 2017 | 2026 | +0.73 | +0.94 | +0.44 | +0.65 | +0.99 | 0.0155 | close |
+| 278 | alt-season switch | edge | 2017 | 2026 | +0.73 | +0.94 | +0.44 | +0.65 | +0.99 | 0.0155 | PASS: works today |
 | 279 | busier network | edge | 2017 | 2026 | +0.50 | +0.73 | +0.16 | +0.45 | +0.90 | 0.1039 | no |
 | 280 | CME asset managers | edge | 2018 | 2026 | -0.71 | -0.92 | -0.43 | -0.74 | +0.04 | 0.9840 | no |
 | 281 | expected over actual | edge | 2022 | 2026 | +0.11 | +0.39 | -0.22 | +0.05 | +0.39 | 0.3573 | no |
@@ -377,7 +386,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 302 | weak close | edge | 2000 | 2026 | +0.78 | +1.03 | +0.46 | +0.68 | +0.87 | 0.0005 | PASS: works today |
 | 303 | under the lower band | edge | 2000 | 2026 | +0.42 | +0.33 | +0.52 | +0.40 | +0.48 | 0.0065 | PASS: works today |
 | 304 | 10-day closing low | edge | 2000 | 2026 | +0.23 | +0.30 | +0.16 | +0.21 | +0.42 | 0.0715 | no |
-| 305 | down 3% in three days | edge | 2000 | 2026 | +0.34 | +0.49 | +0.15 | +0.32 | +0.39 | 0.0240 | close |
+| 305 | down 3% in three days | edge | 2000 | 2026 | +0.34 | +0.49 | +0.15 | +0.32 | +0.39 | 0.0240 | PASS: works today |
 | 306 | washout day | edge | 2000 | 2026 | +0.17 | +0.29 | +0.10 | +0.16 | +0.25 | 0.1469 | no |
 | 307 | stochastic turning up | edge | 2000 | 2026 | +0.14 | +0.12 | +0.16 | +0.13 | +0.27 | 0.1939 | no |
 | 308 | first up day after 3 down | edge | 2000 | 2026 | -0.10 | -0.10 | -0.10 | -0.14 | +0.11 | 0.6132 | no |
@@ -412,7 +421,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 337 | weak close, coins | edge | 2017 | 2026 | -0.04 | -0.10 | +0.05 | -0.20 | +0.23 | 0.3103 | no |
 | 338 | band swing, coins | edge | 2017 | 2026 | -0.32 | -0.44 | -0.16 | -0.34 | +0.11 | 0.8386 | no |
 | 339 | MACD, coins | edge | 2017 | 2026 | +0.46 | +0.63 | +0.23 | +0.42 | +0.97 | 0.0430 | close |
-| 340 | supertrend, coins | edge | 2017 | 2026 | +0.64 | +0.99 | +0.15 | +0.63 | +1.08 | 0.0195 | close |
+| 340 | supertrend, coins | edge | 2017 | 2026 | +0.64 | +0.99 | +0.15 | +0.63 | +1.08 | 0.0195 | PASS: works today |
 | 341 | above the 20-day average, coins | edge | 2017 | 2026 | +0.69 | +1.00 | +0.25 | +0.63 | +1.13 | 0.0055 | PASS: works today |
 | 342 | above the cloud, coins | edge | 2017 | 2026 | +0.92 | +1.15 | +0.61 | +0.90 | +1.23 | 0.0010 | PASS: works today |
 | 343 | three down days, coins | edge | 2017 | 2026 | +0.39 | +0.82 | -0.07 | +0.29 | +0.60 | 0.0780 | no |
@@ -434,11 +443,11 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 355 | gap down and fall | edge | 2000 | 2026 | +0.38 | +0.49 | +0.28 | +0.33 | +0.49 | 0.0125 | PASS: works today |
 | 356 | gap down and recover | edge | 2000 | 2026 | -0.10 | -0.08 | -0.14 | -0.17 | +0.03 | 0.5647 | no |
 | 357 | fall of 1.5% | edge | 2000 | 2026 | +0.40 | +0.48 | +0.30 | +0.35 | +0.47 | 0.0110 | PASS: works today |
-| 358 | fall of 2.5% | edge | 2000 | 2026 | +0.32 | +0.41 | +0.21 | +0.30 | +0.36 | 0.0255 | close |
+| 358 | fall of 2.5% | edge | 2000 | 2026 | +0.32 | +0.41 | +0.21 | +0.30 | +0.36 | 0.0255 | PASS: works today |
 | 359 | 5-day return in bottom tenth | edge | 2001 | 2026 | +0.32 | +0.37 | +0.27 | +0.30 | +0.40 | 0.0270 | close |
 | 360 | 3% under the 10-day average | edge | 2000 | 2026 | +0.28 | +0.36 | +0.17 | +0.26 | +0.32 | 0.0450 | close |
 | 361 | pullback in an uptrend | edge | 2001 | 2026 | +0.07 | +0.12 | +0.02 | +0.00 | +0.49 | 0.2269 | no |
-| 362 | dip in a downtrend | edge | 2001 | 2026 | +0.34 | +0.44 | +0.21 | +0.32 | +0.43 | 0.0255 | close |
+| 362 | dip in a downtrend | edge | 2001 | 2026 | +0.34 | +0.44 | +0.21 | +0.32 | +0.43 | 0.0255 | PASS: works today |
 | 363 | RSI(3) under 20 | edge | 2000 | 2026 | +0.73 | +0.68 | +0.79 | +0.69 | +0.79 | 0.0005 | PASS: works today |
 | 364 | RSI(5) under 25 | edge | 2000 | 2026 | +0.71 | +0.74 | +0.68 | +0.68 | +0.76 | 0.0005 | PASS: works today |
 | 365 | two-day RSI(2) under 35 | edge | 2000 | 2026 | +0.60 | +0.54 | +0.72 | +0.57 | +0.68 | 0.0005 | PASS: works today |
@@ -756,7 +765,7 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 665 | stocks into month-end when they lagged | edge | 2002 | 2026 | +0.62 | +0.78 | +0.44 | +0.61 | +0.73 | 0.0005 | PASS: works today |
 | 666 | stocks into month-end when they led: out | edge | 2002 | 2026 | +0.35 | +0.43 | +0.27 | +0.32 | +0.68 | 0.0005 | PASS: works today |
 | 667 | threshold rebalancing, bonds | edge | 2003 | 2026 | +0.55 | +0.44 | +0.68 | +0.50 | +0.61 | 0.0035 | PASS: works today |
-| 668 | threshold rebalancing, stocks: out | edge | 2003 | 2026 | +0.34 | +0.38 | +0.31 | +0.30 | +0.76 | 0.0280 | PASS: works today |
+| 668 | threshold rebalancing, stocks: out | edge | 2003 | 2026 | +0.34 | +0.38 | +0.31 | +0.30 | +0.76 | 0.0280 | close |
 | 669 | dash for cash: out | edge | 1993 | 2026 | +0.25 | +0.24 | +0.27 | +0.22 | +0.68 | 0.0390 | close |
 | 670 | after the auction | edge | 2002 | 2026 | +0.19 | +0.58 | -0.16 | +0.16 | +0.31 | 0.1309 | no |
 | 671 | before the auction: out | edge | 2002 | 2026 | +0.52 | +0.27 | +0.75 | +0.48 | +0.50 | 0.0010 | PASS: works today |
@@ -789,6 +798,60 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 698 | Bitcoin near its high | edge | 2020 | 2026 | +0.56 | +0.56 | +0.59 | +0.54 | +1.25 | 0.2554 | no |
 | 699 | rising floor | edge | 2020 | 2026 | -0.20 | -0.35 | -0.00 | -0.29 | +0.73 | 0.5692 | no |
 | 700 | the day everything was sold | edge | 2002 | 2026 | +0.01 | -0.04 | +0.05 | -0.08 | +0.09 | 0.3163 | no |
+
+### Batch 10 (50 signals; `scripts/signal_bench10.py`, log `logs/signal_bench10.txt`, rules frozen at b5ee233)
+| # | Signal | Kind | From | To | Score | 1st half | 2nd half | 2x costs | Own Sharpe | Luck | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 701 | share-class twins | edge | 2016 | 2026 | +0.46 | +0.14 | +0.78 | +0.39 | +0.56 | 0.0335 | close |
+| 702 | junk-fund twins | edge | 2008 | 2026 | +0.33 | +0.64 | -0.18 | +0.32 | +0.55 | 0.0610 | no |
+| 703 | gold-fund twins | edge | 2005 | 2026 | -0.04 | -0.16 | +0.10 | -0.07 | +0.15 | 0.4963 | no |
+| 704 | Treasury-fund twins | edge | 2010 | 2026 | +0.05 | -0.10 | +0.18 | +0.04 | +0.20 | 0.3733 | no |
+| 705 | S&P fund cheap to its sectors | edge | 2000 | 2026 | +0.46 | +0.45 | +0.47 | +0.41 | +0.56 | 0.0060 | PASS: works today |
+| 706 | EFA cheap to its countries | edge | 2003 | 2026 | +0.08 | +0.11 | +0.05 | +0.04 | +0.20 | 0.2589 | no |
+| 707 | EEM cheap to its countries | edge | 2006 | 2026 | +0.12 | +0.40 | -0.18 | +0.09 | +0.20 | 0.2219 | no |
+| 708 | dollar fund cheap to currency funds | edge | 2009 | 2026 | +0.00 | +0.51 | -0.53 | -0.13 | +0.08 | 0.2614 | no |
+| 709 | aggregate bond fund cheap to its parts | edge | 2005 | 2026 | +0.27 | +0.61 | -0.16 | +0.14 | +0.35 | 0.0110 | beat luck, failed a leg |
+| 710 | sector cheap to its biggest stocks | edge | 2001 | 2026 | -0.09 | -0.05 | -0.12 | -0.13 | +0.09 | 0.5312 | no |
+| 711 | oil fund in backwardation | edge | 2006 | 2026 | -0.28 | -0.32 | -0.26 | -0.29 | -0.20 | 0.8711 | no |
+| 712 | oil fund in contango | edge | 2006 | 2026 | +0.26 | +0.30 | +0.24 | +0.25 | +0.20 | 0.1389 | no |
+| 713 | gas fund in backwardation | edge | 2007 | 2026 | +0.05 | +0.30 | -0.11 | +0.03 | -0.16 | 0.3723 | no |
+| 714 | currency carry, best two | edge | 2007 | 2026 | -0.06 | -0.11 | +0.12 | -0.06 | +0.05 | 0.5137 | no |
+| 715 | currency carry, each fund | edge | 2007 | 2026 | -0.12 | -0.24 | +0.05 | -0.12 | -0.06 | 0.5667 | no |
+| 716 | short volatility in contango | edge | 2011 | 2026 | +0.19 | +0.25 | +0.10 | +0.17 | +0.80 | 0.1359 | no |
+| 717 | short volatility in backwardation | edge | 2011 | 2026 | -0.23 | -0.29 | -0.15 | -0.25 | -0.15 | 0.8091 | no |
+| 718 | junk bonds when paid more | edge | 2008 | 2026 | +0.11 | +0.12 | +0.11 | +0.10 | +0.47 | 0.3558 | no |
+| 719 | slow bond funds after their cousin rose | edge | 2012 | 2026 | -0.36 | -0.40 | -0.38 | -0.70 | -0.03 | 0.4453 | no |
+| 720 | slow bond funds after their cousin fell: out | edge | 2012 | 2026 | -0.18 | -0.33 | -0.13 | -0.47 | +0.56 | 0.2204 | no |
+| 721 | slow bond funds after their own up day | edge | 2011 | 2026 | +0.17 | +0.74 | -0.12 | -0.29 | +0.64 | 0.0040 | beat luck, failed a leg |
+| 722 | fast funds after their own up day (control) | edge | 2004 | 2026 | -1.01 | -1.01 | -1.02 | -1.31 | -0.08 | 0.9985 | no |
+| 723 | crypto stocks after Bitcoin rose overnight | edge | 2017 | 2026 | +0.34 | +0.42 | +0.24 | +0.23 | +0.22 | 0.0805 | no |
+| 724 | crypto stocks after Bitcoin fell overnight | edge | 2017 | 2026 | -0.02 | -0.26 | +0.31 | -0.11 | -0.10 | 0.3793 | no |
+| 725 | coins an hour behind Bitcoin | edge | 2020 | 2026 | +0.10 | +0.20 | -0.10 | -0.67 | +0.19 | 0.0040 | beat luck, failed a leg |
+| 726 | fresh close above a round number | edge | 2020 | 2026 | +1.06 | +1.22 | +0.95 | +1.04 | +1.19 | 0.0005 | PASS: works today |
+| 727 | just under a round number: out | edge | 2020 | 2026 | -0.88 | -0.53 | -1.49 | -0.95 | +1.00 | 0.9865 | no |
+| 728 | above the holders' cost | edge | 2021 | 2026 | +0.41 | +0.56 | +0.24 | +0.37 | +0.74 | 0.0765 | no |
+| 729 | back above the holders' cost | edge | 2021 | 2026 | +0.73 | +0.78 | +0.67 | +0.69 | +0.90 | 0.0485 | close |
+| 730 | far under the holders' cost | edge | 2021 | 2026 | +0.09 | -0.13 | +0.39 | +0.06 | +0.24 | 0.5137 | no |
+| 731 | little supply overhead | edge | 2021 | 2026 | +0.93 | +1.11 | +0.71 | +0.84 | +1.12 | 0.0070 | PASS: works today |
+| 732 | above last year's close, index funds | edge | 2001 | 2026 | -0.13 | -0.11 | -0.17 | -0.14 | +0.56 | 0.7436 | no |
+| 733 | above last year's close, 8 coins | edge | 2021 | 2026 | +1.05 | +1.69 | +0.02 | +1.03 | +1.30 | 0.0520 | no |
+| 734 | dollar coins: USDT in demand | edge | 2020 | 2026 | +0.58 | +0.58 | +0.61 | +0.53 | +1.22 | 0.0775 | no |
+| 735 | dollar coins off their peg: out | edge | 2020 | 2026 | -0.98 | -1.50 | +0.00 | -1.07 | +0.60 | 0.9770 | no |
+| 736 | funding evenly spread | edge | 2021 | 2026 | -0.94 | -1.41 | -0.31 | -1.00 | +0.08 | 0.9765 | no |
+| 737 | futures share low | edge | 2022 | 2026 | -0.23 | +0.50 | -1.05 | -0.25 | +0.05 | 0.6602 | no |
+| 738 | coins moving on their own | edge | 2021 | 2026 | +0.04 | +0.63 | -0.61 | -0.03 | +0.22 | 0.3663 | no |
+| 739 | coins moving as one | edge | 2021 | 2026 | -0.18 | -0.71 | +0.41 | -0.24 | +0.09 | 0.6312 | no |
+| 740 | credit calm, stocks weak | edge | 2008 | 2026 | +0.09 | -0.14 | +0.34 | +0.05 | +0.22 | 0.2884 | no |
+| 741 | credit weak, stocks calm: out | edge | 2008 | 2026 | +0.13 | +0.12 | +0.15 | +0.08 | +0.66 | 0.2134 | no |
+| 742 | oil stocks cheap to oil | edge | 2007 | 2026 | +0.05 | +0.23 | -0.14 | +0.03 | +0.16 | 0.4048 | no |
+| 743 | property cheap to bonds | edge | 2005 | 2026 | +0.23 | +0.32 | +0.09 | +0.22 | +0.28 | 0.1039 | no |
+| 744 | utilities cheap to bonds | edge | 2003 | 2026 | +0.13 | +0.38 | -0.11 | +0.12 | +0.24 | 0.2229 | no |
+| 745 | short volatility, near end calm | edge | 2011 | 2026 | -0.05 | +0.11 | -0.37 | -0.10 | +0.59 | 0.4248 | no |
+| 746 | coins while liquid | edge | 2021 | 2026 | +0.05 | +0.54 | -0.42 | +0.02 | +0.28 | 0.3408 | no |
+| 747 | inflation bonds cheap to Treasuries | edge | 2005 | 2026 | -0.16 | -0.54 | +0.28 | -0.20 | -0.01 | 0.6837 | no |
+| 748 | country twins | edge | 2000 | 2026 | +0.63 | +0.88 | +0.28 | +0.62 | +0.72 | 0.0005 | PASS: works today |
+| 749 | industry twins | edge | 1999 | 2026 | +0.00 | -0.01 | +0.02 | -0.03 | +0.56 | 0.4353 | no |
+| 750 | index funds after Bitcoin fell on a weeknight | edge | 2017 | 2026 | -0.07 | +0.01 | -0.16 | -0.17 | -0.01 | 0.4413 | no |
 
 ## 6. Written down, not testable on free data (23)
 | # | Signal | What it needs |
@@ -825,6 +888,14 @@ Luck: the share of broken versions that scored at least as well (lower is better
   holding does not survive two trades a day (0 of 7). The bounce after a weak close is small after a Friday, after a first weak close and in
   option-expiry week; it is not collected in a short-volatility fund or junk bonds. In coins the crash bounce does not need Bitcoin to have fallen.
 - CORRECTION (batch 9) to batch 8: the gated coin picks' worst drops of -52% and -40% had the gate read on Mondays. Read every day: about -59% and -48%.
+- Batch 10 (structure without scheduled flows: twins and baskets, carry, stale prices, anchors, coin market structure, capital structure): 4 of 50 pass and
+  none is a new finding. The S&P fund cheap to its sectors (#705) and country twins (#748) are the dip bounce seen through a spread; a coin's close above
+  a round number (#726) and little supply overhead (#731) are the coin uptrend. Carry: 0 of 9. Stale bond funds, share-class twins, holders' cost: close, no.
+- AUDIT (2026-11-17, scripts/signal_audit.py, logs/signal_audit.txt). Every signal rebuilt with all data cut at 2024-06-28: 612 give the same results before the
+  cut, 32 could not be cut by the test (none of them works today), 6 could not be rebuilt (none passed); no signal uses later data. The main passes worked
+  out again from the raw files with separate code match. Applying the pass rule once over all 650 (instead of batch by batch) changes 10 verdicts: #668 no
+  longer passes; #29, #113, #212, #240, #278, #305, #340, #358, #362 now do. Caveats that stand: daily rules assume a trade at the same close the signal is
+  read from (#667 keeps +0.07% of its +0.12% bought at the next open); the 8 and 13 large coins and the 10 largest stocks were chosen knowing which grew large.
 - Batch 8: the dip bounce is paid for fear. After a weak close the next day made +0.34% under the 200-day average against +0.11% above it,
   +0.27% in rough months against +0.12% in calm ones, +0.30% when the VIX jumped 10%+ against +0.04% when it did not rise, +0.27% in the last
   4 days of a month against +0.02% in the first 4.

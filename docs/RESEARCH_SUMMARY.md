@@ -83,12 +83,13 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 600 signals judged the same way
+## Signal scorecard (2026-11-16 / 17): 650 signals judged the same way, audited
 `docs/SIGNAL_CATALOG.md` lists every signal and its verdict; `docs/SIGNAL_IDEAS.md` has the ideas, sources
-and results by batch. 623 ideas; 600 were testable on free data and were judged by `scripts/signal_bench.py`
+and results by batch. 673 ideas; 650 were testable on free data and were judged by `scripts/signal_bench.py`
 (22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100), `signal_bench5.py` (50),
 `signal_bench6.py` (150), `signal_bench7.py` (100, intraday), `signal_bench8.py` (50) and
-`signal_bench9.py` (50, structural). 119 passed the rule; none is a strategy yet. They are four findings
+`signal_bench9.py` (50, structural) and `signal_bench10.py` (50, structure without scheduled flows). 131 pass the
+rule applied once over all 650 (audit, below); 105 hold up on a second look; none is a strategy yet. They are four findings
 seen many ways, a thin fifth (the coin crash bounce) and a mixed sixth (the stock side of month-end):
 - Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 55 relatives). In US
   index funds, sector funds, industry funds, the largest single stocks, and foreign stock funds. Cleanest
@@ -151,6 +152,20 @@ fast coin trends.
 Self-checks (batch 8): trading a rule only where it paid over the past year does not improve a working
 rule and does not rescue a failing one. Its one use: it would have kept the three-down-days rule switched
 off through 1960-1992, when that rule lost.
+Batch 10 (structure that is not a scheduled flow: twins and baskets, carry, stale prices, anchors, coin
+market structure, capital structure): 4 of 50 pass, none a new finding. The S&P fund cheap to its own
+sectors (#705) and country twins (#748) are the dip bounce seen through a spread; a coin's close above a
+round number (#726) and little supply overhead (#731) are the coin uptrend. Carry 0 of 9, stale prices 0
+of 8, coin market structure 0 of 7, capital structure 0 of 6.
+AUDIT (2026-11-17, `scripts/signal_audit.py`, `logs/signal_audit.txt`): every signal rebuilt with all data
+cut at 2024-06-28: 612 give identical results before the cut, 32 could not be cut by the test (none works
+today), 6 could not be rebuilt (none passed): no signal uses later data. The main passes worked out again
+from raw files with separate code match the logs. The pass rule applied once over all 650 changes 10
+verdicts: #668 drops; #29, #113, #212, #240, #278, #305, #340, #358, #362 pass (#278, Ether or Bitcoin by
+their ratio's trend, is a real relative of the coin trend; four of the nine are not usable). Caveats that
+stand: daily rules trade at the close they read (#667 keeps +0.07% of +0.12% at the next open); the large
+coins and stocks were chosen with hindsight, so coin returns are survivors' returns; coin histories hold
+one or two bear markets.
 What survives has a mechanical reason: a forced or scheduled flow, or a premium for holding what others
 are afraid to. Bar patterns and trend rules outside coins,
 which have no such reason: 0 real of 89. The next step is pre-registered

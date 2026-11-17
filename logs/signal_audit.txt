@@ -1,0 +1,126 @@
+  SIGNAL AUDIT, 2026-11-17 (scripts/signal_audit.py). Blake: "review every single signal we have created; make sure they are valid and there are no issues and you haven't made any mistakes".
+
+  1. RESULT FILES AND THE PASS RULE
+  batch 1: 23 result files, 1 not run ([37])
+  batch 2: 28 result files, 0 not run
+  batch 3: 50 result files, 0 not run
+  batch 4: 100 result files, 0 not run
+  batch 5: 50 result files, 0 not run
+  batch 6: 150 result files, 0 not run
+  batch 7: 100 result files, 0 not run
+  batch 8: 50 result files, 0 not run
+  batch 9: 50 result files, 0 not run
+  batch 10: 50 result files, 0 not run
+  650 judged signals; ids unique: True; non-finite numbers: 0 []
+  fewer than 2,000 broken versions: [1, 2, 3, 5, 6, 8, 15, 27, 28, 29, 31, 32, 33, 34, 36, 38, 39, 42, 43, 45, 48, 50, 4, 12, 19, 37, 46, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73]; fewer than 300 periods: [5, 6, 248]; luck p outside (0, 1]: []
+  identical results under two ids (same score, luck p and length): []
+  own Sharpe above 3 or score above 2.5 (too good to be true?): [[1, 'overnight-persistence picker', 3.4490681719727223, 3.1292913616739026], [65, 'funding carry with a switch', 3.8519537413229124, 5.309927089114785], [139, 'funding carry, best coins', 1.6585829402828032, 5.73213973998447]]
+  the pass rule re-applied to all 650 at once: 130 pass; the catalog lists 131
+    in the catalog but not passing now: [29]
+    passing now but not in the catalog: []
+    the luck-p cut at 650 signals: p <= 0.0255
+      #29 Fed and jobs days: p 0.0359, score +0.32, halves +0.58 / +0.04, 2x +0.24, active 460, kind edge
+
+  2. PRICE FILES
+  101 daily price files checked. Columns: dup = repeated dates, nonpos = zero or negative prices, hl = high or low contradicts open or close, flat = high equals low, big = one-day move over 25% (50% for coins), gaps = missing stretches over 6 days (1 for coins).
+  files with something to look at: 16
+    pivot_x/AMZN (7422 rows to 2026-11-13): big 7, gaps 1
+    pivot_x/CPER (3771 rows to 2026-11-13): flat 595, big 4
+    pivot_x/EWA (7716 rows to 2026-11-13): flat 188, gaps 1
+    pivot_x/EWC (7716 rows to 2026-11-13): flat 432, gaps 1
+    pivot_x/EWG (7716 rows to 2026-11-13): flat 107, gaps 1
+    pivot_x/EWT (6638 rows to 2026-11-13): flat 42, gaps 1
+    pivot_x/EWU (7716 rows to 2026-11-13): flat 176, gaps 1
+    pivot_x/EWY (6667 rows to 2026-11-13): flat 27, gaps 1
+    pivot_x/EWZ (6624 rows to 2026-11-13): flat 99, big 1, gaps 1
+    pivot_x/INDA (3717 rows to 2026-11-13): flat 56
+    signal_bench5/daily_DOGEUSDT (2676 rows to 2026-10-31): big 5
+    signal_bench10/daily_CCL (7012 rows to 2026-11-17): big 5, gaps 1
+    signal_bench10/daily_MARA (3656 rows to 2026-11-17): flat 207, big 57
+    signal_bench10/daily_MSTR (7012 rows to 2026-11-17): big 26, gaps 1
+    signal_bench10/daily_RIOT (2675 rows to 2026-11-17): flat 6, big 24
+    signal_bench10/daily_UAA (5281 rows to 2026-11-17): big 4
+
+  3. LOOK-AHEAD
+  LOOK-AHEAD TEST BY CUTTING THE DATA AT 2024-06-28: 650 signals; daily results compared up to 45 days before the cut
+    same: 604
+    same (returns not cut): 32
+    DIFFERENT: 8
+    cut build failed: 6
+    #12 cut build failed: IndexError: index 2148 is out of bounds for axis 0 with size 2136
+    #15 DIFFERENT: 28 of 2103 periods differ, 0 periods exist in only one build; first at period 2075 of 2103; largest gap 1.014%
+    #72 DIFFERENT: 11 of 2092 periods differ, 0 periods exist in only one build; first at period 2081 of 2092; largest gap 0.408%
+    #238 cut build failed: ValueError: operands could not be broadcast together with shapes (2136,4201) (2617,4201) (
+    #258 DIFFERENT: 25 of 2085 periods differ, 0 periods exist in only one build; first at period 2060 of 2085; largest gap 1.465%
+    #259 DIFFERENT: 11 of 1981 periods differ, 0 periods exist in only one build; first at period 1970 of 1981; largest gap 0.284%
+    #260 DIFFERENT: 11 of 2077 periods differ, 0 periods exist in only one build; first at period 2066 of 2077; largest gap 1.008%
+    #261 DIFFERENT: 10 of 2074 periods differ, 0 periods exist in only one build; first at period 2064 of 2074; largest gap 0.339%
+    #262 DIFFERENT: 11 of 2077 periods differ, 0 periods exist in only one build; first at period 2066 of 2077; largest gap 0.284%
+    #266 DIFFERENT: 27 of 1974 periods differ, 0 periods exist in only one build; first at period 1947 of 1974; largest gap 0.989%
+    #268 cut build failed: IndexError: index 0 is out of bounds for axis 0 with size 0
+    #269 cut build failed: IndexError: index 0 is out of bounds for axis 0 with size 0
+    #632 cut build failed: IndexError: index 0 is out of bounds for axis 0 with size 0
+    #638 cut build failed: IndexError: index 0 is out of bounds for axis 0 with size 0
+    returns not cut (their data comes from a file type the test does not cut; the positions' inputs may still have been): [48, 65, 68, 103, 134, 135, 136, 148, 149, 201, 202, 203, 204, 205, 206, 207, 210, 212, 213, 214, 215, 217, 218, 219, 220, 221, 222, 223, 224, 225, 296, 607]
+  The 8 that differ are event rules that leave out an event when its holding period runs past the end of the data, so cutting the data moves which events are left out near the cut. Compared up to 150 days before the cut instead:
+    same: 612
+    same (returns not cut): 32
+    cut build failed: 6
+    #12 cut build failed: IndexError: index 2148 is out of bounds for axis 0 with size 2136
+
+  4. WORKED OUT AGAIN
+  THE MAIN PASSES WORKED OUT AGAIN FROM THE RAW FILES (plain code, none of the scorecard's helpers); logged figure in brackets
+    #302 index funds the day after a close in the bottom fifth of the day's range: +0.18% against +0.01% [+0.19% against +0.01%]
+    #211 S&P fund the day after three down days: +0.26% against +0.03% [+0.26% against +0.03%]
+    #385 foreign stock funds the day after a weak close: +0.22% against +0.00% [+0.22% against 0.00%]
+    #55 / #102 / #658 TLT over the last 4 trading days of a month: +0.34% [+0.34%]
+    #55 / #102 / #658 IEF over the last 4 trading days of a month: +0.23% [+0.23%]
+    #55 / #102 / #658 LQD over the last 4 trading days of a month: +0.23% [+0.23%]
+    #667 TLT the day after stocks outran bonds over 5 days by a top-tenth margin: +0.12% against +0.01% [+0.12% against +0.01%]
+    #671 TLT over the 3 days ending on a 10- or 30-year auction: -0.18% over 486 auctions [-0.18%, 486]
+    #665 S&P fund over the last 4 days of a month: after stocks trailed bonds +1.02% (111 months), after they led -0.05% (180) [+1.02% (111), -0.05% (180)]
+    #407 Bitcoin and Ether only while above the 50-day average: Sharpe 1.32 against 0.79 holding; worst drop -55% against -88% [1.33 against 0.79; -55% against -88%]
+    #596 a large coin for 6 hours after it falls 6%+ in 6 hours: +0.48% a trade after 10 bp a side, 1728 trades, 59% gain [+0.74%, 1,683, 61%]
+  MORE CHECKS
+    #596 again, written as the rule is defined (in for the 6 hours after every hour that showed a 6% fall in 6 hours; a hold in progress is extended): +0.75% a trade after 10 bp a side, 1627 trades, 62% gain [+0.74%, 1,683, 61%]. The first plain version above ended a hold 6 hours after the first run of falling hours and ignored later ones inside the hold; that is a different rule.
+    EWA: days with no range (high = low): 188, of which since November 2004 (when the foreign-fund tests start) 0; last one 2003-08-15
+    EWC: days with no range (high = low): 432, of which since November 2004 (when the foreign-fund tests start) 0; last one 2003-08-15
+    EWG: days with no range (high = low): 107, of which since November 2004 (when the foreign-fund tests start) 0; last one 1998-03-25
+    EWU: days with no range (high = low): 176, of which since November 2004 (when the foreign-fund tests start) 0; last one 1999-04-07
+    EWZ: days with no range (high = low): 99, of which since November 2004 (when the foreign-fund tests start) 0; last one 2001-12-24
+    #667 bought at the next open and held to the open after (instead of close to close): TLT +0.07% against +0.01% on other days [close to close +0.12% against +0.01%]
+    #665 bought at the open of the 4th-last day (instead of the close before it) and held to the month's last close: +0.81% [+1.02% from the close before]
+
+  5. THE LUCK TEST OF BATCHES 1 AND 2, RUN AGAIN WITH 2,000 BROKEN VERSIONS (saved in out/signal_audit/)
+  BATCHES 1 AND 2 USED 500 AND 1,000 BROKEN VERSIONS, NOT 2,000. The signals whose luck p was under 0.06, judged again with 2,000 (pass needs p <= 0.0255 today):
+    #1 overnight-persistence picker: p 0.0020 with 500 -> 0.0005 with 2,000; score +3.45 -> +3.45
+    #2 VIX-curve dial: p 0.0359 with 500 -> 0.0355 with 2,000; score +0.05 -> +0.05
+    #3 pension rebalancing: p 0.0100 with 500 -> 0.0105 with 2,000; score +0.36 -> +0.36
+    #29 Fed and jobs days: p 0.0359 with 500 -> 0.0250 with 2,000; score +0.32 -> +0.32
+    #38 volatility cap on picks: p 0.0040 with 500 -> 0.0010 with 2,000; score +0.05 -> +0.05
+    #39 late-evening crypto: p 0.0020 with 500 -> 0.0005 with 2,000; score +1.87 -> +1.87
+    #43 Coinbase price gap: p 0.0459 with 500 -> 0.0385 with 2,000; score +0.61 -> +0.61
+    #4 winners around earnings (step aside after): p 0.0539 with 1000 -> 0.0545 with 2,000; score +0.45 -> +0.45
+    #12 expected announcers: p 0.0310 with 1000 -> 0.0285 with 2,000; score +0.17 -> +0.17
+    #55 Treasury month-end, on a fund: p 0.0090 with 1000 -> 0.0065 with 2,000; score +0.55 -> +0.55
+    #65 funding carry with a switch: p 0.0010 with 1000 -> 0.0005 with 2,000; score +3.85 -> +3.85
+    #67 new-listing sag: p 0.0020 with 1000 -> 0.0020 with 2,000; score +1.15 -> +1.15
+    #69 overnight persistence, funds: p 0.0010 with 1000 -> 0.0005 with 2,000; score +1.13 -> +1.13
+
+  6. SIGNALS THAT CHANGE VERDICT
+  THE 8 EARLIER SIGNALS THAT PASS NOW THAT THE CUT IS TAKEN OVER ALL 650 (never second-looked): score by third and since 2022
+    #113 credit-spread dial (dial, 1993-2026): -0.00 / +0.09 / +0.05; since 2022 -0.03; own return +11.2% a year against +11.6% for the comparison
+    #212 winter half (edge, 1926-2026): -0.00 / +0.54 / +0.18; since 2022 -0.25; own return +7.0% a year against +5.3% for the comparison
+    #240 steep curve -> bonds (edge, 2002-2026): +0.44 / +0.53 / -0.06; since 2022 -0.12; own return +3.9% a year against +1.7% for the comparison
+    #278 alt-season switch (edge, 2017-2026): +1.04 / +0.49 / +0.61; since 2022 +0.47; own return +75.2% a year against +56.1% for the comparison
+    #305 down 3% in three days (edge, 2000-2026): +0.45 / +0.44 / +0.18; since 2022 -0.05; own return +3.8% a year against +0.7% for the comparison
+    #340 supertrend, coins (edge, 2017-2026): +0.95 / +0.70 / +0.10; since 2022 +0.06; own return +48.5% a year against +27.6% for the comparison
+    #358 fall of 2.5% (edge, 2000-2026): +0.41 / +0.02 / +0.41; since 2022 -0.35; own return +2.5% a year against +0.4% for the comparison
+    #362 dip in a downtrend (edge, 2001-2026): +0.48 / +0.31 / +0.21; since 2022 +0.35; own return +5.3% a year against +1.7% for the comparison
+
+  7. THE LIST
+  FINAL LIST: 650 judged, 131 pass the rule with one cut over all of them (luck p <= 0.0255)
+    [1, 3, 29, 39, 55, 65, 67, 69, 102, 112, 113, 137, 140, 201, 211, 212, 221, 240, 251, 278, 287, 297, 301, 302, 303, 305, 309, 312, 330, 334, 340, 341, 342, 345, 346, 349, 350, 351, 352, 353, 354, 355, 357, 358, 362, 363, 364, 365, 366, 367, 368, 369, 370, 372, 373, 374, 377, 378, 379, 380, 384, 385, 386, 387, 389, 390, 392, 393, 394, 395, 401, 407, 408, 409, 410, 411, 413, 418, 419, 421, 425, 426, 427, 483, 496, 539, 541, 568, 596, 601, 607, 608, 609, 611, 613, 614, 615, 617, 618, 619, 620, 621, 622, 623, 625, 627, 636, 643, 646, 648, 658, 659, 664, 665, 666, 667, 671, 677, 679, 680, 683, 685, 687, 688, 689, 690, 695, 705, 726, 731, 748]
+    in the catalog but not passing: []; passing but not in the catalog: []
+    #29 Fed and jobs days: p 0.0250, score +0.32, halves +0.58 / +0.04, 2x +0.24, own Sharpe at 2x +0.42, active 460
+    #668 threshold rebalancing, stocks: out: p 0.0280, score +0.34, halves +0.38 / +0.31, 2x +0.30, own Sharpe at 2x +0.74, active 584

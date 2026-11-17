@@ -1117,6 +1117,27 @@ Sources for batch 9 (looked up):
 - Municipal reinvestment seasonals: https://www.lpl.com/research/blog/summer-seasonal-technicals-in-municipal-bonds-a-reliable-tailwind.html
 - Already tested, looked up again: option-expiry week https://quantpedia.com/strategies/option-expiration-week-effect ; pre-holiday https://quantpedia.com/strategies/pre-holiday-effect
 
+## RESULTS, batch 10 (run 2026-11-17, `scripts/signal_bench10.py`, log `logs/signal_bench10.txt`)
+All 50 judged (rules frozen in commit b5ee233; fake-price run kept nothing; no signal uses later data).
+650 signals have now been judged. Four passed in this batch, and none is a new finding.
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 705 | S&P fund the day after it is cheap to its own sectors | KEEP: +0.19% that day against +0.02%; both halves | It marks days the market is being sold: the dip bounce again |
+| 748 | Country twins (EWA/EWC, EWY/EWT, EWG/EWU): hold the cheap leg | KEEP: +5.5% a year against +2.9% | Nearly all of it is the foreign-fund weak-close bounce (#385); fading |
+| 726 | A coin for 5 days after a close above a round price level not closed above in 30 days | KEEP: +9.8% over 5 days against +3.8% for a plain new high | 88 events; 2021 and 2024 are all of it; Dogecoin |
+| 731 | A coin while little of the past 180 days' volume traded above its price | KEEP: +0.51% next day | The coin uptrend with a volume twist; 2021 and 2024 |
+| 709, 721, 725 | Bond fund cheap to its parts; slow bond funds after their own up day; coins an hour behind Bitcoin | Beat luck, failed a leg | Second halves negative; costs |
+| 701, 729, 733, 734, 723 | Share-class twins; back above holders' cost; above last year's close (coins); USDT in demand; crypto stocks after Bitcoin rose overnight | Close (p 0.03 to 0.08), not kept | |
+| the other 38 | Carry (9), the rest of twins, stale prices, anchors, coin market structure, capital structure | No | |
+
+What batch 10 says: structure that is not a scheduled flow mostly fails. Carry 0 of 9, stale prices 0 of 8,
+coin market structure 0 of 7, capital structure 0 of 6. What passed is the dip bounce measured as a spread
+and the coin uptrend measured from round numbers and volume.
+
+AUDIT of all 650 signals the same day: `logs/signal_audit.txt`, ledger entry "SIGNAL AUDIT". No signal uses
+later data. With the pass rule applied once over all 650, 131 pass (10 verdicts change).
+
 ## BATCH 10 (added 2026-11-17): 50 structural signals with no scheduled fund flows (701-750)
 Blake, 13:41 ET: "create 50 new signals that are structural, completely new and creative, and are not based
 on any scheduled fund selling, and test them".

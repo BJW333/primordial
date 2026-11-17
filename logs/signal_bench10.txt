@@ -1,0 +1,145 @@
+
+  SIGNAL BENCH, BATCH 10 -- real data: 50 signals judged
+
+  TWINS AND BASKETS
+    # signal                                         from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  748 country twins                                  2000-09-19 2026-11-13  +0.63    +0.88    +0.28   +0.62      +0.72  0.0005  KEEP
+  705 S&P fund cheap to its sectors                  2000-12-21 2026-11-13  +0.46    +0.45    +0.47   +0.41      +0.56  0.0060  KEEP
+  709 aggregate bond fund cheap to its parts         2005-09-29 2026-11-13  +0.27    +0.61    -0.16   +0.14      +0.35  0.0110  beats luck, fails halves
+  701 share-class twins                              2016-06-17 2026-11-13  +0.46    +0.14    +0.78   +0.39      +0.56  0.0335  no
+  702 junk-fund twins                                2008-03-03 2026-11-13  +0.33    +0.64    -0.18   +0.32      +0.55  0.0610  no
+  707 EEM cheap to its countries                     2006-10-10 2026-11-13  +0.12    +0.40    -0.18   +0.09      +0.20  0.2219  no
+  706 EFA cheap to its countries                     2003-09-04 2026-11-13  +0.08    +0.11    +0.05   +0.04      +0.20  0.2589  no
+  708 dollar fund cheap to currency funds            2009-03-03 2026-11-13  +0.00    +0.51    -0.53   -0.13      +0.08  0.2614  no
+  704 Treasury-fund twins                            2010-03-31 2026-11-13  +0.05    -0.10    +0.18   +0.04      +0.20  0.3733  no
+  749 industry twins                                 1999-07-29 2026-11-13  +0.00    -0.01    +0.02   -0.03      +0.56  0.4353  no
+  703 gold-fund twins                                2005-04-26 2026-11-13  -0.04    -0.16    +0.10   -0.07      +0.15  0.4963  no
+  710 sector cheap to its biggest stocks             2001-05-03 2026-11-13  -0.09    -0.05    -0.12   -0.13      +0.09  0.5312  no
+
+  CARRY
+    # signal                                         from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  716 short volatility in contango                   2011-10-05 2026-11-13  +0.19    +0.25    +0.10   +0.17      +0.80  0.1359  no
+  712 oil fund in contango                           2006-07-14 2026-11-13  +0.26    +0.30    +0.24   +0.25      +0.20  0.1389  no
+  718 junk bonds when paid more                      2008-12-08 2026-11-13  +0.11    +0.12    +0.11   +0.10      +0.47  0.3558  no
+  713 gas fund in backwardation                      2007-07-23 2026-11-13  +0.05    +0.30    -0.11   +0.03      -0.16  0.3723  no
+  745 short volatility, near end calm                2011-10-05 2026-11-16  -0.05    +0.11    -0.37   -0.10      +0.59  0.4248  no
+  714 currency carry, best two                       2007-02-15 2026-10-01  -0.06    -0.11    +0.12   -0.06      +0.05  0.5137  no
+  715 currency carry, each fund                      2007-02-15 2026-10-01  -0.12    -0.24    +0.05   -0.12      -0.06  0.5667  no
+  717 short volatility in backwardation              2011-10-05 2026-11-13  -0.23    -0.29    -0.15   -0.25      -0.15  0.8091  no
+  711 oil fund in backwardation                      2006-07-14 2026-11-13  -0.28    -0.32    -0.26   -0.29      -0.20  0.8711  no
+
+  STALE PRICES AND VENUES
+    # signal                                         from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  721 slow bond funds after their own up day         2011-03-07 2026-11-13  +0.17    +0.74    -0.12   -0.29      +0.64  0.0040  beats luck, fails halves/costs
+  725 coins an hour behind Bitcoin                   2020-10-12 2026-10-25  +0.10    +0.20    -0.10   -0.67      +0.19  0.0040  beats luck, fails halves/costs/own return
+  723 crypto stocks after Bitcoin rose overnight     2017-08-29 2026-10-23  +0.34    +0.42    +0.24   +0.23      +0.22  0.0805  no
+  720 slow bond funds after their cousin fell: out   2012-03-05 2026-11-13  -0.18    -0.33    -0.13   -0.47      +0.56  0.2204  no
+  724 crypto stocks after Bitcoin fell overnight     2017-08-29 2026-10-23  -0.02    -0.26    +0.31   -0.11      -0.10  0.3793  no
+  750 index funds after Bitcoin fell on a weeknight  2017-08-29 2026-10-23  -0.07    +0.01    -0.16   -0.17      -0.01  0.4413  no
+  719 slow bond funds after their cousin rose        2012-03-05 2026-11-13  -0.36    -0.40    -0.38   -0.70      -0.03  0.4453  no
+  722 fast funds after their own up day (control)    2004-11-22 2026-11-13  -1.01    -1.01    -1.02   -1.31      -0.08  0.9985  no
+
+  ANCHORS
+    # signal                                         from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  726 fresh close above a round number               2020-09-15 2026-10-31  +1.06    +1.22    +0.95   +1.04      +1.19  0.0005  KEEP
+  731 little supply overhead                         2021-02-14 2026-10-27  +0.93    +1.11    +0.71   +0.84      +1.12  0.0070  KEEP
+  729 back above the holders' cost                   2021-03-24 2026-10-26  +0.73    +0.78    +0.67   +0.69      +0.90  0.0485  no
+  733 above last year's close, 8 coins               2021-01-02 2026-10-31  +1.05    +1.69    +0.02   +1.03      +1.30  0.0520  no
+  728 above the holders' cost                        2021-02-13 2026-10-26  +0.41    +0.56    +0.24   +0.37      +0.74  0.0765  no
+  730 far under the holders' cost                    2021-08-17 2026-10-26  +0.09    -0.13    +0.39   +0.06      +0.24  0.5137  no
+  732 above last year's close, index funds           2001-01-03 2026-11-13  -0.13    -0.11    -0.17   -0.14      +0.56  0.7436  no
+  727 just under a round number: out                 2020-09-11 2026-10-31  -0.88    -0.53    -1.49   -0.95      +1.00  0.9865  no
+
+  COIN MARKET STRUCTURE
+    # signal                                         from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  734 dollar coins: USDT in demand                   2020-08-13 2026-10-31  +0.58    +0.58    +0.61   +0.53      +1.22  0.0775  no
+  746 coins while liquid                             2021-09-15 2026-10-26  +0.05    +0.54    -0.42   +0.02      +0.28  0.3408  no
+  738 coins moving on their own                      2021-09-10 2026-10-31  +0.04    +0.63    -0.61   -0.03      +0.22  0.3663  no
+  739 coins moving as one                            2021-09-10 2026-10-31  -0.18    -0.71    +0.41   -0.24      +0.09  0.6312  no
+  737 futures share low                              2022-01-08 2026-10-31  -0.23    +0.50    -1.05   -0.25      +0.05  0.6602  no
+  736 funding evenly spread                          2021-01-06 2026-10-31  -0.94    -1.41    -0.31   -1.00      +0.08  0.9765  no
+  735 dollar coins off their peg: out                2020-08-13 2026-10-31  -0.98    -1.50    +0.00   -1.07      +0.60  0.9770  no
+
+  CAPITAL STRUCTURE AND PARITY
+    # signal                                         from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  743 property cheap to bonds                        2005-10-26 2026-11-13  +0.23    +0.32    +0.09   +0.22      +0.28  0.1039  no
+  741 credit weak, stocks calm: out                  2008-04-17 2026-11-13  +0.13    +0.12    +0.15   +0.08      +0.66  0.2134  no
+  744 utilities cheap to bonds                       2003-08-27 2026-11-13  +0.13    +0.38    -0.11   +0.12      +0.24  0.2229  no
+  740 credit calm, stocks weak                       2008-04-17 2026-11-13  +0.09    -0.14    +0.34   +0.05      +0.22  0.2884  no
+  742 oil stocks cheap to oil                        2007-05-10 2026-11-13  +0.05    +0.23    -0.14   +0.03      +0.16  0.4048  no
+  747 inflation bonds cheap to Treasuries            2005-01-05 2026-11-13  -0.16    -0.54    +0.28   -0.20      -0.01  0.6837  no
+
+      #701 share of days in: 0.21; next-period % on its days / other days: +0.079 / +0.032
+      #702 share of days in: 0.26; next-period % on its days / other days: +0.038 / +0.017
+      #703 share of days in: 0.06; next-period % on its days / other days: +0.042 / +0.046
+      #704 share of days in: 0.26; next-period % on its days / other days: +0.017 / +0.012
+      #705 share of days in: 0.11; next-period % on its days / other days: +0.186 / +0.025
+      #706 share of days in: 0.1; next-period % on its days / other days: +0.073 / +0.032
+      #707 share of days in: 0.1; next-period % on its days / other days: +0.094 / +0.029
+      #708 share of days in: 0.09; next-period % on its days / other days: +0.021 / +0.006
+      #709 share of days in: 0.1; next-period % on its days / other days: +0.052 / +0.007
+      #710 share of days in: 0.1; next-period % on its days / other days: +0.034 / +0.045
+      #711 share of days in: 0.43; next-period % on its days / other days: -0.047 / +0.037
+      #712 share of days in: 0.57; next-period % on its days / other days: -0.047 / +0.037
+      #713 share of days in: 0.26; next-period % on its days / other days: -0.056 / -0.089
+      #714 share of days in: 0.5; next-period % on its days / other days: -0.000 / -0.000
+      #715 share of days in: 0.45; next-period % on its days / other days: -0.005 / +0.002
+      #716 share of days in: 0.93; next-period % on its days / other days: -0.246 / +0.155
+      #717 share of days in: 0.07; next-period % on its days / other days: -0.246 / +0.155
+      #718 share of days in: 0.39; next-period % on its days / other days: +0.037 / +0.026
+      #719 share of days in: 0.2; next-period % on its days / other days: +0.014 / +0.015
+      #720 share of days in: 0.81; next-period % on its days / other days: +0.009 / +0.016
+      #721 share of days in: 0.53; next-period % on its days / other days: +0.003 / +0.028
+      #722 share of days in: 0.53; next-period % on its days / other days: +0.057 / +0.006
+      #723 share of days in: 0.12; next-period % on its days / other days: +0.334 / -0.147
+      #724 share of days in: 0.09; next-period % on its days / other days: -0.006 / -0.099
+      #725 trades a week, each: 0.52; trades a week, group: 4.2; share of time in: 0.007; net return per trade, %: 0.049
+      #726 share of days in: 0.02; next-period % on its days / other days: +1.775 / +0.179
+      #727 share of days in: 0.99; next-period % on its days / other days: +1.258 / +0.208
+      #728 share of days in: 0.4; next-period % on its days / other days: +0.205 / +0.069
+      #729 share of days in: 0.03; next-period % on its days / other days: +0.543 / +0.098
+      #730 share of days in: 0.32; next-period % on its days / other days: +0.028 / +0.073
+      #731 share of days in: 0.12; next-period % on its days / other days: +0.513 / +0.068
+      #732 share of days in: 0.69; next-period % on its days / other days: +0.063 / +0.037
+      #733 share of days in: 0.53; next-period % on its days / other days: +0.148 / +0.241
+      #734 share of days in: 0.49; next-period % on its days / other days: +0.361 / +0.100
+      #735 share of days in: 0.89; next-period % on its days / other days: +1.008 / +0.130
+      #736 share of days in: 0.58; next-period % on its days / other days: +0.404 / +0.030
+      #737 share of days in: 0.42; next-period % on its days / other days: +0.019 / +0.091
+      #738 share of days in: 0.43; next-period % on its days / other days: +0.069 / +0.031
+      #739 share of days in: 0.57; next-period % on its days / other days: +0.069 / +0.031
+      #740 share of days in: 0.04; next-period % on its days / other days: +0.097 / +0.049
+      #741 share of days in: 0.94; next-period % on its days / other days: +0.004 / +0.054
+      #742 share of days in: 0.11; next-period % on its days / other days: +0.066 / +0.042
+      #743 share of days in: 0.12; next-period % on its days / other days: +0.161 / +0.027
+      #744 share of days in: 0.12; next-period % on its days / other days: +0.092 / +0.038
+      #745 share of days in: 0.75; next-period % on its days / other days: +0.116 / +0.123
+      #746 share of days in: 0.45; next-period % on its days / other days: +0.051 / +0.052
+      #747 share of days in: 0.13; next-period % on its days / other days: +0.003 / +0.015
+      #748 share of days in: 0.28; next-period % on its days / other days: +0.080 / +0.028
+      #749 share of days in: 0.3; next-period % on its days / other days: +0.080 / +0.082
+      #750 share of days in: 0.11; next-period % on its days / other days: +0.018 / +0.010
+
+  score = Sharpe of (signal - the same things at the signal's average size). luck p = share of 2000 broken versions scoring at least as well.
+  KEEP = passes a 10% false-discovery cut across all 650 signals judged in batches 1-10, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active periods.
+  VERDICT, BATCH 10: KEEP #705, #726, #731, #748
+
+  NOTES ON THE KEEPS (written after the verdict; descriptions, not new verdicts)
+  #726 FRESH CLOSE ABOVE A ROUND NUMBER (8 coins): does the round number matter?
+    next 5 days after a new 30-day closing high that crossed a round number: +9.76% (88 events); after a new 30-day high that crossed none: +3.79% (1568); all days: +1.11%
+    by coin, after a crossing: ADA +8.4% (12), BNB +4.9% (8), BTC -0.2% (7), DOGE +29.7% (16), ETH +6.3% (8), LTC -0.9% (12), SOL +9.0% (16), XRP +6.7% (9)
+    by year, crossing / plain new high (events): 2020: +8.2% / +4.6% (4); 2021: +17.6% / +9.1% (36); 2022: -1.4% / -0.3% (4); 2023: -0.7% / +2.9% (15); 2024: +13.8% / +3.6% (14); 2025: +1.6% / +2.2% (9); 2026: +0.2% / -0.7% (6)
+    the rule's book of 8 coins, summed by year: 2020: +5%; 2021: +70%; 2022: -1%; 2023: -1%; 2024: +20%; 2025: +2%; 2026: +0%; in the market 2% of coin-days
+  #731 LITTLE SUPPLY OVERHEAD (8 coins): is it anything but 'near the high'?
+    share of its days that are also within 10% of the 180-day high: 96%. Next day: on its days +0.51%; near the high but with supply overhead -0.02%; little overhead but not near the high +0.76% (79 coin-days); other days +0.07%
+    by year: 2021: +75%; 2022: -3%; 2023: +11%; 2024: +56%; 2025: -13%; 2026: -3%; in the market 12% of coin-days; since 2022 its days made +0.28% a day
+  #705 S&P FUND CHEAP TO ITS SECTORS: is it the dip bounce?
+    on its days (11%) the S&P fund made +0.19% against +0.02%; 27% of its days follow a weak close. After a weak close +0.37%; not after one +0.12% (weak close without the gap: +0.12%)
+    bought at the next open and held to the open after: +0.19%; a day late: +0.20%; by third: +0.48 / +0.87 / +0.23; as a rule +4.6% a year
+    the gap itself: a typical day is 0.22% wide and its next-day link is -0.39 (negative = it closes)
+    what the gap marks: the S&P fund's 3 days into its days averaged -0.32% (other days +0.17%); 63% of its days are in a rough month (other days 42%). In calm months its days made +0.03%, in rough months +0.27%
+  #748 COUNTRY TWINS
+    by pair (score): EWA/EWC +0.43; EWY/EWT +0.47; EWG/EWU +0.13
+    on time: score +0.63, +5.5% a year against +2.9% for the same funds at the same average size; a day late: score +0.46; by third: +1.04 / +0.48 / +0.21; held leg next day +0.08%, other days +0.03%
+    is it the foreign-fund dip bounce (#385)? 20% of held days follow the leg's own weak close: those made +0.27%, the rest +0.03%. The held leg's own 5 days before: -0.03% (other days +0.29%)
+  NEAR MISSES, for the record: share-class twins (#701) +0.46, p 0.0335, first half +0.14; above last year's close, 8 coins (#733) +1.05, p 0.052, second half +0.02; back above the holders' cost (#729) +0.73, p 0.0485; USDT in demand (#734) +0.58, p 0.0775. The control worked: fast funds do not follow their own up days (#722: -1.01).
