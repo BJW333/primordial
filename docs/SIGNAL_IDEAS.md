@@ -750,3 +750,124 @@ Sources for batch 6:
 - Time-series momentum (price above N months ago): https://econpapers.repec.org/RePEc:eee:jfinec:v:104:y:2012:i:2:p:228-250
 - Connors' dip rules (double seven, cumulative RSI) tested by others: https://strategyquant.com/blog/larry-connors-double-7-strategy-tested-on-spy-and-8-other-markets/ ; https://cxoadvisory.com/technical-trading/a-few-notes-on-short-term-trading-strategies-that-work
 - Named without a link: Crabel (narrow-range days), Bulkowski (bar patterns), Kaufman (adaptive average), Hull (Hull average).
+
+
+## BATCH 7 (added 2026-11-17): 100 intraday signals (501-600) for a strategy trading about 10 times a week
+Blake, 12:14 ET: "100 more signals for a total of 500 that can be used as indicators in a strategy that is
+higher frequency, say 10 trades a week; test those". Exact rules: header of `scripts/signal_bench7.py`,
+frozen before the run. Data: 30-minute bars of SPY, QQQ, IWM, DIA from Alpaca (2016-2026; each day is the
+overnight gap plus 13 bars) and hourly bars of Bitcoin, Ether and 8 large coins from Binance.
+The luck test compares each rule with the same hours on other days, so it measures the condition, not
+the time of day; pure time-of-day rules are tested against other hours of the same day. Each result
+prints trades a week and the net return per trade.
+Known in advance: the dip bounce in stocks (501-508 ask when in the next day it arrives) and the coin
+trend filter (566-575 ask whether it works on an hourly clock). Odds for the rest are low, about 3-5%
+each: intraday edges are small against costs, and the ledger has already closed the S&P intraday trend,
+the open-gap family and a 15-minute crypto family.
+
+| # | Signal | On |
+|---|---|---|
+| 501 | Weak at 15:30 -> last half hour | index funds, 30-minute bars |
+| 502 | Weak close -> overnight | index funds, 30-minute bars |
+| 503 | Weak close -> next first hour | index funds, 30-minute bars |
+| 504 | Weak close -> next day after 10:30 | index funds, 30-minute bars |
+| 505 | Three down days -> overnight | index funds, 30-minute bars |
+| 506 | Three down days -> next open to close | index funds, 30-minute bars |
+| 507 | Weak close -> overnight + first hour | index funds, 30-minute bars |
+| 508 | Down day -> overnight | index funds, 30-minute bars |
+| 509 | Down 1% at noon -> to the close | index funds, 30-minute bars |
+| 510 | Down 1% at 14:00 -> to the close | index funds, 30-minute bars |
+| 511 | Down 1% at 15:00 -> last hour | index funds, 30-minute bars |
+| 512 | First hour down 0.5% -> rest of day | index funds, 30-minute bars |
+| 513 | Gap down, first bar down -> rest | index funds, 30-minute bars |
+| 514 | Gap down, first bar up -> rest | index funds, 30-minute bars |
+| 515 | A bar falls 0.4% -> next 2 bars | index funds, 30-minute bars |
+| 516 | Three falling bars -> next bar | index funds, 30-minute bars |
+| 517 | 30-minute RSI(6) under 15 -> next 2 bars | index funds, 30-minute bars |
+| 518 | Under the 30-minute lower band -> next 2 | index funds, 30-minute bars |
+| 519 | 0.5% under average price at 14:00 | index funds, 30-minute bars |
+| 520 | Day's low in the 15:00 bar -> to next open | index funds, 30-minute bars |
+| 521 | Morning reversal -> noon to close | index funds, 30-minute bars |
+| 522 | Afternoon washout -> to the close | index funds, 30-minute bars |
+| 523 | First hour up 0.5% -> rest of day | index funds, 30-minute bars |
+| 524 | 0.3% above average price at 14:00 | index funds, 30-minute bars |
+| 525 | Day's high in the 15:00 bar -> last half hour | index funds, 30-minute bars |
+| 526 | Three rising bars -> next bar | index funds, 30-minute bars |
+| 527 | Gap up 0.5% -> first hour | index funds, 30-minute bars |
+| 528 | Up 1% at noon -> to the close | index funds, 30-minute bars |
+| 529 | Afternoon thrust -> to the close | index funds, 30-minute bars |
+| 530 | A bar rises 0.4% -> next 2 bars | index funds, 30-minute bars |
+| 531 | First half hour | index funds, 30-minute bars |
+| 532 | 12:00-13:00 | index funds, 30-minute bars |
+| 533 | Last hour | index funds, 30-minute bars |
+| 534 | Last half hour | index funds, 30-minute bars |
+| 535 | 10:00-11:00 | index funds, 30-minute bars |
+| 536 | Up day -> overnight | index funds, 30-minute bars |
+| 537 | Strong close -> next first hour | index funds, 30-minute bars |
+| 538 | Last bar up 0.3% -> overnight | index funds, 30-minute bars |
+| 539 | Last bar down 0.3% -> overnight | index funds, 30-minute bars |
+| 540 | Above average price, down day -> overnight | index funds, 30-minute bars |
+| 541 | Under average price, up day -> overnight | index funds, 30-minute bars |
+| 542 | Heavy first bar that falls -> rest | index funds, 30-minute bars |
+| 543 | Heavy first bar that rises -> rest | index funds, 30-minute bars |
+| 544 | Heavy last bar, down day -> overnight | index funds, 30-minute bars |
+| 545 | 2x-volume bar that falls -> next 2 | index funds, 30-minute bars |
+| 546 | 2x-volume bar that rises -> next 2 | index funds, 30-minute bars |
+| 547 | Quiet morning -> noon to close | index funds, 30-minute bars |
+| 548 | Quiet first hour -> rest of day | index funds, 30-minute bars |
+| 549 | Wild first hour, upper half -> rest | index funds, 30-minute bars |
+| 550 | Wild first hour, lower half -> rest | index funds, 30-minute bars |
+| 551 | After the narrowest day of 7 -> open to close | index funds, 30-minute bars |
+| 552 | Weakest fund at noon -> to the close | index funds, 30-minute bars |
+| 553 | Strongest fund at noon -> to the close | index funds, 30-minute bars |
+| 554 | Bonds up, fund down at noon -> to close | index funds, 30-minute bars |
+| 555 | Bonds down, fund down at noon -> to close | index funds, 30-minute bars |
+| 556 | Down 4% over 6 hours -> next 6 | Bitcoin and Ether, hourly |
+| 557 | Hourly RSI(14) under 25, out above 50 | Bitcoin and Ether, hourly |
+| 558 | Under the 20-hour lower band -> next 4 | Bitcoin and Ether, hourly |
+| 559 | 24-hour return in bottom tenth -> next 12 | Bitcoin and Ether, hourly |
+| 560 | 72-hour low -> next 6 | Bitcoin and Ether, hourly |
+| 561 | 3% under the 24-hour average price -> next 6 | Bitcoin and Ether, hourly |
+| 562 | Three falling hours -> next hour | Bitcoin and Ether, hourly |
+| 563 | Capitulation hour -> next 4 | Bitcoin and Ether, hourly |
+| 564 | Sellers in control -> next 6 | Bitcoin and Ether, hourly |
+| 565 | 1.5% down hour in an uptrend -> next 4 | Bitcoin and Ether, hourly |
+| 566 | Above the 50-hour average | Bitcoin and Ether, hourly |
+| 567 | Above the 200-hour average | Bitcoin and Ether, hourly |
+| 568 | 20-hour above 100-hour average | Bitcoin and Ether, hourly |
+| 569 | Above 24 hours ago | Bitcoin and Ether, hourly |
+| 570 | Above 72 hours ago | Bitcoin and Ether, hourly |
+| 571 | Above 168 hours ago | Bitcoin and Ether, hourly |
+| 572 | Hourly MACD | Bitcoin and Ether, hourly |
+| 573 | Above the 24-hour average price | Bitcoin and Ether, hourly |
+| 574 | Kaufman average rising, hourly | Bitcoin and Ether, hourly |
+| 575 | Above the 50-day and 50-hour averages | Bitcoin and Ether, hourly |
+| 576 | 2% up hour -> next 3 | Bitcoin and Ether, hourly |
+| 577 | Up 3% over 6 hours -> next 6 | Bitcoin and Ether, hourly |
+| 578 | Buyers in control -> next 6 | Bitcoin and Ether, hourly |
+| 579 | 3x-volume up hour -> next 3 | Bitcoin and Ether, hourly |
+| 580 | 24-hour return in top tenth -> next 12 | Bitcoin and Ether, hourly |
+| 581 | US hours only | Bitcoin and Ether, hourly |
+| 582 | Asian hours only | Bitcoin and Ether, hourly |
+| 583 | European hours only | Bitcoin and Ether, hourly |
+| 584 | US session up -> next Asian session | Bitcoin and Ether, hourly |
+| 585 | Asian session down -> European session | Bitcoin and Ether, hourly |
+| 586 | European session up -> US session | Bitcoin and Ether, hourly |
+| 587 | Weekend up -> Monday | Bitcoin and Ether, hourly |
+| 588 | Weekend down -> Monday | Bitcoin and Ether, hourly |
+| 589 | Uptrend and hourly RSI under 30 -> next 24 | Bitcoin and Ether, hourly |
+| 590 | Downtrend and hourly RSI under 30 -> next 24 | Bitcoin and Ether, hourly |
+| 591 | Uptrend and down 3% in 24 hours -> next 24 | Bitcoin and Ether, hourly |
+| 592 | Stronger of Bitcoin and Ether, daily | Bitcoin and Ether, hourly |
+| 593 | Weakest of 8 coins, daily | 8 coins, hourly |
+| 594 | Two strongest of 8 coins, daily | 8 coins, hourly |
+| 595 | Above the 200-hour average, 8 coins | 8 coins, hourly |
+| 596 | Down 6% over 6 hours -> next 6, 8 coins | 8 coins, hourly |
+| 597 | Coins while Bitcoin is above its 200-hour | 8 coins, hourly |
+| 598 | Buyers in control -> next 6, 8 coins | 8 coins, hourly |
+| 599 | Above 168 hours ago, 8 coins | 8 coins, hourly |
+| 600 | Hourly RSI swing, 8 coins | 8 coins, hourly |
+
+Sources for batch 7: no new papers looked up; the rules are standard intraday constructions (session
+average price, time-of-day windows, overnight against daytime, volume against the same half hour's
+norm, taker-buy share). Earlier sources for the dip bounce and the coin trend are under batches 5 and 6.
