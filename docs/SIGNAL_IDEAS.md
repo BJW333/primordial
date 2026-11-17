@@ -1116,3 +1116,78 @@ Sources for batch 9 (looked up):
 - Month-end index extensions: https://www.itcmarkets.com/itc-egb-gilt-and-ust-month-end-extensions/
 - Municipal reinvestment seasonals: https://www.lpl.com/research/blog/summer-seasonal-technicals-in-municipal-bonds-a-reliable-tailwind.html
 - Already tested, looked up again: option-expiry week https://quantpedia.com/strategies/option-expiration-week-effect ; pre-holiday https://quantpedia.com/strategies/pre-holiday-effect
+
+## BATCH 10 (added 2026-11-17): 50 structural signals with no scheduled fund flows (701-750)
+Blake, 13:41 ET: "create 50 new signals that are structural, completely new and creative, and are not based
+on any scheduled fund selling, and test them".
+Exact rules: header of `scripts/signal_bench10.py`, frozen before the run. "Structural" here means a relation
+that holds because of how things are built: two wrappers of one asset, a fund and its parts, who is paid
+to hold, prices that cannot update at the same time, where orders and holders' cost sit, and how the coin
+market is plumbed. No month-ends, auctions, rebalancing or expiry dates. Stated odds before the run:
+share-class twins about 40% (and if it passes, suspect the thin class's closing prints); stale bond funds
+about 40%; "above volume-weighted cost" about 50% as a relative of the coin trend; carry about 25%;
+everything else 5-15%. Expect 3 to 8 passes.
+Changed before the freeze, from the data on hand and not from any result: the Carnival pair was dropped
+(Yahoo has no CUK history); the high-yield spread was replaced by the Baa spread (FRED now serves only
+3 years of the former); three thresholds were widened so that the rules trade on 100+ days (#727 5% under
+a round number, #735 0.1% off the peg, #740/#741 the top and bottom 40%).
+
+| # | Signal | Family | The idea / source |
+|---|---|---|---|
+| 701 | Share-class twins | twins and baskets | Two share classes of one company are the same cash flows; a gap between them should close (studies of GOOG/GOOGL pairs) |
+| 702 | Junk-fund twins | twins and baskets | Two funds on nearly the same junk-bond index |
+| 703 | Gold-fund twins | twins and baskets | Two funds holding the same gold |
+| 704 | Treasury-fund twins | twins and baskets | Two funds on the same long Treasuries |
+| 705 | S&P fund cheap to its sectors | twins and baskets | A fund is the sum of its parts: a gap is noise that should close (my own) |
+| 706 | EFA cheap to its countries | twins and baskets | The same for the developed-markets fund and four of its countries |
+| 707 | EEM cheap to its countries | twins and baskets | The same for the emerging-markets fund |
+| 708 | Dollar fund cheap to currency funds | twins and baskets | The dollar index fund is a fixed basket of currencies |
+| 709 | Aggregate bond fund cheap to its parts | twins and baskets | The aggregate bond fund against Treasuries and corporates |
+| 710 | Sector cheap to its biggest stocks | twins and baskets | A sector fund against the large stocks that dominate it (my own) |
+| 711 | Oil fund in backwardation | carry | Carry (Koijen, Moskowitz, Pedersen, Vrugt 2018): an oil fund gains from the roll when near futures are dearer than far ones |
+| 712 | Oil fund in contango | carry | The other half |
+| 713 | Gas fund in backwardation | carry | The same for natural gas |
+| 714 | Currency carry, best two | carry | Currency carry: high-interest currencies have paid more |
+| 715 | Currency carry, each fund | carry | The same, each currency against the dollar |
+| 716 | Short volatility in contango | carry | A short-volatility fund earns the slope of the VIX curve |
+| 717 | Short volatility in backwardation | carry | The other half |
+| 718 | Junk bonds when paid more | carry | Credit carry: more yield over Treasuries, more pay for holding |
+| 719 | Slow bond funds after their cousin rose | stale prices and venues | Bonds that rarely trade are priced late; their funds follow liquid markets with a lag (MSCI, BIS on stale bond-fund prices) |
+| 720 | Slow bond funds after their cousin fell: out | stale prices and venues | The mirror |
+| 721 | Slow bond funds after their own up day | stale prices and venues | A stale price gives a fund's own returns a day-to-day link |
+| 722 | Fast funds after their own up day (control) | stale prices and venues | Control: liquid funds should show none |
+| 723 | Crypto stocks after Bitcoin rose overnight | stale prices and venues | Stocks tied to Bitcoin are shut while it trades (my own; cousin of #686) |
+| 724 | Crypto stocks after Bitcoin fell overnight | stale prices and venues | The other half |
+| 725 | Coins an hour behind Bitcoin | stale prices and venues | A coin slow to follow Bitcoin's move within the hour (my own) |
+| 726 | Fresh close above a round number | anchors | Osler 2003: stop orders sit just past round numbers, so a break runs |
+| 727 | Just under a round number: out | anchors | Osler 2003: take-profit orders sit at round numbers, so price stalls under them |
+| 728 | Above the holders' cost | anchors | Holders in profit do not need to sell (cost basis; the idea behind 'realised price') |
+| 729 | Back above the holders' cost | anchors | Getting back to break-even ends the selling by trapped holders (my own) |
+| 730 | Far under the holders' cost | anchors | Most holders deep under water: the selling is done? (my own; against the trend finding) |
+| 731 | Little supply overhead | anchors | Few coins bought higher up means few sellers waiting to get out even (volume profile; my own) |
+| 732 | Above last year's close, index funds | anchors | Mental accounting by calendar year (my own; trend rules failed outside coins) |
+| 733 | Above last year's close, 8 coins | anchors | The same for coins |
+| 734 | Dollar coins: USDT in demand | coin market structure | Dollars moving into the coin used to buy other coins (my own) |
+| 735 | Dollar coins off their peg: out | coin market structure | A dollar coin off its peg is stress in the plumbing (my own) |
+| 736 | Funding evenly spread | coin market structure | Speculation spread evenly rather than piled into a few coins (my own) |
+| 737 | Futures share low | coin market structure | #297 at the level of the whole market |
+| 738 | Coins moving on their own | coin market structure | Coins moving on their own stories against one crowded trade (my own) |
+| 739 | Coins moving as one | coin market structure | The other half |
+| 740 | Credit calm, stocks weak | capital structure and parity | Debt and equity of the same companies: if credit is calm, the stock fall is noise (Merton's idea; my own rule) |
+| 741 | Credit weak, stocks calm: out | capital structure and parity | The mirror |
+| 742 | Oil stocks cheap to oil | capital structure and parity | Oil companies' earnings are oil: a gap should close (my own) |
+| 743 | Property cheap to bonds | capital structure and parity | Property trusts are priced off long rates (my own) |
+| 744 | Utilities cheap to bonds | capital structure and parity | Utilities are priced off long rates (my own) |
+| 745 | Short volatility, near end calm | carry | The same slope at the very short end |
+| 746 | Coins while liquid | coin market structure | A coin that takes little money to move is fragile (Amihud's measure; my own use) |
+| 747 | Inflation bonds cheap to Treasuries | capital structure and parity | Inflation bonds and Treasuries share the real rate (my own) |
+| 748 | Country twins | twins and baskets | Countries with the same economic driver (commodities; chips; core Europe) |
+| 749 | Industry twins | twins and baskets | Pairs trading on close industry twins (Gatev, Goetzmann, Rouwenhorst 2006) |
+| 750 | Index funds after Bitcoin fell on a weeknight | stale prices and venues | #686 missed the cut on weekends (p 0.0575): the same idea on weeknights, a separate test |
+
+Sources for batch 10 (looked up):
+- Orders at round numbers: https://www.newyorkfed.org/medialibrary/media/research/staff_reports/sr125.pdf ; https://econpapers.repec.org/RePEc:bla:jfinan:v:58:y:2003:i:5:p:1791-1819
+- Carry across asset classes: https://econpapers.repec.org/RePEc:eee:jfinec:v:127:y:2018:i:2:p:197-225 ; https://www.chicagobooth.edu/review/carry-trading-not-just-for-currencies
+- Stale prices in bond funds: https://www.msci.com/research-and-insights/blog-post/bond-etfs-and-underlying-price-uncertainty ; https://www.bis.org/publ/work975.pdf
+- Share-class twins: https://arxiv.org/pdf/2310.16845 ; https://library.aosis.co.za/index.php/record/view/51221
+- Named without a link: Gatev, Goetzmann, Rouwenhorst 2006 (pairs trading); Amihud 2002 (illiquidity).
