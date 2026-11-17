@@ -1976,3 +1976,15 @@ Detail: docs/AUDIT_2026-11-16.md section 8.
 - The daily stock price cache is outside the repo (~/.primordial_cache). Re-downloaded prices give
   the same verdicts, not the same digits.
 - Not allowed next: quoting any of the entries above as a PASS without this note.
+
+## CHECK 2026-11-16 -- "coins sag while on the most-traded list" is mostly compounding, not a short
+Audit section 10 (docs/AUDIT_2026-11-16.md). Not a strategy test; a description of the MAJORS HOLD
+benchmark on windows already opened. Holding Binance's 10 most-traded coins: -28.0% a year
+compounded over 2021-11 -> 2026-10, but the plain average of its daily moves is -5.1% a year
+(t -0.2); 2021-06 -> 2025-10: -9.6% compounded, +21.6% average (t +0.6). The basket swings 74-79%
+a year, and compounding at that swing costs about a quarter a year by itself. Short the list, long
+Bitcoin: +15.0% a year compounded, swing 42%, t +1.2 (five years); +7.9%, t +0.8 (2021-06 ->
+2025-10); +21.9%, t +0.8 (held-back year). Before funding, fees and squeezes. Read: about half a
+Sharpe before costs, not different from zero. Not a lead. Lesson (same as the fade): turn a gap
+between two compounded numbers into the daily profit of the actual trade before believing it.
+Not licensed: a short-the-list test on these windows (numbers seen).
