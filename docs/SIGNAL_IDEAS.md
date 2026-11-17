@@ -218,3 +218,71 @@ Sources for batch 2:
 - Perpetual futures funding: https://arxiv.org/pdf/2212.06888 ; https://blog.bitmex.com/2025q2-derivatives-report
 - Korean premium claims: https://cryptopotato.com/negative-kimchi-premium-suggests-upcoming-bitcoin-btc-rally/ ; https://www.financemagnates.com/cryptocurrency/news/bitcoin-price-looks-bullish-as-kimchi-premium-surges-to-11/
 - Named without a link (not looked up tonight): Ariel 1990; Lakonishok and Smidt 1988; Driesprong, Jacobsen and Maat 2008; Gayed 2014; Heston, Korajczyk and Sadka 2010; Gervais, Kaniel and Mingelgrin 2001; Da, Engelberg and Gao 2015.
+
+## BATCH 3 (added 2026-11-17): 50 more (101-150), none a repeat, all testable from free data
+Blake, 00:06 ET: "another 50 signal ideas completely different then write a script to test them".
+Script: `scripts/signal_bench3.py` (rules in its header, frozen before the run). Odds are my judgment
+before the run and are lower than in the first two batches: the best-supported ideas went first.
+(R) = rumour mill, vendor or desk claim with no independent test found.
+
+| # | Idea | Why it might work / source | Odds |
+|---|---|---|---|
+| 101 | Mid-month Treasury coupons: long bonds into the 15th | Coupons and new notes settle mid-month; cash is reinvested (same logic as month-end, #55) | 12% |
+| 102 | Corporate-bond month-end | Index funds extend duration at month-end in credit too; a relative of #55 | 20% |
+| 103 | Quarter-end window dressing in top-momentum stocks | Funds buy winners before reporting holdings (Lakonishok and others 1991); 100 years of daily data | 10% |
+| 104 | Earnings-heavy days: hold the S&P when many large companies report | Savor and Wilson 2016: announcement days carry the premium | 8% |
+| 105 | Earnings-reaction breadth: hold after most recent reporters beat the market | Good news spreads slowly from early reporters to the market | 8% |
+| 106 | IPO heat dial | Baker and Wurgler 2006: heavy issuance marks high sentiment | 8% |
+| 107 | Late-filer stress dial: count of companies saying they cannot file on time | My own; filings on disk. Stress shows in the paperwork first | 5% |
+| 108 | Stock-split drift | Ikenberry and others 1996 (+8% in the first year); bank notes on 2020-24 splits (R) | 12% |
+| 109 | Early announcers: companies reporting earlier than last year | Johnson and So 2018: moving the date forward signals good news | 10% |
+| 110 | The week before earnings | Run-up into announcements (Aboody and others 2010; Frazzini and Lamont 2007) | 10% |
+| 111 | Policy-uncertainty spike -> buy | Brogaard and Detzel 2015: uncertainty forecasts higher returns over the next months | 10% |
+| 112 | Financial-conditions dial (Chicago Fed index tightening) | Adrian and others 2019; dials have failed here so far | 6% |
+| 113 | Credit-spread dial | "Credit leads equity" (R); a monthly cousin failed in the crash-warning searches | 6% |
+| 114 | Consumer gloom -> buy | Fisher and Statman 2003: low sentiment, higher later returns | 8% |
+| 115 | Dollar down -> emerging markets | Capital flows follow the dollar (R) | 8% |
+| 116 | Mortgage rates down -> homebuilders | Orders follow rates with a lag (R) | 8% |
+| 117 | Real yields down -> gold | Gold's best-known driver; whether it leads is the question (R) | 8% |
+| 118 | Inflation pricing up -> commodities | Breakevens as a lead for commodity funds (R) | 6% |
+| 119 | Yen carry-unwind dial | August 2024-style unwinds hit stocks for days (R) | 6% |
+| 120 | Money supply, lagged -> Bitcoin | The "M2 leads Bitcoin by 10-12 weeks" chart (R) | 5% |
+| 121 | Dollar down -> Bitcoin | Bitcoin as the anti-dollar (R) | 8% |
+| 122 | Extreme fear -> buy Bitcoin | The fear-and-greed index; backtests online disagree (R) | 8% |
+| 123 | Fear stretch: VIX 20% above its 10-day average -> buy | Trader's rule (Connors) (R); a dip-buy on the index | 8% |
+| 124 | Crowded volatility shorts dial | "Record VIX shorts" warnings; CFTC positions (R) | 6% |
+| 125 | Asset managers adding to S&P futures | Flow follows through (R) | 6% |
+| 126 | Strong close -> overnight | Late buying carries into the next open (R); ties to the overnight pattern seen 3 times | 10% |
+| 127 | Small caps the day after a large-cap rally | Lo and MacKinlay 1990 lead-lag; long thought gone | 6% |
+| 128 | Short sellers stepping back | Boehmer, Jones, Zhang 2008: shorts are informed; their retreat as a buy sign. Our level test failed | 8% |
+| 129 | Chip stocks lead the market | "Semis lead" (R) | 6% |
+| 130 | Monday Bitcoin | Caporale and Plastun 2019: Mondays were Bitcoin's best day | 6% |
+| 131 | Bitcoin turn of the month | Salary-day and scheduled buying (R) | 6% |
+| 132 | After monthly option and futures expiry | "Price is released after expiry" (R) | 5% |
+| 133 | Nasdaq day -> Bitcoin night | Bitcoin follows US tech with a lag (R) | 8% |
+| 134 | Rising trade size among big coins | Bigger trades = larger players arriving; my own, from Binance trade counts | 8% |
+| 135 | Calm coins | Low-volatility effect; evidence in crypto is mixed | 8% |
+| 136 | Lottery coins | Li and others 2021: in crypto the biggest one-day winners keep going, the opposite of stocks | 8% |
+| 137 | Old coins: the longest-listed of the top 30 | Follows from #67 (new listings sag) and survival of the fittest | 12% |
+| 138 | Second and third month after listing | Does the first-month sag reverse? A long-only use of #67 if it does | 8% |
+| 139 | Funding carry on the best 3 of 13 coins | #65 across coins: funding is persistent, so the highest payers should stay high | 20% |
+| 140 | Uncrowded coins: lowest funding | Crowded longs lag; the least-paid-for coins as the pick | 8% |
+| 141 | Crowd positioning: buy when few accounts are long | "Fade the crowd" long/short ratio (R) | 8% |
+| 142 | Leverage build-up dial | Fast rises in open interest precede liquidations (R) | 6% |
+| 143 | Coins leaving exchanges | The best-known on-chain claim: withdrawals = holding (R) | 6% |
+| 144 | Network activity | Liu and Tsyvinski 2021 tie returns to user growth | 6% |
+| 145 | Fee-pressure dial | Congested network = froth (R) | 5% |
+| 146 | Gold leads Bitcoin | The 2025 "Bitcoin follows gold" story (R) | 5% |
+| 147 | Weekend Bitcoin | Thin weekend markets (R) | 5% |
+| 148 | Asian-hours persistence in coins | The overnight pattern, tried on coins by session | 8% |
+| 149 | Out of the spotlight: coins losing volume share | Attention marks tops everywhere we looked; buy what is no longer hot | 10% |
+| 150 | Listing-wave dial | Many new listings = late-cycle froth; from listing dates on disk | 6% |
+
+Sources for batch 3:
+- Stock splits: https://www.cambridge.org/core/services/aop-cambridge-core/content/view/46D1B882F218BBED33C37FA9C4ED1709/S0022109000000600a.pdf/what_do_stock_splits_really_signal.pdf ; https://www.marketbeat.com/articles/stock-splits-the-strange-exception-where-a-lower-stock-price-can-be-better-for-investors-2024-05-30
+- Day of the week in crypto: https://cesifo.org/DocDL/cesifo1_wp6716.pdf ; https://quantpedia.com/the-day-of-the-week-effect-in-the-crypto-currency-market/
+- Policy uncertainty and returns: https://econpapers.repec.org/RePEc:inm:ormnsc:v:61:y:2015:i:1:p:3-18
+- Timing of earnings news: https://dspace.mit.edu/handle/1721.1/122364
+- Fear and greed backtests: https://www.kucoin.com/blog/what-happens-when-the-crypto-fear-greed-index-hits-extreme-fear ; https://cointelegraph.com/news/bitcoin-dca-strategy-extreme-greed-most-profitable
+- Lottery (MAX) effect in crypto: https://ideas.repec.org/a/eee/finana/v77y2021ics1057521921001630.html ; https://centaur.reading.ac.uk/99101
+- Named without a link (not looked up tonight): Lakonishok, Shleifer, Thaler, Vishny 1991; Savor and Wilson 2016; Baker and Wurgler 2006; Ikenberry, Rankine, Stice 1996; Adrian, Boyarchenko, Giannone 2019; Fisher and Statman 2003; Lo and MacKinlay 1990; Boehmer, Jones, Zhang 2008; Liu and Tsyvinski 2021.

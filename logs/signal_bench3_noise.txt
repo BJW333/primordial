@@ -1,0 +1,78 @@
+
+  SIGNAL BENCH, BATCH 3 -- FAKE PRICES (nothing should be kept): 50 signals judged
+    # signal                             from       to         kind   score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  134 rising trade size                  2021-06-07 2026-10-31 edge   +0.65    +0.82    +0.50   +0.57      +0.53  0.0233  no
+  109 early announcers                   2016-12-01 2026-06-01 edge   +0.56    +0.98    +0.08   +0.49      +0.50  0.0266  no
+  137 old coins                          2021-03-01 2026-10-30 edge   +0.57    +0.54    +0.60   +0.56      +0.60  0.0532  no
+  146 gold leads Bitcoin                 2017-08-18 2026-10-31 edge   +0.51    +0.55    +0.46   +0.50      +0.44  0.1030  no
+  117 real yields -> gold                2004-11-19 2026-11-13 edge   +0.20    +0.03    +0.37   +0.18      +0.37  0.1329  no
+  127 small caps the day after           2000-05-30 2026-11-12 edge   +0.12    +0.23    +0.00   +0.01      +0.28  0.1329  no
+  141 crowd positioning                  2021-09-02 2026-10-31 edge   +0.47    -1.28    +2.18   +0.40      +0.74  0.1329  no
+  119 yen carry-unwind dial              2004-02-02 2026-11-13 dial   +0.02    +0.00    +0.05   +0.02      +0.17  0.1429  no
+  150 listing-wave dial                  2018-09-16 2026-10-31 dial   +0.06    +0.10    +0.01   +0.05      +0.06  0.1628  no
+  143 coins leaving exchanges            2017-08-18 2026-10-31 edge   +0.22    +0.16    +0.28   +0.14      +0.28  0.1860  no
+  114 consumer gloom                     1993-02-01 2026-11-13 edge   +0.16    +0.19    +0.13   +0.16      +0.19  0.1960  no
+  105 earnings-reaction breadth          2016-01-21 2026-06-01 edge   +0.23    -0.36    +0.77   +0.20      +0.28  0.2292  no
+  148 Asian-hours persistence            2021-06-07 2026-10-31 edge   +0.32    +1.11    -0.46   +0.32      +0.71  0.2458  no
+  122 extreme fear                       2018-02-02 2026-10-31 edge   +0.22    +1.13    -0.76   +0.21      +0.29  0.2924  no
+  110 the week before earnings           2016-12-23 2026-05-29 edge   -0.16    -0.20    -0.12   -0.49      -0.23  0.2957  no
+  126 strong close -> overnight          2016-01-05 2026-11-12 edge   -0.31    -0.29    -0.33   -0.79      -0.14  0.2990  no
+  145 fee-pressure dial                  2017-08-18 2026-10-31 dial   +0.03    -0.01    +0.05   +0.02      +0.20  0.3189  no
+  111 policy-uncertainty spike           1993-03-02 2026-11-13 edge   +0.08    +0.00    +0.16   +0.08      +0.13  0.3256  no
+  113 credit-spread dial                 1993-02-01 2026-11-13 dial   +0.00    -0.02    +0.03   +0.00      +0.11  0.3256  no
+  147 weekend Bitcoin                    2017-08-18 2026-10-31 edge   -0.12    -0.24    +0.00   -0.29      -0.01  0.4153  no
+  115 dollar down -> emerging            2006-03-01 2026-11-13 edge   +0.01    -0.23    +0.25   +0.00      -0.46  0.4286  no
+  123 fear stretch                       1993-02-08 2026-11-13 edge   +0.01    +0.13    -0.09   -0.01      +0.04  0.4385  no
+  138 second and third month             2021-02-05 2026-10-30 edge   +0.09    +0.26    -0.11   +0.06      +0.06  0.4385  no
+  103 quarter-end window dressing        1926-11-03 2026-06-30 edge   -0.01    +0.07    -0.09   -0.03      +0.02  0.4452  no
+  112 financial-conditions dial          1993-02-01 2026-11-13 dial   -0.00    +0.01    -0.01   -0.00      +0.10  0.4452  no
+  125 asset managers adding              2006-07-17 2026-11-13 edge   -0.02    -0.08    +0.04   -0.03      +0.14  0.4718  no
+  133 Nasdaq day -> Bitcoin night        2017-08-17 2026-10-29 edge   -0.62    -0.32    -0.91   -1.15      -0.75  0.5316  no
+  130 Monday Bitcoin                     2017-08-18 2026-10-31 edge   -0.26    -0.22    -0.31   -0.48      -0.18  0.5482  no
+  116 mortgage rates -> builders         2006-05-08 2026-11-16 edge   -0.01    -0.08    +0.06   -0.02      -0.19  0.5548  no
+  131 Bitcoin turn of the month          2017-08-18 2026-10-31 edge   -0.12    -0.04    -0.20   -0.17      -0.05  0.5615  no
+  104 earnings-heavy days                2017-01-03 2026-06-01 edge   -0.09    -0.48    +0.30   -0.13      -0.07  0.5681  no
+  142 leverage build-up dial             2020-09-09 2026-10-31 dial   -0.05    -0.13    +0.01   -0.08      +0.18  0.6113  no
+  108 stock-split drift                  2016-01-19 2026-03-24 edge   -0.16    +0.48    -0.94   -0.18      -0.15  0.6545  no
+  128 short sellers stepping back        2018-11-01 2026-06-01 edge   -0.26    +0.30    -0.84   -0.35      -0.35  0.6678  no
+  132 after monthly expiry               2017-08-18 2026-10-31 edge   -0.19    +0.06    -0.42   -0.25      -0.13  0.6910  no
+  118 inflation pricing -> commodities   2006-02-07 2026-11-13 edge   -0.15    -0.12    -0.18   -0.17      +0.05  0.7209  no
+  136 lottery coins                      2021-06-07 2026-10-31 edge   -0.42    -0.56    -0.29   -0.48      -0.38  0.7409  no
+  121 dollar down -> Bitcoin             2017-08-18 2026-10-31 edge   -0.33    -0.91    +0.22   -0.36      -0.11  0.7907  no
+  135 calm coins                         2021-06-07 2026-10-31 edge   -0.48    +0.13    -1.10   -0.56      -0.42  0.7907  no
+  140 uncrowded coins                    2021-01-04 2026-10-25 edge   -0.39    +0.10    -0.86   -0.45      -0.40  0.8007  no
+  144 network activity                   2017-08-18 2026-10-31 edge   -0.39    -0.81    +0.01   -0.41      -0.14  0.8140  no
+  101 mid-month Treasury coupons         2002-07-31 2026-11-13 edge   -0.21    -0.40    -0.01   -0.26      -0.27  0.8173  no
+  149 out of the spotlight               2021-06-07 2026-10-31 edge   -0.58    -1.00    -0.14   -0.67      -0.52  0.8173  no
+  107 late-filer stress dial             2018-04-05 2026-10-20 dial   -0.07    -0.22    +0.08   -0.07      -0.13  0.8372  no
+  129 chip stocks lead                   2001-09-04 2026-11-13 edge   -0.26    -0.06    -0.46   -0.26      -0.05  0.8505  no
+  139 funding carry, best coins          2020-01-27 2026-10-25 edge   -4.89    -4.98    -4.81   -6.41      -5.75  0.8771  no
+  106 IPO heat dial                      2018-04-10 2026-10-27 dial   -0.13    -0.16    -0.05   -0.13      -0.18  0.9136  no
+  120 money supply, lagged               2017-08-18 2026-10-12 edge   -0.56    -1.23    +0.09   -0.57      -0.24  0.9269  no
+  102 corporate-bond month-end           2002-07-31 2026-10-30 edge   -0.35    -0.33    -0.38   -0.43      -0.18  0.9369  no
+  124 crowded volatility shorts          2010-03-29 2026-11-13 dial   -0.11    -0.18    -0.04   -0.11      +0.05  0.9668  no
+      #102 a relative of batch 2's #55 (same mechanism and years, another fund)
+      #104 announcement dates approximated
+      #105 announcement dates approximated
+      #106 same dial on CHIMERA's stock picker: -0.11
+      #107 same dial on CHIMERA's stock picker: 0.08
+      #108 events: 207
+      #109 events: 3332 | announcement dates approximated
+      #110 events: 25932 | expected date = last year's approximated date + 252 trading days
+      #112 same dial on CHIMERA's stock picker: 0.02
+      #113 same dial on CHIMERA's stock picker: 0.04
+      #119 same dial on CHIMERA's stock picker: -0.06
+      #124 same dial on CHIMERA's stock picker: 0.03
+      #128 stocks in the universe, average: 825; most picked: KDP B CP DLR PEG FTV
+      #134 weeks: 281
+      #135 weeks: 281
+      #136 weeks: 281
+      #137 most picked: XRPUSDT BNBUSDT ETHUSDT BTCUSDT ADAUSDT LTCUSDT LINKUSDT TRXUSDT
+      #138 coins: 383
+      #139 weeks on: 338; weeks: 352; most carried: TRX ADA LTC BTC XRP | price gaps between the spot and futures legs are not modelled
+      #148 weeks: 281 | no costs: an execution-timing claim
+      #149 weeks: 281
+
+  score: edge = Sharpe of (signal - comparison); dial = Sharpe(signal) - Sharpe(fixed size). own Sharpe = the signal's own.
+  luck p = share of 300 broken versions scoring at least as well. KEEP = passes a 10% false-discovery cut across all 50 signals judged in batches 1-3, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active periods.
+  VERDICT, BATCH 3: nothing kept
