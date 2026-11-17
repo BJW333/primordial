@@ -1988,3 +1988,12 @@ Bitcoin: +15.0% a year compounded, swing 42%, t +1.2 (five years); +7.9%, t +0.8
 Sharpe before costs, not different from zero. Not a lead. Lesson (same as the fade): turn a gap
 between two compounded numbers into the daily profit of the actual trade before believing it.
 Not licensed: a short-the-list test on these windows (numbers seen).
+
+## deep_state -- SHUT DOWN (recorded 2026-11-16 from Blake)
+Blake: "it was doing terribly for the whole 2 months since summer and then we shut it down and
+replaced it with chimera". No trade-by-trade grade against PREREGISTRATION.md (60 closed trades,
++0.30% a trade, 60% winners) is on record, so this is a stop, not a registered FAIL. Section 6
+above ("Live status") is superseded. Read: every deep_state pass (US mid-caps, UK, Canada) was on
+lists of surviving companies, and the 2026-10-25 dip work showed such lists manufacture
+dip-rebound edges; a poor live record is what that explanation predicts. Lesson: a backtest pass
+on our strictest test still failed live. Do not count deep_state as a working signal.
