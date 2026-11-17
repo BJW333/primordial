@@ -2117,7 +2117,7 @@ periods. 2,000 broken versions per signal.
 KEEP by the rule (score; halves; luck p):
 - #112 financial-conditions dial (half size in the S&P when the Chicago Fed index is higher than 4
   weeks ago): +0.24 (Sharpe 0.88 against 0.64 at a fixed size); +0.16 / +0.34; p 0.0005; +0.17 on
-  CHIMERA's picker. The first size dial of 18 to pass. UNVERIFIED: the index is re-estimated every
+  CHIMERA's picker. The first size dial of 20 to pass. UNVERIFIED: the index is re-estimated every
   week, so today's file contains later knowledge. Of 136 archived releases recovered, the tighter /
   looser reading as published differs from today's file in 11% of weeks. The archive blocked the
   rest of the download, so the rule has not been run on as-published data. Treat as not proven.
@@ -2149,8 +2149,9 @@ build-up dial (0.083). The other 34: no (list in the log).
 Read: (1) of 100 signals judged, 11 passed the rule; they reduce to about five separate findings:
 bond month-end flows (#3, #55, #102), the overnight pattern (#1, #69, fading), crypto timing and
 carry (#39, #65, off since 2025), "the hot coin sags" (#67, #137, #140), and one unverified dial
-(#112). (2) Rumour-mill ideas scored 0 of about 45 across the three batches. (3) Macro lead-lag
-(dollar, real yields, mortgage rates, money supply, gold, oil, copper, chips) scored 0 of 14.
+(#112). (2) Rumour-mill ideas scored 1 of about 35 across the three batches (the new-listing sag).
+(3) Macro and cross-market lead-lag (dollar, real yields, mortgage rates, money supply, gold, oil,
+copper, chips, Bitcoin against stocks) scored 0 of about 17.
 Not licensed: other windows, thresholds, universes or lags; promoting a non-KEEP; treating #112 as
 proven before a run on as-published data; treating #137 / #140 as strategies before a test on
 another exchange's coins.

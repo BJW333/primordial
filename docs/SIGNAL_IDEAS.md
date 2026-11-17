@@ -233,8 +233,8 @@ All 50 judged (rules frozen in commit 176a2cf). 100 signals have now been judged
 | 113, 103, 143, 118, 123, 141, 148, 142 | Credit dial, window dressing, exchange outflows, breakevens, fear stretch, crowd positioning, Asian hours, leverage dial | Luck p 0.02-0.08, not kept | |
 | the other 34 | | No | |
 
-Across all three batches: rumour-mill ideas 0 of about 45; macro lead-lag 0 of 14; size dials 1 of 18
-(and that one unverified). What passes is forced or paid flow, and avoiding whatever is new, hot or
+Across all three batches: rumour-mill ideas 1 of about 35 (the new-listing sag); macro and cross-market
+lead-lag 0 of about 17; size dials 1 of 20 (and that one unverified). What passes is forced or paid flow, and avoiding whatever is new, hot or
 crowded.
 
 ## BATCH 3 (added 2026-11-17): 50 more (101-150), none a repeat, all testable from free data

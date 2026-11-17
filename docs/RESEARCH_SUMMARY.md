@@ -93,7 +93,8 @@ rule; none is a strategy yet. They come down to about five findings:
 - Crypto funding carry and late-evening hours. Carry has been switched off since 2025.
 - "The hot coin sags": new listings, young coins and crowded coins lag old and uncrowded ones.
 - One size dial (financial conditions) passed but rests on revised data and is unverified.
-Rumour-mill ideas: 0 of about 45. Macro lead-lag: 0 of 14. Size dials: 1 of 18.
+Rumour-mill ideas: 1 of about 35 (the new-listing sag). Macro and cross-market lead-lag: 0 of about 17.
+Size dials: 1 of 20.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.
