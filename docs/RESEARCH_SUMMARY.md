@@ -51,6 +51,36 @@ to CHIMERA and the S&P, in markets that can take $10M+.
 | News sentiment | Daily long / short on a vendor's sentiment scores | Zero before costs, -11% a year after |
 | Crypto | 15-minute rules, funding extremes, multi-horizon trend vote, dip timing and dip counts, pump fades, small-coin "before the jump" combinations, volume-spike rides, grids, time-of-day, crash rebounds, breakout ride on the 10 biggest coins | Dips bounce by about the cost of trading; nothing predicts the jump; the breakout ride made 18% a year over five years with a 36% drop and failed its held-back year |
 
+## Add-ons: what improved an idea, and what did not (compiled 2026-11-16 from the ledger)
+None of these is a strategy. They are changes laid on top of one. "Helped" means it improved the
+result where it was tried; only regime sizing was kept, and none has passed a clean test of its own.
+
+Helped more than once
+| Add-on | Where it was tried | What it did |
+|---|---|---|
+| Size each position by its own volatility | Coin breakout (both periods); momentum picks (last 5 years only); the old three-engine stack | Coin breakout worst drop -36% -> -25% and -46% -> -28% at about the same return. Missed its formal margin (Sharpe gain +0.04, needed +0.10). In momentum it won 2021-26 and lost 2017-21 |
+| Size the whole book by market stress (REGIME) | CHIMERA; GAPSTEP | Worst drop 31% -> 19% at the same return; GAPSTEP -41% -> -22%. Luck test p 0.15. In CHIMERA |
+| Hold overnight only / step aside after a 1% gap up | CHIMERA's picks | Sharpe 0.80 -> 1.07 and 1.00. Shelved; one decade seen |
+| Only buy dips in stocks above their 200-day average | deep_state vs distress; month-low dips | Helped where weak small companies exist to exclude (S&P 600), nothing on large caps. deep_state itself failed live |
+| Hold dips longer | Distress, month-low | 40 days paid; cutting to 15-20 days lost about two thirds |
+| A trend exit on coins (sell a 10-day low; below the 200-day average) | Coin breakout, crypto sleeve | Cut the loss in every bad year (2022: -20% against -87% holding) |
+| Stop-loss on a SHORT | Hype-fade short book | Turned the book from flat to positive at every stop level. The book itself was a benchmark artifact |
+| Keep a holding until it falls well down the ranking | Momentum (keep while top 60); industry rotation | Half the trading for about 1% a year less return |
+
+Did nothing or hurt (each tried at least once, most several times)
+- Stops, trailing stops and buy-back rules on LONG momentum: every one lowered return.
+- Drawdown dimmers and book-level volatility targets: the same as simply holding less, or helped one period and hurt the other.
+- Volume confirmation (volume surge, relative volume, order-flow share): nothing, or the wrong way round.
+- Indicator filters (ADX, RSI, MACD, moving-average reclaims, 64,875 combinations): nothing.
+- A Bitcoin-trend filter on coin trades; fewer coins; averaging several settings: hurt or mixed.
+- Option-positioning gate, two levels agreeing, trend-consistency vote: did not sort trades.
+- Dropping hyped stocks from momentum: hurt (the hyped picks were the winners).
+- Checking the regime weekly instead of monthly: worse.
+- "Quiet" (low-volume) dips: sorted trades in small coins (+0.5% before costs), not on the S&P or Nasdaq.
+
+Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
+choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
+
 ## Lessons that keep repeating
 1. Fast edges are real and smaller than costs. Anything trading many times a day is decided by a few basis points of fill price.
 2. Rules that cut drawdown give up about the same amount of return. Sizing changes the shape, not the quality.
