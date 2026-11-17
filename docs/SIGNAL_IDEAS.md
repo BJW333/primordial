@@ -304,3 +304,139 @@ Sources for batch 3:
 - Fear and greed backtests: https://www.kucoin.com/blog/what-happens-when-the-crypto-fear-greed-index-hits-extreme-fear ; https://cointelegraph.com/news/bitcoin-dca-strategy-extreme-greed-most-profitable
 - Lottery (MAX) effect in crypto: https://ideas.repec.org/a/eee/finana/v77y2021ics1057521921001630.html ; https://centaur.reading.ac.uk/99101
 - Named without a link (not looked up tonight): Lakonishok, Shleifer, Thaler, Vishny 1991; Savor and Wilson 2016; Baker and Wurgler 2006; Ikenberry, Rankine, Stice 1996; Adrian, Boyarchenko, Giannone 2019; Fisher and Statman 2003; Lo and MacKinlay 1990; Boehmer, Jones, Zhang 2008; Liu and Tsyvinski 2021.
+
+
+## BATCH 4 (added 2026-11-17): 100 more (201-300), none a repeat, all testable from free data
+Blake, about 01:30 ET: "research and create another 100 signal ideas completely different then write a
+script to test them; after this we are done creating signals tonight and will document them".
+Script: `scripts/signal_bench4.py` (rules in its header, frozen before the run). Odds are my judgment
+before the run. They are low: the best-supported ideas went into batches 1-3, and 39 of these come from
+the rumour mill, which is 1 for about 35 so far. (R) = rumour mill, trader's rule or desk claim with no
+independent test found.
+
+New families in this batch: 49 US industries over 100 years (201-207); calendar, weather and breadth
+rules on the US market since 1926 (208-221); fear gauges of 13 funds (226-237); country funds (245-247);
+company events from SEC filings (258-266); add-ons inside CHIMERA's picks (267-269); Binance futures
+positioning (270-274); Korean trading (282, 298); stablecoins by network (299).
+
+Checked against the ledger before listing and dropped as already tested: spin-offs, gold overnight,
+futures positioning in gold and oil, oil inventories, Wikipedia attention, the listing-wave dial.
+
+One change to the luck test, fixed before the run: a pure calendar rule moved in time can land back on
+the same calendar days, so its luck p could not go low (batch 3's Monday and weekend Bitcoin signals,
+#130 and #147, had a floor near 1 in 7). Calendar rules here are tested by rotating the rule inside each
+lunar month, year or 4-year term instead. #130 and #147 are re-checked that way in the batch 4 notes.
+
+| # | Idea | Why it might work / source | Odds |
+|---|---|---|---|
+| 201 | Same-month seasonality in industries | Keloharju, Linnainmaa, Nyberg 2016: what did well in a given calendar month tends to again; holds for industries | 10% |
+| 202 | Five-year loser industries | De Bondt and Thaler 1985 long-term reversal, at industry level | 6% |
+| 203 | Calm industries | Low-volatility effect (Ang and others 2006; Blitz, van Vliet 2007) | 8% |
+| 204 | Low-beta industries | Frazzini and Pedersen 2014; Asness and others show it across industries | 8% |
+| 205 | Boring industries (no big up days) | Bali, Cakici, Whitelaw 2011: lottery-like names lag | 6% |
+| 206 | Negative co-skewness industries | Harvey and Siddique 2000: crash-prone assets should pay more | 4% |
+| 207 | January bounce in last year's worst industries | Tax-loss selling rebound (Reinganum 1983) | 6% |
+| 208 | Fresh highs: hold while the S&P is making 1-year highs | "New highs are bullish" (R) | 5% |
+| 209 | Overstretched dial: 10%+ above the 200-day average | Trader's rule (R) | 4% |
+| 210 | New-moon fortnight | Yuan, Zheng, Zhu 2006; Dichev and Janes 2003 | 4% |
+| 211 | After three down days | Short-term bounce rule (Connors) (R) | 5% |
+| 212 | Winter half (November-April) | Bouman and Jacobsen 2002 "Sell in May" | 6% |
+| 213 | Pre-election year | Presidential-cycle lore (Stock Trader's Almanac) (R) | 4% |
+| 214 | January barometer | "As goes January" (Almanac) (R); Cooper and others 2006 | 4% |
+| 215 | Industries moving together -> hold | Pollet and Wilson 2010: high average correlation forecasts higher market returns | 6% |
+| 216 | Sunny New York | Hirshleifer and Shumway 2003 | 3% |
+| 217 | Magnetic storms -> out for 6 days | Krivelyova and Robotti 2003 | 3% |
+| 218 | Industry-dispersion dial | High dispersion marks stress (my own; relatives failed as dials) | 4% |
+| 219 | Breadth thrust | Zweig's thrust, restated for industries (R) | 5% |
+| 220 | Breadth washout | "Buy when everything is at a low" (R) | 5% |
+| 221 | Small caps in January | Keim 1983 | 6% |
+| 222 | Yield-curve dial | Inversion as the recession signal (Estrella and Mishkin 1998) | 4% |
+| 223 | Rate-shock dial | Fast rises in yields hit stocks (R) | 4% |
+| 224 | Jobless-claims dial | Claims turn up before recessions (R) | 5% |
+| 225 | Recession-alarm dial (as-published Sahm indicator) | Sahm 2019; the as-published series avoids look-ahead | 4% |
+| 226 | Overnight S&P only when feared | The overnight return is a fear premium (my own; unconditional overnight failed in night_screen) | 6% |
+| 227 | Buy the gap down at the open | "Gaps get bought" (R) | 4% |
+| 228 | Narrow-breadth dial | "A few giants carry the index" warnings (R) | 4% |
+| 229 | Bonds-stop-hedging dial | 2022: when bonds and stocks fall together, cut (my own) | 4% |
+| 230 | Fear of fear (VVIX high) -> hold | Park 2015: volatility-of-volatility as tail-risk premium | 5% |
+| 231 | Crash-insurance (SKEW) dial | "SKEW at a record" warnings (R) | 3% |
+| 232 | Small-cap fear premium | Fear gauge of small caps dear against the VIX (my own) | 5% |
+| 233 | Tech fear premium | Same for the Nasdaq (my own) | 5% |
+| 234 | Bond fear premium | Same for long bonds (my own) | 5% |
+| 235 | Most-feared assets | Variance premium across assets: buy what is feared most against its own past | 6% |
+| 236 | Insurance-dear assets | Bollerslev, Tauchen, Zhou 2009 variance premium, across 13 funds | 6% |
+| 237 | Oil panic -> buy | Fear-stretch rule on oil (R) | 4% |
+| 238 | Heavy short selling -> buy | Contrarian read of daily short-sale volume (R) | 4% |
+| 239 | Put/call panic -> buy | Classic contrarian gauge (R) | 5% |
+| 240 | Steep curve -> long bonds | Fama and Bliss 1987; Campbell and Shiller 1991: a steep curve pays bondholders | 6% |
+| 241 | Strong Treasury auction -> long bonds | Demand revealed at auction follows through (R); Lou, Yan, Zhang 2013 on auction cycles | 5% |
+| 242 | Month-end dollar | Melvin and Prins 2015: foreign funds sell dollars at month-end after US stocks beat | 6% |
+| 243 | Gold/silver stretched -> silver | "Ratio above 80" rule (R) | 4% |
+| 244 | Miners cheap to gold -> miners | Mean reversion of miners against the metal (R) | 4% |
+| 245 | Five-year loser countries | Richards 1997: country winner-loser reversal | 6% |
+| 246 | Calm countries | Low-volatility effect across country funds | 5% |
+| 247 | Last month's best countries | Country momentum at one month (Bhojraj and Swaminathan 2006) | 5% |
+| 248 | High-beta stocks on Fed days | Savor and Wilson 2014: beta is paid on announcement days | 6% |
+| 249 | Cold snap -> natural gas | Weather-driven demand (R) | 4% |
+| 250 | Crowded bond shorts -> bonds | Fast-money positioning extremes reverse (R) | 4% |
+| 251 | Last week's losers | Lehmann 1990 weekly reversal | 5% |
+| 252 | Last month's losers | Jegadeesh 1990 | 5% |
+| 253 | Out-of-step stocks | Low correlation as a diversifier premium (my own) | 4% |
+| 254 | Steady volume | Chordia, Subrahmanyam, Anshuman 2001: erratic volume earns less | 4% |
+| 255 | Down-day resilience | Stocks that hold up on bad days (my own; relative of low beta) | 5% |
+| 256 | Boring stocks | Bali, Cakici, Whitelaw 2011 (MAX effect) | 6% |
+| 257 | Neglected large stocks | Liquidity premium inside the liquid universe (Amihud 2002) | 5% |
+| 258 | Issuer tender offers | Lakonishok and Vermaelen 1990; Peyer and Vermaelen 2009 | 10% |
+| 259 | Earnings streak | Loh and Warachka 2012: streaks of surprises drift more | 6% |
+| 260 | Earnings-dip bounce | "Buy the earnings dip" (R); the papers say the opposite (drift) | 3% |
+| 261 | Friday announcers | DellaVigna and Pollet 2009: Friday news is under-noticed | 5% |
+| 262 | Loud earnings | Garfinkel and Sokobin 2006: high announcement volume, higher later returns | 5% |
+| 263 | After the lock-up | Field and Hanka 2001: price falls into the unlock; does it recover after? | 4% |
+| 264 | Big-drop bounce | Bremer and Sweeney 1991 | 5% |
+| 265 | Filing flurry | A burst of company announcements (my own) | 3% |
+| 266 | Graduation to liquid | Newly eligible for big funds (my own) | 4% |
+| 267 | CHIMERA: jump pause | Step out after an 8% day (add-on; my own) | 4% |
+| 268 | CHIMERA: no lottery picks | Drop the picks that look like lottery tickets (add-on) | 6% |
+| 269 | CHIMERA: no hottest picks | Skip-the-last-month logic applied inside the picks (add-on) | 5% |
+| 270 | Top traders vs the crowd | Binance publishes both ratios; "follow the big accounts" (R) | 6% |
+| 271 | Shorts piling in | Squeeze set-up: open interest up, price down (R) | 5% |
+| 272 | Leverage flush | "A wipe-out of leverage marks the low" (R) | 6% |
+| 273 | Aggressive futures buyers | Market-order imbalance in futures (R) | 4% |
+| 274 | Paid to be long | Negative funding marks fear (R) | 6% |
+| 275 | Exchange-inflow dial | Large deposits precede selling (R) | 4% |
+| 276 | Holder growth | Liu and Tsyvinski 2021: network growth | 5% |
+| 277 | Bitcoin's share of trading | "Dominance rising = flight to quality" (R) | 4% |
+| 278 | Alt-season switch | Ether/Bitcoin trend as the risk-appetite switch (R) | 5% |
+| 279 | Busier network: Ether or Bitcoin | Relative user growth (my own, after Liu and Tsyvinski) | 4% |
+| 280 | CME asset managers adding | Institutional flow follows through (R) | 4% |
+| 281 | Expected over actual swings | Variance premium on Bitcoin; relative of #32 | 4% |
+| 282 | Korean volume dial | Korean retail frenzy marks tops (R); volume, not the price premium of #63 | 4% |
+| 283 | Alt-froth dial | Funding on other coins far above Bitcoin's = froth (my own) | 4% |
+| 284 | Coin breadth | Breadth confirms (R) | 4% |
+| 285 | Half-price Bitcoin | "Buy when it is 50% off" (R) | 5% |
+| 286 | Asia leads the day | Intraday momentum (Gao and others 2018), by session | 4% |
+| 287 | Liquidation bounce | Forced selling overshoots (R) | 4% |
+| 288 | Extreme-greed dial | Fear-and-greed index (R); mirror of #122 | 4% |
+| 289 | Fourth quarter | "Uptober" seasonal (R) | 3% |
+| 290 | Low beta to Bitcoin | Low-beta effect among large coins | 5% |
+| 291 | Out of step with Bitcoin | Diversifier coins (my own) | 4% |
+| 292 | High unit price | Retail prefers cheap-looking coins (R); buy the opposite | 4% |
+| 293 | Down-day resilience (coins) | Coins that hold up when Bitcoin falls (my own) | 5% |
+| 294 | Weekday coins | Weekend volume = retail; buy the institutional coins (my own) | 5% |
+| 295 | Beaten-down coins | The mirror of "the hot coin sags" (#67, #137, #140) | 6% |
+| 296 | US-hours coins | US-session volume = institutions (my own) | 4% |
+| 297 | Least speculative | Low futures-to-spot volume; cousin of #140 on other data | 8% |
+| 298 | Out of Korea's spotlight | Korean retail attention marks froth (R) | 6% |
+| 299 | Stablecoins arriving on a network | Money arriving before prices move (R) | 5% |
+| 300 | Smaller coins | Liu, Tsyvinski, Wu 2022: size effect in crypto | 5% |
+
+Sources for batch 4 (looked up tonight):
+- Return seasonalities: https://www.nber.org/papers/w20815.pdf
+- Tender-offer buybacks: https://ideas.repec.org/a/oup/rfinst/v22y2009i4p1693-1745.html
+- Average correlation and market returns: https://ideas.repec.org/a/eee/jfinec/v96y2010i3p364-380.html
+- Month-end currency hedging: https://ideas.repec.org/a/eee/finmar/v22y2015icp50-72.html
+- Crypto size and momentum factors: https://www.nber.org/papers/w25882.pdf
+- Lunar phases: https://personal.lse.ac.uk/yuan/papers/lunar.pdf ; geomagnetic storms: https://ideas.repec.org/p/fip/fedawp/2003-5.html
+- Treasury auction cycles: https://researchonline.lse.ac.uk/id/eprint/46329
+- Binance top-trader ratio (what the series is): https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
+- Named without a link (from memory, not looked up tonight): every other paper named in the table.
