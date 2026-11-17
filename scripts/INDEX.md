@@ -298,3 +298,6 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `break_x.py` | buy the break of the top in 18 stock, bond, metal and oil funds and stocks, 2000-2026; both rows FAIL 2026-11-16; effect confirmed before 2012 (+12.5 bp, Sharpe 0.97) and gone since (+1.3 bp over the last five years); rules in `prereg/BREAK_X_PREREG.md` |
 | `combo_screen.py` | the shared rule engine + the pump.fun version (parked) |
 | `pumpfun_recorder.py` | saves trending pump.fun coins every 5 minutes; parked until the Binance run finds something |
+
+## Signal bench (2026-11-16)
+- `signal_bench.py` -- one scorecard for the 50 ideas in `docs/SIGNAL_IDEAS.md`: 23 run on free or on-disk data, 27 listed with the reason they cannot run yet. Rules in its docstring. `--smoke`, `--fetch`, `--status`, `--run [--noise]`, `--report`.
