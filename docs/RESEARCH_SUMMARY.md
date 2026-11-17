@@ -83,35 +83,48 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 500 signals judged the same way
+## Signal scorecard (2026-11-16 / 17): 550 signals judged the same way
 `docs/SIGNAL_CATALOG.md` lists every signal and its verdict; `docs/SIGNAL_IDEAS.md` has the ideas, sources
-and results by batch. 523 ideas; 500 were testable on free data and were judged by `scripts/signal_bench.py`
+and results by batch. 573 ideas; 550 were testable on free data and were judged by `scripts/signal_bench.py`
 (22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100), `signal_bench5.py` (50),
-`signal_bench6.py` (150) and `signal_bench7.py` (100, intraday). Eighty passed the rule; none is a strategy
-yet. They are four findings seen many ways, plus one thin fifth (batches 5-7 added 63 passes):
-- Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 40 relatives). In US
+`signal_bench6.py` (150), `signal_bench7.py` (100, intraday) and `signal_bench8.py` (50). 101 passed the
+rule; none is a strategy yet. They are four findings seen many ways, plus one thin fifth (batches 5-8
+added 84 passes and no finding):
+- Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 50 relatives). In US
   index funds, sector funds, the largest single stocks, and foreign stock funds. Cleanest form: the weak
   close. About two-thirds of it is left when bought at the next open, except in foreign funds, where it is
   mostly the overnight gap and needs an order at the close. It belongs to the market's fall: a sector,
-  stock or coin that falls while its market rises does not bounce. It is stock exposure on weak days, so
-  it moves with CHIMERA.
-- Bond funds rise into month-end (#3, #55, #102). Small, tradable in size, weak over the last year.
+  stock or coin that falls while its market rises does not bounce. It is paid for fear (batch 8): after a
+  weak close the next day made +0.34% under the 200-day average against +0.11% above it, +0.27% in rough
+  months against +0.12% in calm ones, +0.30% when the VIX jumped against +0.04% when it did not rise,
+  +0.27% in the last 4 days of a month against +0.02% in the first 4. It is stock exposure on weak days,
+  so it moves with CHIMERA.
+- Bond funds rise into month-end (#3, #55, #102, #621). Small, tradable in size, weak over the last year.
+  Month-ends after stocks beat bonds pay twice as much (+0.43% against +0.20%), but trading only those
+  lowers the yearly total.
 - "Avoid the coins speculators are in": new listings, young coins, high funding, heavy futures trading
   (#67, #137, #140, #297). Long-only, deep drops.
 - Holding coins only in an uptrend (#342, #407, #427 and relatives): about the same return as holding
   with roughly half the worst drop, whatever trend rule is used, on two coins or eight. Rests on two or
   three bear markets sat out.
+- The last two stack (#622, #623, batch 8): the quiet-coin picks held only while Bitcoin is above its
+  50-day average made about the same return (+72% and +88% a year) with the worst drop cut from -87% and
+  -69% to -52% and -40%. The whole gain is the 2022 bear market; the gate costs return in strong years.
 Also passed, not usable or nothing extra: the overnight pattern (#1, #69), crypto carry and late-evening
 hours (#65, #39), two size dials (#112 unverified, #334 harmful on CHIMERA), three direction models that
-only re-learned the dip bounce, a coin dip rule that is mostly 2021.
+only re-learned the dip bounce, a coin dip rule that is mostly 2021, four self-checking rules that score
+below the plain rule they check (#601, #607, #608, #609), a sector pick that does no better than the index
+fund (#646).
 Passed the rule but did not hold up: industry seasonality, small caps in January, Bitcoin liquidation
 bounce, last week's losers, the overbought exit, the inside day.
 Tallies: trend rules outside coins 0 of 39; bar patterns 0 real of 50; size dials 2 of 34; macro and
 cross-market lead-lag 0 of about 17; sky, weather and calendar lore 0 of 8; fear gauges 0 of 12; company
-events from filings 0 of 9. Batch 4's fake-price run kept one signal of 100 from noise: expect about one
-false pass per large batch.
-- Thin fifth: large coins bounce in the 6 hours after a 6% fall in 6 hours (#596). One pass, most of it
-  in 2021, and it needs fills in a falling market.
+events from filings 0 of 9; new data in batch 8 (implied correlation, dispersion, yield-curve hump, 9-day
+fear, Bitcoin order book) 0 of 9; prunings of CHIMERA's picks 0 of 2. Batch 4's fake-price run kept one
+signal of 100 from noise: expect about one false pass per large batch.
+- Thin fifth: large coins bounce in the 6 hours after a 6% fall in 6 hours (#596; relatives #625, #648).
+  Most of it in 2021, twice as large in an uptrend as in a downtrend, and it needs fills in a falling
+  market.
 Intraday (batch 7, 30-minute bars of index funds and hourly bars of coins, for a strategy trading about
 10 times a week): the dip bounce is earned about 40% the night after a weak close and about half in the
 next session from 10:30 on, none in the first hour. Late-day weakness is bought back overnight (#541,
@@ -119,9 +132,12 @@ next session from 10:30 on, none in the first hour. Late-day weakness is bought 
 session continues into the close. Nothing that trades inside the session survives costs: momentum,
 same-session dips, time-of-day windows, volume, range, fund against fund, session lead-lag in coins,
 fast coin trends.
-The dip, trend, bar-pattern and intraday families are mapped. More signals of these kinds would add
-passes, not findings; the next step is pre-registered strategy tests: the dip bounce with closing- and
-opening-auction orders on QuantConnect, and the coin trend filter.
+Self-checks (batch 8): trading a rule only where it paid over the past year does not improve a working
+rule and does not rescue a failing one. Its one use: it would have kept the three-down-days rule switched
+off through 1960-1992, when that rule lost.
+Every family tried is mapped. More signals would add passes, not findings; the next step is
+pre-registered strategy tests: the dip bounce with closing- and opening-auction orders on QuantConnect,
+and the quiet coins with the trend gate on a second exchange's data.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.

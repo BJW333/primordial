@@ -899,6 +899,38 @@ average price, time-of-day windows, overnight against daytime, volume against th
 norm, taker-buy share). Earlier sources for the dip bounce and the coin trend are under batches 5 and 6.
 
 
+## RESULTS, batch 8 (run 2026-11-17, `scripts/signal_bench8.py`, log `logs/signal_bench8.txt`)
+All 50 judged (rules frozen in commit e4ed806; fake-price run kept nothing; no signal uses later data).
+550 signals have now been judged; 101 passed the rule. Twenty-one in this batch, and no new finding:
+16 are the dip bounce again, 3 are the coin findings, 1 is the bond month-end, 1 is the old bounce with a safety switch.
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 622 | 3 lowest-funding coins, held only while Bitcoin is above its 50-day average | KEEP: +72% a year, Sharpe 1.29, worst drop -52% (no gate: +75%, 1.12, -87%) | The gain is one bear market (2022); costs return in strong years; 2021 is most of it |
+| 623 | 3 coins with the least futures against spot volume, same gate | KEEP: +88% a year, Sharpe 1.51, worst drop -40% (no gate: +82%, 1.20, -69%) | Same |
+| 621 | Long Treasuries on the last 4 days of a month, only when stocks beat bonds that month | KEEP: +0.43% a month-end against +0.20% without the trigger; 20 of 25 years | Skipping the other months lowers the total (+3.2% a year against +4.1%); lost 7.5% in the last year |
+| 618, 619, 611, 627 | Weak close under the 200-day average / in a rough month / with the VIX jumping / in the last 4 days of a month | KEEP: +0.34%, +0.27%, +0.30%, +0.27% next day (any weak close: +0.20%) | Slices of the known bounce, read off the same history |
+| 617, 620, 613, 614, 615, 636 | Weak close above the 200-day / in a calm month / bonds up / bonds down / broad / dip score | KEEP: +0.11% to +0.22% next day | The same bounce; none beats the plain weak close |
+| 612, 628 | Weak close with the VIX not rising / in the first 4 days of a month | No: +0.04%, +0.02% next day | Where the bounce is absent |
+| 601, 608, 609 | Dip rule that checks itself (per fund; best sign of the year; only in a choppy market) | KEEP | The plain rule scores higher on the same days: the check adds nothing |
+| 607 | Three-down-days bounce since 1929, traded only while it paid over the past 3 years | KEEP: +0.18 | The check kept it off for 90% of 1960-92, when the rule lost; costs a little since |
+| 643 | Foreign stock funds overnight after a weak US close | KEEP: +0.10% a night, +3.9% a year | It is #385: the foreign fund's own weak close carries it |
+| 646 | On a weak S&P day, the 3 sectors that fell most | KEEP: +0.15% next day | The S&P fund itself made +0.16% on those days |
+| 625, 648 | Coin crash bounce in a downtrend; broad coin dip (6+ of 8 coins down 5%+) | KEEP: +0.51% a trade; +1.66% next day | The crash bounce again; #648 is mostly 2021 |
+| 624 | Coin crash bounce in an uptrend | Beat luck (+1.10% a trade, both halves), 96 active periods against the 100 required | Twice the size of the downtrend bounce |
+| 645 | Leveraged-fund flow into the close | Beat luck, failed the second half and double costs | |
+| the other 25 | | No | |
+
+What batch 8 says:
+- The dip bounce is paid for fear. It is about three times larger in a downtrend than in an uptrend, more
+  than twice as large in rough months, larger into month-end, and absent when the VIX does not rise.
+- The findings do add up in coins: the trend gate on the quiet-coin picks keeps the return and cuts the
+  worst drop by about 40%. One bear market of evidence.
+- A rule that checks itself is not improved by it. A rule that does not work is not rescued by it.
+- New data showed nothing: implied correlation, dispersion, the yield-curve hump, 9-day fear, the Bitcoin
+  order book, stocks and VIX moving together, coins against tech-stock trend.
+- Both ways of pruning CHIMERA's picks (highest beta, most correlated) make it worse.
+
 ## BATCH 8 (added 2026-11-17): 50 signals that are not in a textbook (601-650)
 Blake, 12:43 ET: "find 50 more and do research; be really creative, create something new, and test them".
 Exact rules: header of `scripts/signal_bench8.py`, frozen before the run. After 500 signals more textbook

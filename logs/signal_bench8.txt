@@ -1,0 +1,174 @@
+
+  SIGNAL BENCH, BATCH 8 -- real data: 50 signals judged
+
+  SELF-CHECKING
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  601 self-checking dip, 24 funds                  2008-04-11 2026-11-13  +0.61    +0.79    +0.36   +0.44      +0.78  0.0005  KEEP
+  609 dip rule in a choppy market                  2000-08-24 2026-11-13  +0.56    +0.71    +0.35   +0.48      +0.66  0.0005  KEEP
+  608 best dip sign of the year                    2001-06-26 2026-11-13  +0.58    +0.84    +0.26   +0.51      +0.71  0.0010  KEEP
+  607 self-checking bounce, 100 years              1929-01-15 2026-09-30  +0.18    +0.11    +0.24   +0.15      +0.27  0.0180  KEEP
+  606 dip or trend, 8 coins                        2021-06-09 2026-10-31  +0.24    +0.54    -0.11   +0.04      +0.49  0.1039  no
+  603 dip or trend, 24 funds                       2008-06-20 2026-11-13  +0.16    +0.35    -0.08   +0.05      +0.77  0.1059  no
+  605 self-checking trend, 8 coins                 2021-06-09 2026-10-31  +0.26    +0.19    +0.34   +0.18      +0.52  0.2069  no
+  604 self-checking dip, 8 coins                   2021-04-21 2026-10-31  -0.62    -0.32    -0.98   -1.05      -0.37  0.6452  no
+  602 self-checking trend, 24 funds                2008-06-20 2026-11-13  -0.25    -0.22    -0.28   -0.28      +0.52  0.7311  no
+  610 trend rule in a trending market              2000-08-24 2026-11-13  -0.14    +0.12    -0.46   -0.16      +0.29  0.7561  no
+
+  BIGGER BOUNCE?
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  613 weak close, bonds up                         2002-08-01 2026-11-13  +0.64    +0.82    +0.43   +0.56      +0.78  0.0005  KEEP
+  618 weak close under the 200-day average         2001-03-14 2026-11-13  +0.68    +0.90    +0.38   +0.64      +0.73  0.0005  KEEP
+  619 weak close in a rough month                  2001-06-26 2026-11-13  +0.70    +0.94    +0.42   +0.65      +0.77  0.0005  KEEP
+  636 dip score                                    2001-06-01 2026-11-13  +0.73    +0.91    +0.54   +0.67      +0.82  0.0005  KEEP
+  611 weak close with panic                        2000-06-01 2026-11-13  +0.53    +0.83    +0.25   +0.49      +0.60  0.0010  KEEP
+  627 weak close in the last 4 days of a month     2000-06-01 2026-11-02  +0.61    +0.76    +0.42   +0.56      +0.70  0.0010  KEEP
+  615 broad weak day (6+ sectors)                  2000-06-01 2026-11-13  +0.46    +0.63    +0.27   +0.40      +0.57  0.0020  KEEP
+  614 weak close, bonds down                       2002-08-01 2026-11-13  +0.39    +0.57    +0.19   +0.32      +0.55  0.0130  KEEP
+  617 weak close above the 200-day average         2001-03-14 2026-11-13  +0.32    +0.36    +0.29   +0.21      +0.63  0.0140  KEEP
+  620 weak close in a calm month                   2001-06-26 2026-11-13  +0.36    +0.50    +0.19   +0.26      +0.64  0.0140  KEEP
+  616 narrow weak close (3 or fewer sectors)       2000-06-01 2026-11-13  +0.26    +0.33    +0.16   +0.20      +0.38  0.0475  no
+  637 weak close on heavy volume                   2016-02-03 2026-11-13  +0.28    +0.33    +0.22   +0.26      +0.37  0.1349  no
+  640 weak close on light volume                   2016-02-03 2026-11-13  +0.25    +0.39    +0.07   +0.17      +0.49  0.1539  no
+  612 weak close without fear                      2000-06-01 2026-11-13  -0.05    -0.02    -0.09   -0.10      +0.06  0.4568  no
+  628 weak close in the first 4 days of a month    2000-06-01 2026-11-13  -0.08    +0.02    -0.22   -0.12      +0.01  0.5932  no
+
+  COMBINED FINDINGS
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  624 coin crash bounce in an uptrend              2020-10-12 2026-10-25  +0.93    +1.02    +1.14   +0.75      +0.99  0.0005  beats luck, fails count
+  621 bond month-end with the pension trigger      2002-07-31 2026-10-30  +0.58    +0.62    +0.54   +0.55      +0.67  0.0015  KEEP
+  623 least speculative coins with the trend gate  2021-01-11 2026-10-25  +1.14    +1.64    +0.44   +1.10      +1.51  0.0015  KEEP
+  622 uncrowded coins with the trend gate          2021-01-04 2026-10-25  +0.87    +1.25    +0.37   +0.81      +1.29  0.0070  KEEP
+  625 coin crash bounce in a downtrend             2020-10-12 2026-10-25  +0.41    +0.55    +0.20   +0.22      +0.48  0.0155  KEEP
+  626 weak close -> overnight when fear is high    2000-06-01 2026-11-13  +0.14    +0.02    +0.27   +0.01      +0.35  0.0500  no
+
+  NEW DATA, CROSS-MARKET
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  646 weak S&P day: sectors that fell most         1999-01-05 2026-11-13  +0.44    +0.56    +0.29   +0.35      +0.58  0.0025  KEEP
+  643 US weak close -> foreign funds overnight     2004-11-01 2026-11-13  +0.39    +0.42    +0.35   +0.26      +0.47  0.0055  KEEP
+  648 broad coin dip                               2020-09-02 2026-10-31  +0.66    +0.93    +0.19   +0.57      +0.74  0.0140  KEEP
+  645 leveraged-fund flow                          2016-02-17 2026-11-13  +0.03    +0.18    -0.39   -0.15      +0.07  0.0245  beats luck, fails halves/costs/own return
+  633 stocks up with VIX up: out                   2000-06-01 2026-11-13  +0.16    +0.41    -0.16   +0.06      +0.53  0.1019  no
+  650 coins while tech stocks trend                2017-08-18 2026-10-31  +0.23    +0.25    +0.20   +0.21      +0.85  0.1979  no
+  642 deep bids outweigh offers (5%)               2023-04-04 2026-10-31  +0.29    +0.18    +0.41   +0.09      +0.80  0.1999  no
+  641 near-term correlation fear                   2006-01-04 2026-11-13  +0.16    -0.02    +0.40   +0.14      +0.33  0.2114  no
+  635 9-day fear above 1-month fear                2011-01-05 2026-11-13  +0.14    +0.34    -0.00   +0.11      +0.40  0.2309  no
+  639 bids outweigh offers (1%)                    2023-04-04 2026-10-31  +0.03    -0.01    +0.07   -0.33      +0.63  0.2319  no
+  647 weak S&P day: sectors that fell least        1999-01-05 2026-11-13  +0.00    -0.17    +0.21   -0.11      +0.22  0.2859  no
+  629 implied correlation high                     2007-01-09 2026-11-13  +0.09    +0.12    +0.05   +0.08      +0.24  0.3513  no
+  649 coin dip on a weak stock day                 2017-08-19 2026-10-31  -0.07    -0.19    +0.11   -0.19      +0.15  0.4238  no
+  630 dispersion priced high                       2015-06-22 2026-11-13  -0.03    -0.15    +0.12   -0.05      +0.28  0.5432  no
+  634 stocks down with VIX down                    2000-06-01 2026-11-13  -0.12    -0.41    +0.20   -0.21      +0.08  0.5557  no
+  631 hump in the yield curve                      2002-07-31 2026-11-13  -0.04    +0.14    -0.21   -0.05      +0.18  0.5822  no
+  644 US strong close -> foreign funds overnight   2004-11-01 2026-11-13  -0.80    -0.80    -0.80   -1.00      -0.49  0.9990  no
+
+  INSIDE CHIMERA
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  638 CHIMERA: drop the 5 most correlated picks    2017-03-01 2026-06-01  -0.41    -0.47    -0.36   -0.41      +0.80  0.9115  no
+  632 CHIMERA: drop the 5 highest-beta picks       2017-03-01 2026-06-01  -0.44    -0.86    +0.00   -0.44      +0.82  0.9230  no
+
+      #601 share of days in: 0.14; next-period % on its days / other days: +0.105 / +0.017
+      #602 share of days in: 0.44; next-period % on its days / other days: +0.032 / +0.027
+      #603 share of days in: 0.4; next-period % on its days / other days: +0.047 / +0.018
+      #604 share of days in: 0.08; next-period % on its days / other days: +0.003 / +0.081
+      #605 share of days in: 0.31; next-period % on its days / other days: +0.148 / +0.038
+      #606 share of days in: 0.31; next-period % on its days / other days: +0.164 / +0.031
+      #607 index prices before the 1990s are stale: a test of the self-check, not of tradable profit
+      #608 share of days in: 0.14; next-period % on its days / other days: +0.162 / +0.027
+      #609 share of days in: 0.13; next-period % on its days / other days: +0.181 / +0.021
+      #610 share of days in: 0.24; next-period % on its days / other days: +0.030 / +0.045
+      #611 share of days in: 0.05; next-period % on its days / other days: +0.301 / +0.030
+      #612 share of days in: 0.04; next-period % on its days / other days: +0.044 / +0.042
+      #613 share of days in: 0.12; next-period % on its days / other days: +0.220 / +0.030
+      #614 share of days in: 0.07; next-period % on its days / other days: +0.174 / +0.042
+      #615 share of days in: 0.12; next-period % on its days / other days: +0.182 / +0.023
+      #616 share of days in: 0.05; next-period % on its days / other days: +0.139 / +0.037
+      #617 share of days in: 0.12; next-period % on its days / other days: +0.108 / +0.037
+      #618 share of days in: 0.07; next-period % on its days / other days: +0.341 / +0.024
+      #619 share of days in: 0.1; next-period % on its days / other days: +0.272 / +0.021
+      #620 share of days in: 0.09; next-period % on its days / other days: +0.121 / +0.038
+      #622 weeks in: 155; weeks: 303
+      #623 weeks in: 154; weeks: 302
+      #624 trades a week, each: 0.31; trades a week, group: 2.5; share of time in: 0.015; net return per trade, %: 1.101
+      #625 trades a week, each: 0.38; trades a week, group: 3.0; share of time in: 0.019; net return per trade, %: 0.514
+      #626 share of days in: 0.11; next-period % on its days / other days: +0.080 / +0.033
+      #627 share of days in: 0.04; next-period % on its days / other days: +0.273 / +0.032
+      #628 share of days in: 0.03; next-period % on its days / other days: +0.022 / +0.043
+      #632 months: 112 | no extra trading: the picks kept are held at CHIMERA's own cost
+      #633 share of days in: 0.89; next-period % on its days / other days: -0.002 / +0.048
+      #634 share of days in: 0.11; next-period % on its days / other days: +0.036 / +0.043
+      #636 share of days in: 0.14; next-period % on its days / other days: +0.219 / +0.016
+      #637 share of days in: 0.03; next-period % on its days / other days: +0.271 / +0.058
+      #638 months: 112 | no extra trading: the picks kept are held at CHIMERA's own cost
+      #640 share of days in: 0.04; next-period % on its days / other days: +0.140 / +0.061
+      #643 share of days in: 0.18; next-period % on its days / other days: +0.104 / +0.005
+      #644 share of days in: 0.3; next-period % on its days / other days: -0.038 / +0.049
+      #645 trades a week, each: 0.4; trades a week, group: 1.6; share of time in: 0.006; net return per trade, %: 0.008
+      #646 share of days in: 0.06; next-period % on its days / other days: +0.152 / +0.035
+      #647 share of days in: 0.06; next-period % on its days / other days: +0.060 / +0.041
+      #648 share of days in: 0.05; next-period % on its days / other days: +1.661 / +0.141
+      #649 share of days in: 0.08; next-period % on its days / other days: +0.198 / +0.153
+      #650 share of days in: 0.71; next-period % on its days / other days: +0.071 / +0.189
+
+  score = Sharpe of (signal - the same things at the signal's average size). luck p = share of 2000 broken versions scoring at least as well.
+  KEEP = passes a 10% false-discovery cut across all 550 signals judged in batches 1-8, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active periods.
+  VERDICT, BATCH 8: KEEP #601, #607, #608, #609, #611, #613, #614, #615, #617, #618, #619, #620, #621, #622, #623, #625, #627, #636, #643, #646, #648
+
+  NOTES ON THE KEEPS (written after the verdict; descriptions, not new verdicts)
+  WHAT MAKES THE DIP BOUNCE BIGGER (index funds; a weak close plus one condition; each against its other half)
+    for scale: any weak close +0.201% next day against +0.017% on other days (2002-2026)
+    fear:
+      #611 weak close with panic                      score +0.53 (p 0.0010); on 5% of days; +0.301% next day against +0.030%
+      #612 weak close without fear                    score -0.05 (p 0.4568); on 4% of days; +0.044% next day against +0.042%
+    bonds:
+      #613 weak close, bonds up                       score +0.64 (p 0.0005); on 12% of days; +0.220% next day against +0.030%
+      #614 weak close, bonds down                     score +0.39 (p 0.0130); on 7% of days; +0.174% next day against +0.042%
+    breadth:
+      #615 broad weak day (6+ sectors)                score +0.46 (p 0.0020); on 12% of days; +0.182% next day against +0.023%
+      #616 narrow weak close (3 or fewer sectors)     score +0.26 (p 0.0475); on 5% of days; +0.139% next day against +0.037%
+    trend:
+      #618 weak close under the 200-day average       score +0.68 (p 0.0005); on 7% of days; +0.341% next day against +0.024%
+      #617 weak close above the 200-day average       score +0.32 (p 0.0140); on 12% of days; +0.108% next day against +0.037%
+    volatility:
+      #619 weak close in a rough month                score +0.70 (p 0.0005); on 10% of days; +0.272% next day against +0.021%
+      #620 weak close in a calm month                 score +0.36 (p 0.0140); on 9% of days; +0.121% next day against +0.038%
+    time of month:
+      #627 weak close in the last 4 days of a month   score +0.61 (p 0.0010); on 4% of days; +0.273% next day against +0.032%
+      #628 weak close in the first 4 days of a month  score -0.08 (p 0.5932); on 3% of days; +0.022% next day against +0.043%
+    volume:
+      #637 weak close on heavy volume                 score +0.28 (p 0.1349); on 3% of days; +0.271% next day against +0.058%
+      #640 weak close on light volume                 score +0.25 (p 0.1539); on 4% of days; +0.140% next day against +0.061%
+      #636 dip score                                  score +0.73 (p 0.0005); on 14% of days; +0.219% next day against +0.016%
+    Read: the bounce is paid for taking the other side of fear. It is there when the VIX jumps, in downtrends, in rough months and into month-end; it is absent when the VIX does not rise and in the first days of a month. Bonds, breadth and volume matter less.
+  DOES A SELF-CHECK ADD ANYTHING TO THE PLAIN RULE?
+    #601 self-checking dip, 24 funds: score +0.61, +3.1% a year; the plain weak close on 24 funds on the same days: +0.65, +4.1% a year. Days the check switched off: 6.4% of all, next day +0.078% (days kept +0.105%)
+    #609 dip rule in a choppy market: score +0.56, +5.2% a year; the plain weak close on index funds on the same days: +0.76, +8.2% a year. Days the check switched off: 7.1% of all, next day +0.183% (days kept +0.181%)
+    #608 best dip sign of the year: score +0.58, +5.2% a year; the plain weak close on index funds on the same days: +0.85, +8.9% a year. Days the check switched off: 9.2% of all, next day +0.168% (days kept +0.162%)
+    #601 share of each group's weak closes that the self-check let through: stock funds 78%, bond funds 70%, gold, oil, commodities 51%, currencies 58%
+    #607 1929-1959: plain rule +1.8% a year, self-checked +2.0% a year; the check had the rule on for 69% of its days
+    #607 1960-1992: plain rule -4.9% a year, self-checked -1.0% a year; the check had the rule on for 10% of its days
+    #607 1993-2026: plain rule +4.8% a year, self-checked +4.3% a year; the check had the rule on for 90% of its days
+  DO THE FINDINGS ADD UP?
+    #621 long bonds on the last 4 days of the month. Months when stocks had beaten bonds: 180, average +0.43%, 62% positive. Months when they had not: 111, average +0.20%, 58% positive.
+        with the trigger: +3.2% a year from 7.4 month-ends a year; positive in 20 of 25 years; last 13 month-ends of any kind -8.1%, of which with the trigger -7.5% in 8 months. Plain month-end, every month: +4.1% a year.
+    #622 uncrowded coins with the trend gate: +72% a year compounded, Sharpe 1.29, worst drop -52%, in the market 51% of the time
+        the same picks with no gate (#140): +75%, Sharpe 1.12, worst drop -87%. Bitcoin with the same gate: +23%, Sharpe 0.74, worst drop -39%. Bitcoin held: +16%, 0.55, -77%
+        by year, gated / not gated: 2021: +851% / +1290%; 2022: -23% / -72%; 2023: +117% / +155%; 2024: +109% / +222%; 2025: -18% / -14%; 2026: -14% / -6%
+    #623 least speculative coins with the trend gate: +88% a year compounded, Sharpe 1.51, worst drop -40%, in the market 51% of the time
+        the same picks with no gate (#297): +82%, Sharpe 1.20, worst drop -69%. Bitcoin with the same gate: +20%, Sharpe 0.68, worst drop -39%. Bitcoin held: +14%, 0.51, -77%
+        by year, gated / not gated: 2021: +1408% / +1296%; 2022: -12% / -49%; 2023: +71% / +71%; 2024: +47% / +134%; 2025: +1% / +4%; 2026: +15% / +6%
+    #624 coin crash bounce in an uptrend: 772 trades, +1.10% a trade after costs (score +0.93, halves +1.02 / +1.14)
+    #625 coin crash bounce in a downtrend: 951 trades, +0.51% a trade after costs (score +0.41, halves +0.55 / +0.20)
+  CROSS-MARKET AND THE REST
+    #643 foreign stock funds bought at the US close after the S&P fund closed weak, sold at the next open: 18% of nights; +0.104% a night against +0.005% on other nights; after 1 bp a side +3.9% a year, Sharpe 0.47, worst drop -16%; by third +0.46 / +0.05 / +0.56; positive years 16 of 23
+        by fund (% a night after a weak US close): EWY +0.19, EEM +0.17, FXI +0.16, EWZ +0.13, EWT +0.12, EFA +0.11, EWJ +0.10, EWU +0.08, EWG +0.06, EWA +0.05, EWC -0.02
+    #644 the mirror: after a STRONG US close the foreign funds' night is -0.038% against +0.049% on other nights (score -0.80: worse than nearly every broken version). Their gains after a strong US day are already in the US close.
+    #646 on weak S&P days (19% of days) the 3 sectors that fell most: +0.152% next day; the 3 that fell least: +0.060%; all 9 sectors on those days: +0.094%; the S&P fund on those days: +0.162%. By third +0.01 / +0.89 / +0.31
+    #648 broad coin dip (6+ of 8 coins down 5%+): 105 days; next day +1.66% against +0.14%; by year (days, summed): 2020: 7, +13%; 2021: 32, +123%; 2022: 27, +5%; 2023: 6, +0%; 2024: 12, +14%; 2025: 15, -3%; 2026: 6, +3%; the day after that +0.52%
+    New data that showed nothing: implied correlation, the dispersion index, 1-month over 3-month correlation, the hump in the yield curve, 9-day over 1-month fear, the Bitcoin order book (1% and 5% depth), stocks and VIX moving the same way, coins against tech-stock trend. Both prunings of CHIMERA's picks lose (-0.44, -0.41).
+  ADDENDUM: is #643 anything more than #385 (a foreign fund's own weak close)?
+    US weak and the fund itself weak     11.0% of fund-nights, +0.143% a night
+    US weak, the fund itself not weak     7.5% of fund-nights, +0.047% a night
+    the fund weak, US not weak            7.9% of fund-nights, +0.104% a night
+    neither                              73.7% of fund-nights, -0.006% a night
+    US weak, fund not weak: +0.5% a year after costs, Sharpe 0.12; by third (% a year) +0.2 / -0.8 / +2.0
+    fund weak, US not weak: +1.7% a year after costs, Sharpe 0.61; by third (% a year) +3.3 / +0.7 / +1.1

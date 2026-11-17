@@ -2500,3 +2500,144 @@ Not licensed: the "any of three" overnight combination or any sizing of it befor
 with auction orders on QuantConnect; other thresholds (0.3%, 6%, 6 hours, 20/100) or other funds and
 coins; calling #596 a strategy before a test with order-book fills; further intraday batches (the next
 step is strategy tests of what exists, not more signals).
+
+## SIGNAL BENCH, BATCH 8 (50 signals that are not in a textbook, 601-650: self-checking rules, what makes the dip bounce bigger, combined findings, new data) -- 21 KEEP by the rule, no new finding: the dip bounce is paid for fear (bigger in downtrends, rough months, VIX jumps, month-end); the coin trend gate stacks on the quiet-coin picks (#622, #623); self-checks, five new data sources and two prunings of CHIMERA add nothing 2026-11-17
+scripts/signal_bench8.py, frozen at commit e4ed806 before any real-data run (fake-price run kept
+nothing; --check recomputes every daily rule with the last 300 rows removed and no earlier position
+moves; the three intraday rules reuse batch 7's scramble test: logs/signal_bench8_noise.txt). Log:
+logs/signal_bench8.txt (with after-the-verdict notes from scripts/signal_bench8_notes.py). Ideas:
+docs/SIGNAL_IDEAS.md, "BATCH 8". Not hand-signed (Blake, 12:43 ET: "find 50 more and do research; be
+really creative, create something new, and test them").
+Data: the groups of batches 5-7 (index funds, 24 funds, 9 sectors, 11 foreign stock funds, Bitcoin and
+Ether, 8 large coins, 30-minute and hourly bars), plus data not used before: Cboe implied correlation
+(3-month and 1-month), the Cboe dispersion index, 9-day VIX, 2- and 5-year Treasury yields, Binance's
+Bitcoin order-book depth since 2023, daily fund volume from the 30-minute bars. Tried and not available:
+liquidation data, exact ex-dividend days, GDELT news tone.
+Pass rule as before; false-discovery cut across all 550 signals of batches 1-8. Luck tests: positions
+moved in time; for the two gated coin pickers random picks with the gate moved in time; for the three
+intraday rules the same hours on other days.
+WHY THIS BATCH. After 500 signals more textbook rules only re-found four findings. So four questions
+instead: (1) can a rule check itself (trade it only where it paid over the past year); (2) what makes
+the dip bounce bigger (each condition tested against its other half); (3) do the findings add up when
+combined; (4) data and cross-market rules not tried before.
+
+KEEP by the rule: #601, #607, #608, #609, #611, #613, #614, #615, #617, #618, #619, #620, #621, #622,
+#623, #625, #627, #636, #643, #646, #648 (21). Stated odds before the run: the conditional dips would
+mostly pass as relatives of the known bounce, and they did. Sixteen of the 21 are finding A again.
+
+1. SELF-CHECKING RULES (601-610): 4 KEEP, and the self-check adds nothing.
+- #601 dip rule on 24 funds, traded per fund only while it paid over the past year: +0.61; halves +0.79
+  / +0.36; p 0.0005. #609 dip rule only while the market's day-to-day correlation is negative: +0.56;
+  +0.71 / +0.35; p 0.0005. #608 whichever of six dip signs paid best last year: +0.58; +0.84 / +0.26;
+  p 0.001.
+- SECOND LOOK: on the same days the plain weak close scores higher than all three (+0.65 against #601's
+  +0.61; +0.76 against #609's +0.56; +0.85 against #608's +0.58) and earns more (+4.1%, +8.2%, +8.9% a
+  year against +3.1%, +5.2%, +5.2%). The days the check switched off bounced as much as the days it kept
+  (+0.183% against +0.181% for #609). #601's check did learn where the bounce lives: it let through 78%
+  of weak closes in stock funds, 70% in bond funds, 51% in gold, oil and commodities, 58% in currencies.
+  That is all it learned.
+- #607 the three-down-days bounce on the US market since 1929, traded only while it paid over the past 3
+  years: +0.18; +0.11 / +0.24; p 0.018. The one place a self-check did its job: in 1960-1992, when the
+  plain rule lost 4.9% a year, the check had it on for 10% of its days and lost 1.0%. In 1993-2026 it
+  was on 90% of the time and made +4.3% a year against the plain rule's +4.8%. A safety switch, at a
+  small cost, for a rule that stops working. (Index prices before the 1990s are stale, so this tests the
+  self-check, not a tradable profit.)
+- NOT KEPT: self-checking trend on 24 funds -0.25; self-checking dip on 8 coins -0.62; self-checking
+  trend on 8 coins +0.26 (p 0.21); "dip or trend, whichever paid" on funds +0.16 and on coins +0.24
+  (second halves negative); trend rule only in a trending market -0.14. A rule that does not work is not
+  rescued by trading it only after it paid.
+
+2. WHAT MAKES THE DIP BOUNCE BIGGER (611-620, 627, 628, 636, 637, 640; index funds; a weak close plus
+one condition). For scale: any weak close +0.201% next day against +0.017% on other days.
+- Fear: with the VIX up 10%+ that day (#611) +0.301% next day, score +0.53, KEEP; with the VIX not
+  rising (#612)
+  +0.044%, score -0.05. No fear, no bounce.
+- Trend: under the 200-day average (#618) +0.341%, +0.68, KEEP; above it (#617) +0.108%, +0.32, KEEP.
+- Volatility: in a rough month (#619) +0.272%, +0.70, KEEP; in a calm month (#620) +0.121%, +0.36, KEEP.
+- Time of month: last 4 trading days (#627) +0.273%, +0.61, KEEP; first 4 days (#628) +0.022%, -0.08.
+- Bonds: bonds up that day (#613) +0.220%, +0.64, KEEP; bonds down (#614) +0.174%, +0.39, KEEP. Breadth:
+  6+ sectors weak (#615) +0.182%, +0.46, KEEP; 3 or fewer (#616) +0.139%, +0.26, p 0.0475, not kept.
+  Volume (2016-2026 only): heavy (#637) +0.271%, light (#640) +0.140%; neither kept (p 0.13, 0.15).
+- #636 a graded dip score: +0.73; +0.91 / +0.54; p 0.0005; on 14% of days, +0.219% next day. No better
+  than the plain weak close (#302, +0.78).
+- READ: the bounce is what a buyer is paid for taking the other side of fear. It is about three times
+  larger in downtrends, more than twice as large in rough months, and absent when the VIX does not rise
+  and in the first days of a month. The month-end result fits finding B's forced rebalancing: funds that
+  sell stocks into month-end leave a larger bounce. None of this is a new finding: every KEEP here is a
+  slice of finding A, and the slices where it is biggest are the ones where holding stocks is most
+  uncomfortable.
+
+3. DO THE FINDINGS ADD UP (621-626): 4 KEEP, one near miss.
+- #622 the 3 of 13 large coins with the lowest futures funding (#140), held only while Bitcoin is above
+  its 50-day average: +0.87; +1.25 / +0.37; p 0.007. +72% a year compounded, Sharpe 1.29, worst drop
+  -52%, in the market 51% of the time. The same picks with no gate: +75%, 1.12, -87%. Bitcoin with the
+  same gate: +23%, 0.74, -39%.
+- #623 the 3 with the least futures against spot volume (#297), same gate: +1.14; +1.64 / +0.44; p
+  0.0015. +88% a year, Sharpe 1.51, worst drop -40%; no gate +82%, 1.20, -69%.
+  By year, gated / not gated: #622: 2021 +851 / +1290; 2022 -23 / -72; 2023 +117 / +155; 2024 +109 /
++222; 2025 -18 / -14; 2026 -14 / -6. #623: 2021 +1408 / +1296; 2022 -12 / -49; 2023 +71 / +71; 2024 +47
+/ +134; 2025 +1 / +4; 2026 +15 / +6.
+  So findings C and D do stack: about the same return with a much smaller worst drop. CAVEATS: the
+gate's whole gain is one bear market (2022); it costs return in strong years (2024); 2021 is most of
+both; 13 coins on one exchange; five and a half years; a -40% to -52% worst drop is still four to five
+times the goal.
+- #621 long Treasuries on the last 4 days of a month, only when stocks beat bonds over the month to then
+  (#55 with #3's trigger): +0.58; +0.62 / +0.54; p 0.0015. Month-ends with the trigger: 180, average
+  +0.43%, 62% positive. Without: 111, +0.20%, 58%. The trigger doubles the gain per month-end, as
+  pension rebalancing says it should. But the other months still paid, so skipping them lowers the
+  total: +3.2% a year from 7.4 month-ends against +4.1% a year from all 12. Positive in 20 of 25 years.
+  It did not avoid the recent bad run: the last 13 month-ends lost 8.1% in all, 7.5% of it in the 8 with
+  the trigger.
+- #625 coin crash bounce (#596) while the coin is under its 50-day average: +0.41; +0.55 / +0.20; p
+  0.0155; 951 trades, +0.51% a trade after costs. #624 the same above the 50-day average: +0.93; +1.02 /
+  +1.14; p 0.0005; 772 trades, +1.10% a trade; beat luck and both halves but NOT KEPT on the count leg
+  (96 active periods a coin; the rule asks 100). The coin bounce is twice as large in an uptrend: the
+  opposite of stocks, where the bounce is largest in a downtrend.
+- NOT KEPT: weak close -> overnight only when fear is high (#626) +0.14, p 0.05.
+
+4. NEW DATA AND CROSS-MARKET RULES (629-650): 3 KEEP, none of them new.
+- #643 foreign stock funds bought at the US close after the S&P fund closed weak, sold at the next open:
+  +0.39; +0.42 / +0.35; p 0.0055; +0.104% a night against +0.005%; +3.9% a year, Sharpe 0.47, worst drop
+  -16%; thirds +0.46 / +0.05 / +0.56; 16 of 23 years. SECOND LOOK: it is #385 (a foreign fund's own weak
+  close). When the US closed weak and the fund itself did not, the night made +0.047% (+0.5% a year
+  after costs); when the fund closed weak and the US did not, +0.104%. The fund's own close is the
+  signal; the US close adds little.
+- #644, the mirror (after a strong US close): -0.80, worse than 99.9% of broken versions. Foreign funds
+  lose the night after a strong US day (-0.038% against +0.049%): the gain is already in their US-hours
+  price.
+- #646 on a weak S&P day, the 3 sectors that fell most: +0.44; +0.56 / +0.29; p 0.0025; +0.152% next
+  day. The 3 that fell least (#647): +0.060%, score 0.00. But the S&P fund itself made +0.162% on those
+  days: picking sectors adds nothing to buying the index. First third +0.01.
+- #648 a broad coin dip (6+ of 8 coins down 5%+ in a day), hold all 8 the next day: +0.66; +0.93 /
+  +0.19; p 0.014; 105 days; +1.66% next day against +0.14%; the day after that +0.52%. By year (days;
+  summed return): 2020: 7, +13%; 2021: 32, +123%; 2022: 27, +5%; 2023: 6, 0%; 2024: 12, +14%; 2025: 15,
+  -3%; 2026: 6, +3%. The crash bounce (finding E) on daily bars, and like it mostly 2021.
+- #645 leveraged-fund flow into the close: beat luck (p 0.0245), second half negative and negative at
+  double costs. Not kept.
+- NOTHING: implied correlation high (#629) +0.09; dispersion priced high (#630) -0.03; 1-month
+  correlation above 3-month (#641) +0.16, p 0.21; the hump in the yield curve for bonds (#631) -0.04;
+  9-day fear above 1-month (#635) +0.14; Bitcoin order book, bids over offers within 1% (#639) +0.03 and
+  within 5% (#642) +0.29, p 0.20, three years of data; stocks up with VIX up (#633) +0.16, second half
+  negative; stocks down with VIX down (#634) -0.12; coin dip on a weak stock day (#649) -0.07; coins
+  while tech stocks trend (#650) +0.23, p 0.20.
+
+5. INSIDE CHIMERA (632, 638): dropping the 5 highest-beta picks -0.44; dropping the 5 most correlated
+picks -0.41. Both prunings make the picker worse. CHIMERA's picks are left alone.
+
+VERDICT. No new finding in 50 creative tries. The count stays at four findings and a thin fifth. What
+the batch added is knowledge about them: (a) the dip bounce is a fear premium, largest in downtrends,
+rough months, VIX jumps and into month-end, absent without fear; (b) the coin trend gate on the
+quiet-coin picks keeps the return and cuts the worst drop from -87% / -69% to -52% / -40%, on one bear
+market's evidence; (c) the pension trigger doubles the bond month-end gain per trade but lowers the
+yearly total; (d) a self-check does not improve a working rule, though it would have switched off the
+three-down-days rule in the decades it lost; (e) the coin crash bounce is twice as large in uptrends.
+Scorecard after 8 batches: 550 judged, 101 passed the rule, 80 work today (5 findings), 15 real but not
+usable or nothing extra, 6 not real.
+Licensed next: a pre-registered strategy test of quiet coins with the trend gate (#622 / #623) on a
+second exchange's coins and funding data; the QuantConnect test of the dip bounce with auction orders,
+with "under the 200-day average" and "VIX up" recorded as descriptive splits, not as filters chosen
+after the fact.
+Not licensed: sizing the dip bounce up in downtrends or dropping it when the VIX is flat before a test
+fixed in advance (these splits were read off the same history); treating #622 / #623 as a strategy on
+one bear market; trading the bond month-end only with the trigger; any use of the order-book,
+correlation or dispersion data; more signal batches of these kinds.

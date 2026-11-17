@@ -1,6 +1,6 @@
 """
 signal_catalog.py -- writes docs/SIGNAL_CATALOG.md: every signal created in Primordial's signal scorecard
-(batches 1-5), its numbers and its verdict, from the per-signal result files in out/signal_bench*/.
+(batches 1-8), its numbers and its verdict, from the per-signal result files in out/signal_bench*/.
 The verdicts are the ones each batch recorded at the time; the second-look notes are from the ledger.
 
   python3.10 scripts/signal_catalog.py
@@ -16,16 +16,19 @@ import signal_bench as sb  # noqa: E402
 
 ROOT = sb.ROOT
 BATCH = [("1", "signal_bench", "5e28332"), ("2", "signal_bench2", "ea91c5a"), ("3", "signal_bench3", "176a2cf"),
-         ("4", "signal_bench4", "b36dc09"), ("5", "signal_bench5", "6b96b35"), ("6", "signal_bench6", "edf21e1"), ("7", "signal_bench7", "d8665f8")]
+         ("4", "signal_bench4", "b36dc09"), ("5", "signal_bench5", "6b96b35"), ("6", "signal_bench6", "edf21e1"), ("7", "signal_bench7", "d8665f8"),
+         ("8", "signal_bench8", "e4ed806")]
 KEEP = {1, 39, 3, 55, 65, 69, 67, 112, 137, 102, 140, 201, 211, 221, 287, 251, 297, 301, 302, 312, 350, 342, 345, 346, 334, 330, 349, 341, 303, 309,
         351, 352, 353, 354, 355, 357, 363, 364, 365, 366, 367, 368, 369, 370, 372, 373, 374, 377, 378, 379, 380, 384, 385, 386, 387, 389, 390, 392, 393,
         394, 395, 401, 407, 408, 409, 410, 411, 413, 418, 419, 421, 425, 426, 427, 483, 496,
-        539, 541, 568, 596}
+        539, 541, 568, 596,
+        601, 607, 608, 609, 611, 613, 614, 615, 617, 618, 619, 620, 621, 622, 623, 625, 627, 636, 643, 646, 648}
 LEG = {38: "first half negative", 110: "negative at double costs", 139: "second half negative", 202: "second half negative",
        391: "second half negative; negative at double costs", 382: "second half negative", 403: "second half negative",
        417: "second half negative", 420: "second half negative",
        504: "negative at double costs", 506: "first half negative", 529: "too few trades", 567: "second half negative; negative at double costs",
-       570: "second half negative; negative at double costs", 571: "second half negative", 575: "second half negative; negative at double costs"}
+       570: "second half negative; negative at double costs", 571: "second half negative", 575: "second half negative; negative at double costs",
+       624: "96 active periods against the 100 required", 645: "second half negative; negative at double costs"}
 WORK = {  # finding -> [(id, what it is, numbers, catch)]
     "A. US stock funds bounce the day after a weak day": [
         (302, "Index funds (SPY, QQQ, IWM, DIA) the day after a close in the bottom fifth of the day's range", "+0.19% next day against +0.01%; every third of 2000-2026; still +0.67 bought at the next open", "The cleanest form of the finding"),
@@ -41,17 +44,24 @@ WORK = {  # finding -> [(id, what it is, numbers, catch)]
         (541, "INTRADAY: index funds held overnight after an up day that closed under its average price", "+0.088% a trade after costs; 57% of trades gain; Sharpe 1.18 alone; 10 of 11 years; 2.5 trades a week over 4 funds", "Small: +2.8% a year alone"),
         (539, "INTRADAY: index funds held overnight after the last half hour fell 0.3%+", "+0.188% a trade after costs; 59% gain; 9 of 11 years; 1.8 trades a week", "Much the same nights as the weak close"),
         (392, "The 10 largest US stocks the day after three down days", "+0.22% against +0.06%; +0.47 bought at the next open", "5 bp a side assumed; the weak close itself does not survive costs in single stocks"),
+        (618, "Index funds the day after a weak close while under the 200-day average", "+0.34% next day against +0.11% for a weak close above the average; score +0.68 against +0.32",
+         "Shows where the bounce is biggest (also rough months, VIX jumps, month-end); read off the same history, so not a filter to trade on yet"),
     ],
     "B. Bond funds rise into month-end": [
         (3, "Pension rebalancing: bonds do better into month-end when stocks beat bonds during the month", "Small, steady in both halves of 2002-2026", "Small"),
         (55, "Long Treasury fund (TLT) on the last 4 trading days of the month", "+3.8% a year, Sharpe 0.65, 19 of 25 years", "Negative in 10 of the 13 month-ends to October 2026"),
         (102, "Corporate-bond fund (LQD) on the last 4 trading days", "+2.8% a year, Sharpe 0.70", "Same bet as #55 (correlation 0.70)"),
+        (621, "TLT on the last 4 trading days, only in months when stocks beat bonds (#55 with #3's trigger)", "+0.43% a month-end against +0.20% without the trigger; 20 of 25 years",
+         "Skipping the other months lowers the total: +3.2% a year against +4.1%; lost 7.5% over the last 8 such month-ends"),
     ],
     "C. Avoid the coins speculators are crowded into": [
         (67, "Coins in their first month on Binance lag", "New coins trail seasoned ones by about 11% a month", "An avoid rule, not a trade"),
         (137, "The 10 longest-listed of the 30 most-traded coins", "+31% a year against -7% for the 30", "No better than Bitcoin alone; worst drop 83%"),
         (140, "The 3 of 13 large coins with the lowest futures funding", "Sharpe 1.07 against Bitcoin's 0.55", "Mostly 2021 and 2024; worst drop 87%"),
         (297, "The 3 of 13 large coins with the least futures against spot volume", "+83% a year against +52% for the 13; 5 of 6 years", "Worst drop 69%; one exchange"),
+        (622, "#140's picks held only while Bitcoin is above its 50-day average (findings C and D together)", "+72% a year, Sharpe 1.29, worst drop -52%; without the gate +75%, 1.12, -87%",
+         "The gain is one bear market (2022); the gate costs return in strong years; 2021 is most of it"),
+        (623, "#297's picks with the same gate", "+88% a year, Sharpe 1.51, worst drop -40%; without the gate +82%, 1.20, -69%", "Same; a 40% worst drop is still four times the goal"),
     ],
     "D. A trend filter on Bitcoin and Ether": [
         (342, "Hold Bitcoin and Ether only while above the Ichimoku cloud", "Same +54% a year as holding; Sharpe 1.23 against 0.76; worst drop -48% against -88%", "The gain is two bear markets avoided; relative of the closed 200-day switch"),
@@ -66,8 +76,10 @@ WORK["E. Large coins bounce in the hours after a fast fall"] = [
 ]
 REL = {  # relatives that passed in batch 6: the same finding seen another way
     "A. US stock funds bounce the day after a weak day": [351, 352, 354, 357, 363, 364, 365, 366, 367, 368, 369, 370, 372, 373, 378, 379, 384, 393, 394, 395,
-                                                          353, 355, 380, 386, 387, 389, 390],
+                                                          353, 355, 380, 386, 387, 389, 390,
+                                                          611, 613, 614, 615, 617, 619, 620, 627, 636, 643],
     "D. A trend filter on Bitcoin and Ether": [408, 409, 410, 411, 413, 418, 419, 421, 425, 426, 496, 568],
+    "E. Large coins bounce in the hours after a fast fall": [625, 648],
 }
 CLOSE_ONLY = {353, 355, 380, 386, 387, 389, 390}
 NOT_NOW = {39: "Crypto late-evening hours: only improves the timing of trades made anyway; tested without costs",
@@ -79,7 +91,12 @@ NOT_NOW = {39: "Crypto late-evening hours: only improves the timing of trades ma
            345: "Pattern table: learned the dip bounce (finding A); weaker than the plain rule",
            346: "Logistic model on index funds: learned the dip bounce; weaker than the plain rule",
            349: "Look-alike days: learned the dip bounce; nearly gone at double costs",
-           401: "A coin the day after it falls 8%+: mostly 2021 and Dogecoin; weak acted on a day late"}
+           401: "A coin the day after it falls 8%+: mostly 2021 and Dogecoin; weak acted on a day late",
+           601: "Dip rule on 24 funds that trades a fund only while it paid there: the plain weak close scores higher on the same days",
+           608: "Best of six dip signs over the past year: weaker than the plain weak close",
+           609: "Dip rule only while the market is choppy: weaker than the plain weak close; the days it skipped bounced as much",
+           607: "Three-down-days bounce since 1929 with a self-check: the check kept it off through 1960-92, when the rule lost, and costs a little since 1993",
+           646: "On a weak S&P day, the 3 sectors that fell most: no better than the S&P fund itself on those days"}
 NOT_REAL = {201: "Same-month seasonality in 49 industries: nothing in 1960-89 or since 2010",
             221: "Small caps in January: dead since the 1990s",
             287: "Bitcoin bounce after a 3% hourly fall: nothing since 2022",
@@ -143,7 +160,13 @@ def main():
     o += ["", f"## 6. Written down, not testable on free data ({len(unt)})", "| # | Signal | What it needs |", "|---|---|---|"]
     o += [f"| {i} | {v[0]} | {v[1]} |" for i, v in sorted(unt.items())]
     o += ["", "## 7. What the tests say",
-          "- The passes are few findings seen many ways. Batches 5 and 6 added 59 passes and no new finding: they widened two known ones.",
+          "- The passes are few findings seen many ways. Batches 5 to 8 added 84 passes and no new finding: they widened and explained the known ones.",
+          "- Batch 8: the dip bounce is paid for fear. After a weak close the next day made +0.34% under the 200-day average against +0.11% above it,",
+          "  +0.27% in rough months against +0.12% in calm ones, +0.30% when the VIX jumped 10%+ against +0.04% when it did not rise, +0.27% in the last",
+          "  4 days of a month against +0.02% in the first 4.",
+          "- Batch 8: the coin findings stack. The quiet-coin picks held only while Bitcoin is above its 50-day average keep their return with the worst",
+          "  drop cut from -87% and -69% to -52% and -40%. A rule that checks itself is not improved by it. New data (implied correlation, dispersion,",
+          "  yield-curve hump, Bitcoin order book) showed nothing. Pruning CHIMERA's picks by beta or by correlation makes it worse.",
           "- The dip bounce is in US index funds, sector funds, foreign stock funds (at the close) and the largest single stocks. It belongs to",
           "  the market's fall, not to the laggard: a sector, stock or coin that falls while its market rises does not bounce.",
           "- Holding coins only in an uptrend passes with a dozen different trend rules and on 8 coins: about the same return as holding with",
@@ -160,7 +183,7 @@ def main():
           "1. Finding A on QuantConnect: the weak close (#302, #374) and three down days (#211) on index, sector and foreign stock funds, at-the-close",
           "   and next-open orders, rules fixed in advance. For a strategy trading about 10 times a week: buy index funds at the close after late-day",
           "   weakness (#502, #539, #541) and sell at the next open, tested with real closing- and opening-auction fills.",
-          "2. One \"quiet coins\" test (#137, #140, #297) on another exchange's coins; with and without the trend filter (#407 or #427) as a separate, pre-registered question.",
+          "2. One \"quiet coins\" test (#137, #140, #297) on another exchange's coins, with and without the trend gate (#622, #623 passed here on one bear market).",
           "3. Bond month-end (#55, #102) on 1990-2002 Treasury yields and other countries' bond funds.",
           "4. #112 on as-published data (needs a free FRED API key).", ""]
     open(os.path.join(ROOT, "docs", "SIGNAL_CATALOG.md"), "w").write("\n".join(o))
