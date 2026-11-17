@@ -148,3 +148,53 @@ scorecard, luck corrected across the batch.
 - CME basis in 2026: https://www.theblock.co/post/396722/cme-bitcoin-futures-activity-slumps-to-14-month-low-as-basis-trade-unwind-drains-institutional-demand ; https://www.tftc.io/bitcoin-futures-basis-below-treasury-yields-2026
 - CME gap claim: https://cryptoconcept.blogspot.com/2026/04/the-math-behind-cme-gaps-why-77-of.html
 - Whale copying: https://www.kucoin.com/blog/will-crypto-whales-always-win-the-myth-of-following-smart-money-in-2026
+
+## BATCH 2 (added 2026-11-17, a second chat): 28 more, every one testable from free data
+Blake's instruction was that the ideas "have to be testable with data that is accessible". Of the 50
+above, 27 were not. This batch adds 23 new ideas (51-73) that run on data already on disk or free
+downloads, and makes five of the untested ones above runnable (4, 12, 19, 37, 46), so that 50 signals
+in all are judged. Script: `scripts/signal_bench2.py` (same scorecard; rules in its header, frozen
+before the run). Results are in the section after this table once the run is logged.
+Odds are my judgment before the run, for ranking only. (R) = rumour mill or vendor claim.
+
+| # | Idea | What you do | Why it might work / source | Odds |
+|---|---|---|---|---|
+| 51 | Volatility-managed S&P | Hold less after a rough month, more after a calm one | Moreira and Muir 2017; later work (Cederburg and others 2020) finds it does not hold up out of sample | 15% |
+| 52 | Volatility-managed Bitcoin | The same rule on Bitcoin | Rough stretches cluster even more in crypto; size rules are the only add-ons that helped here | 15% |
+| 53 | Fed-cycle even weeks | Hold the S&P in weeks 0, 2, 4, 6 counted from each Fed meeting | Cieslak, Morse, Vissing-Jorgensen 2019: the whole stock premium since 1994 was earned in those weeks | 10% |
+| 54 | Day before a holiday | Hold the S&P on the last trading day before a market holiday | Ariel 1990; Lakonishok and Smidt 1988 | 15% |
+| 55 | Treasury month-end on a fund | Hold the long-bond fund the last 4 days of each month | Index funds must buy the new month's bonds. Our futures version scored 0.75 / 0.67 (a near miss, same years) | 25% |
+| 56 | Bitcoin weekend -> Monday | Buy the S&P at Monday's open only if Bitcoin rose over the weekend | Bitcoin is the only risk market open on weekends (R) | 8% |
+| 57 | Oil leads stocks | Hold the S&P this month only if oil fell last month | Driesprong, Jacobsen, Maat 2008 | 8% |
+| 58 | Copper / gold leads bonds | Hold long bonds when copper has lagged gold for 3 months | Bond-desk rule of thumb (R) | 8% |
+| 59 | Utilities-led dial | Half size after utilities beat the market for 4 weeks | Gayed 2014, a practitioner paper (R) | 8% |
+| 60 | Gold / platinum | Hold the S&P when gold is dear against platinum | Huang and Kilic 2019: the ratio predicted market returns | 10% |
+| 61 | Bitcoin valuation dial | Half size when price is far above what holders paid (MVRV) | On-chain favourite (R) | 8% |
+| 62 | Miner-stress dial | Half size while the network's computing power is shrinking | "Hash ribbons" (R) | 5% |
+| 63 | Korean premium dial | Half size when Bitcoin costs much more in Korea | Retail froth gauge; reported both as a top and as a buy signal (R) | 8% |
+| 64 | Funding froth dial | Half size when futures holders are paying heavily to stay long | Crowded longs; our funding test covered only the cheap side | 10% |
+| 65 | Funding carry with a switch | Hold Bitcoin, sell the perpetual future, only when the funding rate is over 10% a year | The payment is real income and persistent ("Fundamentals of Perpetual Futures"); market-neutral | 40% |
+| 66 | Hour-of-day persistence | Trade Bitcoin in the hours that did best at the same hour over the last 20 days | Heston, Korajczyk, Sadka 2010 found this in stocks; batch 1's #39 is one case | 15% |
+| 67 | New-listing sag | Short coins in their first month on Binance against Bitcoin (or simply avoid them) | Animoca: 2024 listings fell 49% on average; other counts 80-89% negative (R, vendor studies) | 25% |
+| 68 | Weekly buying pressure | Among the 10 biggest coins hold the 3 with the most aggressive buying last week | Order flow persists; our break test found buying-backed breaks did better | 8% |
+| 69 | Overnight persistence, funds | Batch 1's #1 on liquid funds: hold overnight the 5 funds that have risen most overnight | Lou, Polk, Skouras 2019; fixes #1's tiny-stock problem if it carries over | 15% |
+| 70 | Day-night tug of war | Buy large stocks that kept rising overnight and falling in the day last month | Akbas, Boehmer, Jiang, Koch 2022 | 12% |
+| 71 | Volume shock | Buy large stocks whose volume just jumped | Gervais, Kaniel, Mingelgrin 2001; our attention work points the other way in small stocks | 8% |
+| 72 | Earnings-day jump drift | Buy large stocks that jumped 5%+ on earnings, hold 40 days | Brandt and others 2008; needs only prices and dates | 15% |
+| 73 | Wikipedia fear spike | Hold the S&P for 5 days after views of pages like "Recession" spike | Da, Engelberg, Gao 2015 did this with search counts | 8% |
+| 4 | Winners around earnings | (above) step out of momentum picks for days 2-6 after earnings | Dates approximated from SEC filings on disk | 15% |
+| 12 | Expected announcers | (above) | Same dates | 10% |
+| 19 | New-listing quiet period | (above) | IPO dates from SEC form 424B4 on disk | 8% |
+| 37 | Fed liquidity | (above) | Download fixed | 5% |
+| 46 | Funding clock | (above) | Funding history from Binance's public archive | 8% |
+
+Sources for batch 2:
+- Volatility-managed portfolios and the critique: https://alphaarchitect.com/does-portfolio-timing-based-on-volatility-signals-outperform-buy-and-hold/ ; https://econpapers.repec.org/RePEc:eee:jfinec:v:138:y:2020:i:1:p:95-117
+- Stock returns over the Fed cycle: https://stern.nyu.edu/sites/default/files/assets/documents/cycle_paper_cieslak_morse_vissingjorgensen.pdf
+- Gold / platinum: https://www.emerald.com/insight/content/doi/10.1108/IJMF-06-2020-0328/full/html
+- Overnight returns, daytime reversals: https://econpapers.repec.org/RePEc:eee:jfinec:v:145:y:2022:i:3:p:850-875
+- Earnings announcement drift: https://quantpedia.com/strategies/post-earnings-announcement-effect/
+- Binance listings: https://cryptoslate.com/tokens-display-up-to-negative-70-median-returns-after-cex-listing-animoca-research/ ; https://beincrypto.com/binance-listed-tokens-negative-return
+- Perpetual futures funding: https://arxiv.org/pdf/2212.06888 ; https://blog.bitmex.com/2025q2-derivatives-report
+- Korean premium claims: https://cryptopotato.com/negative-kimchi-premium-suggests-upcoming-bitcoin-btc-rally/ ; https://www.financemagnates.com/cryptocurrency/news/bitcoin-price-looks-bullish-as-kimchi-premium-surges-to-11/
+- Named without a link (not looked up tonight): Ariel 1990; Lakonishok and Smidt 1988; Driesprong, Jacobsen and Maat 2008; Gayed 2014; Heston, Korajczyk and Sadka 2010; Gervais, Kaniel and Mingelgrin 2001; Da, Engelberg and Gao 2015.

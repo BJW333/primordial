@@ -1,0 +1,50 @@
+
+  SIGNAL BENCH, BATCH 2 -- FAKE PRICES (nothing should be kept): 28 signals judged
+    # signal                                     from       to         kind   score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+   63 Korean premium dial                        2018-10-02 2026-10-31 dial   +0.18    +0.22    +0.14   +0.17      +0.17   0.013  no
+   69 overnight persistence, funds               2000-10-02 2026-11-13 edge   +0.33    +0.55    +0.10   +0.33      -0.39   0.053  no
+   54 day before a holiday                       1993-02-01 2026-11-13 edge   +0.16    -0.05    +0.37   +0.11      +0.17   0.100  no
+   70 day-night tug of war                       2016-05-02 2026-06-01 edge   +0.28    +0.29    +0.27   +0.19      +0.21   0.116  no
+   46 funding clock                              2020-01-01 2026-10-31 edge   -0.14    -0.24    +0.04   -0.59      -0.12   0.252  no
+   58 copper / gold leads bonds                  2002-07-31 2026-11-13 edge   +0.10    +0.02    +0.18   +0.09      -0.10   0.302  no
+   61 valuation dial (MVRV)                      2017-08-18 2026-10-31 dial   +0.07    +0.21    -0.07   +0.07      +0.24   0.302  no
+   53 Fed-cycle even weeks                       2003-01-02 2026-11-13 edge   +0.04    -0.44    +0.51   -0.02      +0.15   0.319  no
+   65 funding carry with a switch                2020-01-08 2026-10-31 edge   -2.02    -2.19    -1.84   -2.56      -1.63   0.385  no
+   19 new-listing quiet period                   2016-02-23 2026-05-28 edge   -0.07    -0.44    +0.30   -0.19      -0.06   0.399  no
+   56 Bitcoin weekend -> Monday                  2017-08-21 2026-10-26 edge   -0.10    +0.55    -0.72   -0.29      -0.09   0.425  no
+   66 hour-of-day persistence                    2017-09-07 2026-10-31 edge   +0.02    +0.21    -0.17   +0.02      +0.07   0.435  no
+   73 Wikipedia fear spike                       2016-02-01 2026-11-13 edge   +0.04    +0.04    +0.05   +0.03      +0.16   0.492  no
+   62 miner-stress dial                          2017-08-18 2026-10-31 dial   -0.02    +0.04    -0.04   -0.02      +0.15   0.515  no
+   51 volatility-managed S&P                     1994-02-28 2026-11-13 dial   -0.02    +0.02    -0.05   -0.02      +0.07   0.568  no
+   64 funding froth dial                         2021-01-07 2026-10-31 dial   -0.04    -0.11    +0.02   -0.05      +0.38   0.568  no
+   55 Treasury month-end, on a fund              2002-07-31 2026-11-13 edge   -0.06    -0.38    +0.27   -0.11      -0.16   0.571  no
+   68 weekly buying-pressure picker              2021-06-07 2026-10-31 edge   -0.24    -0.23    -0.25   -0.33      -0.17   0.598  no
+   59 utilities-led defensive dial               1999-01-25 2026-11-13 dial   -0.04    -0.18    +0.10   -0.05      +0.05   0.648  no
+   71 volume shock                               2016-05-02 2026-06-01 edge   -0.21    +0.02    -0.43   -0.30      -0.27   0.668  no
+   67 new-listing sag                            2021-03-04 2026-10-30 edge   -0.29    +0.09    -0.71   -0.33      +0.55   0.704  no
+   12 expected announcers                        2017-02-01 2026-06-01 edge   -0.49    -1.25    +0.27   -0.72      -0.64   0.774  no
+    4 winners around earnings (step aside after) 2017-03-01 2026-06-01 edge   -0.34    -0.37    -0.31   -0.38      +0.25   0.804  no
+   72 earnings-day jump drift                    2016-01-20 2026-05-26 edge   -0.41    -0.56    -0.23   -0.49      -0.49   0.847  no
+   60 gold / platinum                            2006-01-03 2026-11-13 edge   -0.30    -0.52    +0.21   -0.30      +0.15   0.924  no
+   57 oil leads stocks                           2000-10-02 2026-11-13 edge   -0.24    -0.40    -0.08   -0.24      -0.09   0.927  no
+   37 Fed liquidity                              2010-01-04 2026-11-13 edge   -0.35    -0.30    -0.40   -0.37      -0.07   0.930  no
+   52 volatility-managed Bitcoin                 2018-09-16 2026-10-31 dial   -0.18    +0.05    -0.38   -0.20      -0.17   0.983  no
+      #4 step-outs: 587; share of the book stepped out: 0.063; return given up by stepping out, % a year: 1.25 | announcement dates approximated
+      #12 average stocks held: 223 | announcement dates approximated
+      #19 events: 451 | only IPOs that reached $5M a day of trading at some point
+      #51 same dial on CHIMERA's stock picker: 0.11
+      #55 a relative (flows_screen MONTH_END) was already seen on these years
+      #59 same dial on CHIMERA's stock picker: -0.07
+      #63 Binance prices are in a dollar token
+      #65 price gaps between the spot and futures legs are not modelled; compared with always holding the trade
+      #66 no costs: an execution-timing claim
+      #67 new listings: 383; seasoned minus new coins, % a month before costs: -1.5 | needs the ability to short small coins; in the US usable only as an avoid rule
+      #68 weeks: 281
+      #69 picks overnight, % a year before costs: 2.2; all funds overnight, % a year before costs: -0.0 | 48 funds
+      #70 stocks in the universe, average: 788; most picked: M TGT RH WY FDX SRE
+      #71 stocks in the universe, average: 789; most picked: WHR FFIV BBY NKE DKS ULTA
+      #72 events: 5992 | announcement dates approximated from SEC filings and volume
+
+  score: edge = Sharpe of (signal - comparison); dial = Sharpe(signal) - Sharpe(fixed size). own Sharpe = the signal's own.
+  luck p = share of 300 broken versions scoring at least as well. KEEP = passes a 10% false-discovery cut across all 28 signals judged in both batches, score > 0 in both halves and at double costs, own return positive at double costs, enough trades.
+  VERDICT, BATCH 2: nothing kept
