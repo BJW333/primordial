@@ -1,0 +1,28 @@
+{
+ "id": 67,
+ "name": "new-listing sag",
+ "kind": "edge",
+ "ann": 365,
+ "start": "2021-03-04",
+ "end": "2026-10-30",
+ "n": 2067,
+ "n_act": 383,
+ "T": 1.152051885559604,
+ "T_h1": 1.0424769505821974,
+ "T_h2": 1.2601444797264874,
+ "T_2x": 1.1297801683126445,
+ "own_sh": 1.2209717239600713,
+ "own_sh_2x": 1.2003600598073692,
+ "bench_sh": 0.37189102074788644,
+ "ann_ret": 1.453474237698731,
+ "worst": -0.8952035099393505,
+ "p": 0.001998001998001998,
+ "null_med": -0.060626988493377235,
+ "null_95": 0.6306212480520373,
+ "K": 1000,
+ "note": "needs the ability to short small coins; in the US usable only as an avoid rule",
+ "info": {
+  "new listings": 383,
+  "seasoned minus new coins, % a month before costs": 10.9
+ }
+}

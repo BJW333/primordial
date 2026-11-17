@@ -1,0 +1,29 @@
+{
+ "id": 4,
+ "name": "winners around earnings (step aside after)",
+ "kind": "edge",
+ "ann": 252,
+ "start": "2017-03-01",
+ "end": "2026-06-01",
+ "n": 2326,
+ "n_act": 587,
+ "T": -0.34010532069166804,
+ "T_h1": -0.36760641840188574,
+ "T_h2": -0.3136091953283159,
+ "T_2x": -0.37957864263219243,
+ "own_sh": 0.25027658207586734,
+ "own_sh_2x": 0.2405197752834825,
+ "bench_sh": 0.3437293083539525,
+ "ann_ret": 0.03245841913557092,
+ "worst": -0.2594205927875979,
+ "p": 0.8039867109634552,
+ "null_med": -0.19105472788455005,
+ "null_95": 0.4396981432383405,
+ "K": 300,
+ "note": "announcement dates approximated",
+ "info": {
+  "step-outs": 587,
+  "share of the book stepped out": 0.063,
+  "return given up by stepping out, % a year": 1.25
+ }
+}
