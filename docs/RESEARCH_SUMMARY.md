@@ -5,6 +5,8 @@ Start here. One line per idea: what it was, whether it worked, and where the det
 - Every script and what it does: `scripts/INDEX.md`. Rules and pass bar are at the top of each script.
 - Raw output of each run: `logs/` and `logs/archive/`. Signed rule sheets: `prereg/`.
 - Last updated 2026-11-16. Add a line here whenever a test closes.
+- Checked 2026-11-16: 88 stored results were re-run from the cached data; none changed verdict
+  (`docs/AUDIT_2026-11-16.md` section 8).
 
 The pass bar used for "a second strategy next to CHIMERA" (since 2026-11-04): Sharpe at least 0.5 up
 to late 2021 and at least 0.7 since; a half-and-half mix with CHIMERA must beat CHIMERA alone (1.42 on

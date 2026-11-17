@@ -1958,3 +1958,21 @@ Lesson: judge every hedged or relative result against something that can actuall
   crypto trades made anyway (the effect is Sharpe +0.64 before costs, destroyed by daily trading);
   two-sided trend on big coins through futures.
 - QuantConnect files recovered into qc/ (see qc/README.md).
+
+## RE-RUN AUDIT 2026-11-16 -- 88 stored results re-executed, no verdict changed; three old PASS entries corrected
+Detail: docs/AUDIT_2026-11-16.md section 8.
+- Re-run from cached data and compared with the logs: 67 identical (all ten round-3 results, eight
+  tests from the other chats, momentum_v2 / regime_sizer / dd2_lab, 45 older); 21 with the same
+  verdict and small number changes from newer or re-downloaded data; none flipped. Not re-run:
+  four that need more than three minutes, two that need an e-mail argument, nine with a one-look
+  guard (their saved result files say failed, as recorded here).
+- Applies to "Attention FADE confirmed on MID caps (first PASS)" (2026-10-27): same equal-weight
+  hedge as the rest of the fade work -> covered by the CORRECTION above. Status DEAD.
+- Applies to "Two-way multi-asset trend (managed-futures style) stacked on momentum -- PASS"
+  (2026-10-27): the ETF result reproduces (trend_ls), but the version on real futures lost about 6%
+  a year on QuantConnect (source: project plan "Dead engines: futures trend (QC -6%/yr)"; that
+  QuantConnect log is not in the repo). Status DEAD.
+- Applies to "Crypto trend sleeve ... PASS, but driven by 2017": unchanged, never a lead.
+- The daily stock price cache is outside the repo (~/.primordial_cache). Re-downloaded prices give
+  the same verdicts, not the same digits.
+- Not allowed next: quoting any of the entries above as a PASS without this note.
