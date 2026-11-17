@@ -83,6 +83,14 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
+## Signal scorecard (2026-11-16 / 17): 50 signals judged the same way
+`docs/SIGNAL_IDEAS.md` lists 73 ideas; 50 were testable on free data and were judged by
+`scripts/signal_bench.py` (22) and `scripts/signal_bench2.py` (28). Seven passed the rule, none is a
+strategy yet: late-evening crypto hours, pension rebalancing, an overnight stock picker (tiny stocks,
+unusable as tested), Treasury month-end on a bond fund, crypto funding carry (off since 2025),
+overnight persistence in funds (fading), and the new-coin-listing sag (an avoid rule). All eleven
+size dials failed.
+
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.
 

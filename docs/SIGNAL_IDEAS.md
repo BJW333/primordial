@@ -149,6 +149,26 @@ scorecard, luck corrected across the batch.
 - CME gap claim: https://cryptoconcept.blogspot.com/2026/04/the-math-behind-cme-gaps-why-77-of.html
 - Whale copying: https://www.kucoin.com/blog/will-crypto-whales-always-win-the-myth-of-following-smart-money-in-2026
 
+## RESULTS, batch 2 (run 2026-11-17, `scripts/signal_bench2.py`, log `logs/signal_bench2.txt`)
+All 28 judged (rules frozen in commit ea91c5a before the run). With batch 1 that makes 50 signals
+judged on one scorecard. Four passed the rule; none is a strategy yet.
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 55 | Treasury month-end on a fund | KEEP: +3.8% a year unlevered, Sharpe 0.65, 19 of 25 years positive, no link to CHIMERA (-0.03) | Seen before on futures (same years); negative in 10 of the last 13 month-ends |
+| 65 | Funding carry with a switch | KEEP: earned 17% (2020), 30% (2021), 10% (2024) while on | Off since early 2025: funding is now below T-bills |
+| 69 | Overnight persistence, funds | KEEP: picks +18.9% a year overnight, -9.9% in the daytime | Fading: score 2.85 -> 1.21 -> 0.40 -> 0.29 by period |
+| 67 | New-listing sag | KEEP: new coins trail seasoned coins by 11% a month | Cannot be traded from the US; as a short book its worst drop is 90%. An avoid rule |
+| 12, 4 | Expected announcers; stepping out after earnings | Close (luck p 0.03, 0.05), not kept | Earnings dates are approximate |
+| 58, 59, 53, 37 | Copper/gold, utilities dial, Fed-cycle weeks, Fed liquidity | No (p about 0.1) | |
+| 51, 52, 61, 62, 63, 64 | Volatility-managed S&P and Bitcoin; four Bitcoin dials | No | Every size dial in both batches failed |
+| 54, 46, 57, 68, 70, 72, 60, 73, 71, 66, 56, 19 | Holiday, funding clock, oil, buying pressure, tug of war, earnings jump, gold/platinum, Wikipedia fear, volume shock, hour of day, Bitcoin weekend, IPO quiet period | No | |
+
+Still not testable from free data (22 of the first 50): #7, 9, 10, 11, 13, 14, 16, 17, 18, 20, 21, 22,
+23, 24, 25, 26, 30, 35, 40, 41, 44, 47, 49. Tried tonight and blocked: token-unlock history (now a paid
+service), the small-investor survey file, FINRA short-interest files, Congress trade files, Bitcoin
+fund-flow tables.
+
 ## BATCH 2 (added 2026-11-17, a second chat): 28 more, every one testable from free data
 Blake's instruction was that the ideas "have to be testable with data that is accessible". Of the 50
 above, 27 were not. This batch adds 23 new ideas (51-73) that run on data already on disk or free

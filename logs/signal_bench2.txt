@@ -1,0 +1,77 @@
+
+  SIGNAL BENCH, BATCH 2 -- real data: 28 signals judged
+    # signal                                     from       to         kind   score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+   65 funding carry with a switch                2020-01-08 2026-10-31 edge   +3.85    +5.76    +0.82   +1.44      +5.31   0.001  KEEP
+   69 overnight persistence, funds               2000-10-02 2026-11-13 edge   +1.13    +2.03    +0.42   +1.13      +0.99   0.001  KEEP
+   67 new-listing sag                            2021-03-04 2026-10-30 edge   +1.15    +1.04    +1.26   +1.13      +1.22   0.002  KEEP
+   55 Treasury month-end, on a fund              2002-07-31 2026-11-13 edge   +0.55    +0.57    +0.53   +0.50      +0.65   0.009  KEEP
+   12 expected announcers                        2017-02-01 2026-06-01 edge   +0.17    -0.06    +0.37   -0.05      +0.69   0.031  no
+    4 winners around earnings (step aside after) 2017-03-01 2026-06-01 edge   +0.45    +0.65    +0.28   +0.42      +0.93   0.054  no
+   58 copper / gold leads bonds                  2002-07-31 2026-11-13 edge   +0.26    +0.29    +0.23   +0.25      +0.38   0.089  no
+   59 utilities-led defensive dial               1999-01-25 2026-11-13 dial   +0.03    -0.01    +0.09   +0.02      +0.56   0.109  no
+   53 Fed-cycle even weeks                       2003-01-02 2026-11-13 edge   +0.22    +0.57    -0.17   +0.17      +0.63   0.110  no
+   37 Fed liquidity                              2010-01-04 2026-11-13 edge   +0.28    +0.40    +0.19   +0.26      +0.80   0.115  no
+   54 day before a holiday                       1993-02-01 2026-11-13 edge   +0.09    +0.08    +0.11   +0.03      +0.24   0.222  no
+   46 funding clock                              2020-01-01 2026-10-31 edge   -0.25    -0.46    +0.34   -0.63      -0.16   0.223  no
+   57 oil leads stocks                           2000-10-02 2026-11-13 edge   +0.12    -0.00    +0.26   +0.11      +0.39   0.224  no
+   68 weekly buying-pressure picker              2021-06-07 2026-10-31 edge   +0.09    +0.36    -0.22   -0.06      +0.10   0.286  no
+   51 volatility-managed S&P                     1994-02-28 2026-11-13 dial   -0.02    -0.08    +0.01   -0.03      +0.62   0.300  no
+   70 day-night tug of war                       2016-05-02 2026-06-01 edge   +0.00    +0.25    -0.24   -0.09      +0.61   0.311  no
+   72 earnings-day jump drift                    2016-01-22 2026-05-27 edge   -0.45    -0.12    -0.71   -0.54      +0.65   0.315  no
+   62 miner-stress dial                          2017-08-18 2026-10-31 dial   +0.00    +0.03    -0.04   -0.00      +0.81   0.356  no
+   63 Korean premium dial                        2018-10-02 2026-10-31 dial   -0.00    +0.04    -0.08   -0.01      +0.81   0.425  no
+   60 gold / platinum                            2006-01-03 2026-11-13 edge   -0.02    -0.18    +0.45   -0.03      +0.64   0.485  no
+   73 Wikipedia fear spike                       2016-02-01 2026-11-13 edge   -0.00    -0.15    +0.17   -0.01      +0.40   0.516  no
+   71 volume shock                               2016-05-02 2026-06-01 edge   -0.36    -0.44    -0.29   -0.45      +0.35   0.732  no
+   52 volatility-managed Bitcoin                 2018-09-16 2026-10-31 dial   -0.16    -0.26    -0.06   -0.18      +0.65   0.743  no
+   64 funding froth dial                         2021-01-07 2026-10-31 dial   -0.07    -0.09    -0.05   -0.08      +0.44   0.796  no
+   66 hour-of-day persistence                    2017-09-07 2026-10-31 edge   -0.37    -0.56    -0.09   -0.37      +0.07   0.876  no
+   61 valuation dial (MVRV)                      2017-08-18 2026-10-31 dial   -0.21    -0.25    -0.16   -0.22      +0.60   0.958  no
+   56 Bitcoin weekend -> Monday                  2017-08-21 2026-10-26 edge   -0.84    -0.54    -1.22   -1.06      -0.00   0.966  no
+   19 new-listing quiet period                   2016-02-23 2026-05-28 edge   -0.83    +0.62    -1.79   -0.90      -0.66   0.983  no
+      #4 step-outs: 587; share of the book stepped out: 0.063; return given up by stepping out, % a year: 0.08 | announcement dates approximated
+      #12 average stocks held: 223 | announcement dates approximated
+      #19 events: 451 | only IPOs that reached $5M a day of trading at some point
+      #51 same dial on CHIMERA's stock picker: -0.24
+      #55 a relative (flows_screen MONTH_END) was already seen on these years
+      #59 same dial on CHIMERA's stock picker: 0.07
+      #63 Binance prices are in a dollar token
+      #65 price gaps between the spot and futures legs are not modelled; compared with always holding the trade
+      #66 no costs: an execution-timing claim
+      #67 new listings: 383; seasoned minus new coins, % a month before costs: 10.9 | needs the ability to short small coins; in the US usable only as an avoid rule
+      #68 weeks: 281
+      #69 picks overnight, % a year before costs: 18.9; all funds overnight, % a year before costs: 7.7 | 48 funds
+      #70 stocks in the universe, average: 788; most picked: TTE TCOM BRK.A BABA RDS.A EQIX
+      #71 stocks in the universe, average: 789; most picked: WHR FFIV BBY NKE DKS ULTA
+      #72 events: 5481 | announcement dates approximated from SEC filings and volume
+
+  score: edge = Sharpe of (signal - comparison); dial = Sharpe(signal) - Sharpe(fixed size). own Sharpe = the signal's own.
+  luck p = share of 1000 broken versions scoring at least as well. KEEP = passes a 10% false-discovery cut across all 50 signals judged in both batches, score > 0 in both halves and at double costs, own return positive at double costs, enough trades.
+  VERDICT, BATCH 2: KEEP #65, #69, #67, #55
+  INFO (not a verdict): batch 1 signals whose luck p still passes the cut across all 50: #1, #3, #38, #39. Batch 1's own verdicts are in logs/signal_bench.txt.
+
+  ===== AFTER THE VERDICT (info only; scripts/signal_bench2_notes.py) =====
+===== #69 overnight persistence, funds
+  most picked: [('EWZ', 117), ('GDX', 105), ('EWY', 94), ('SLV', 80), ('EWT', 78), ('FXI', 60), ('XLE', 59), ('USO', 58), ('UNG', 54), ('CPER', 51), ('INDA', 44), ('XLU', 42), ('EEM', 39), ('IWM', 38)]
+  picks: overnight +18.9%/yr, SAME picks in the daytime -9.9%/yr, held all day +9.1%/yr
+  score by period: {'2000-07': 2.85, '2008-14': 1.21, '2015-20': 0.4, '2021-26': 0.29}
+  30 most liquid funds only: score +1.22, own Sharpe after 1 bp a side +1.11, picks +18.7%/yr vs all +9.0%/yr before costs; since 2015: score +0.58, own +0.62
+===== #67 new-listing sag
+  seasoned minus new, % a month after the coin's trading cost, by year: {2021: 23.1, 2022: 0.9, 2023: 6.8, 2024: 2.9, 2025: 13.5, 2026: 20.7}
+  own (Bitcoin minus new coins, after cost): +149%/yr on active days, swing 121%, worst day -55%, days active 97%
+  worst drop of the short-new / long-Bitcoin book: -90%
+===== #65 funding carry with a switch
+  2020: funding all year +17.2% | switch on  64% of days | earned while on +16.8% | T-bills  0.4% | switches 11
+  2021: funding all year +30.6% | switch on  77% of days | earned while on +29.9% | T-bills  0.0% | switches 12
+  2022: funding all year  +4.2% | switch on   5% of days | earned while on  +0.5% | T-bills  2.0% | switches 5
+  2023: funding all year  +7.9% | switch on  32% of days | earned while on  +4.2% | T-bills  5.1% | switches 15
+  2024: funding all year +12.0% | switch on  54% of days | earned while on  +9.6% | T-bills  5.0% | switches 9
+  2025: funding all year  +5.1% | switch on   5% of days | earned while on  +0.5% | T-bills  4.1% | switches 4
+  2026: funding all year  +2.6% | switch on   0% of days | earned while on  +0.0% | T-bills  3.1% | switches 0
+===== #55 Treasury month-end on TLT
+  held 4 days a month: +3.8%/yr, Sharpe +0.65; the other days of the month: +0.4%/yr; TLT all days +4.4%/yr
+  worst drop -13%; Sharpe 2002-2012 +0.76, 2013-2020 +0.77, 2021-2026 +0.32
+  by year %: {2002: 4.4, 2003: -1.4, 2004: -0.2, 2005: 5.1, 2006: -0.6, 2007: 6.0, 2008: 3.7, 2009: 9.2, 2010: 12.5, 2011: 1.9, 2012: 8.0, 2013: 0.7, 2014: 9.6, 2015: 0.6, 2016: 6.7, 2017: 0.3, 2018: 5.3, 2019: 7.9, 2020: -0.1, 2021: 4.9, 2022: -1.6, 2023: 7.2, 2024: 3.9, 2025: 6.9, 2026: -9.6}
+  same rule on the 7-10 year fund (IEF): Sharpe +0.95, +2.7%/yr
+  last 2 days: Sharpe +0.90;  last 3 days: Sharpe +0.85;  last 5 days: Sharpe +0.77;  last 6 days: Sharpe +0.78;
+  monthly correlation with CHIMERA -0.03 over 112 months; average in CHIMERA's months below -3%: +0.03%

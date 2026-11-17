@@ -2048,3 +2048,59 @@ Read:
 Not licensed: changing any threshold, window or cost of the 22; promoting a near miss (#38, #2, #29,
 #43); treating a KEEP as a strategy. Licensed as NEW registered tests: #1 on stocks trading $50M+ a
 day with unadjusted prices and real auction prices; #3 on futures with the paper's exact signals.
+
+## SIGNAL BENCH, BATCH 2 (28 more signals, all on free data) -- 4 KEEP by the rule, each with a caveat 2026-11-17
+scripts/signal_bench2.py, frozen at commit ea91c5a before any real-data run (fake-price run kept
+nothing: logs/signal_bench2_noise.txt). Log: logs/signal_bench2.txt. Ideas and sources:
+docs/SIGNAL_IDEAS.md, "BATCH 2". Not hand-signed (Blake, 2026-11-16 23:27 ET: 50 signal ideas
+"testable with data that is accessible to you ... write a script to test all 50"; batch 1, another
+chat, had judged 22 of its 50; this batch brings the number judged to 50).
+Same scorecard and judge as batch 1. Pass rule stricter in one leg: the luck p must pass a 10%
+false-discovery cut across all 50 signals of both batches. 1,000 broken versions per signal.
+
+KEEP by the rule (score = Sharpe of signal minus comparison; halves; luck p):
+- #65 funding carry with a switch (hold Bitcoin, sell the perpetual future, only after the 7-day
+  funding rate is over 10% a year): +3.85; +5.76 / +0.82; p 0.001. By year, funding earned while
+  on: 2020 +16.8%, 2021 +29.9%, 2022 +0.5%, 2023 +4.2%, 2024 +9.6%, 2025 +0.5%, 2026 0 (switch on
+  0% of days; funding +2.6% for the year against T-bills 3.1%). Real income when on; OFF since
+  early 2025. Price gaps between the two legs, exchange risk and US access are not in the test.
+- #69 overnight persistence across 48 funds (hold overnight the 5 with the best overnight record):
+  +1.13; +2.03 / +0.42; p 0.001. Picks overnight +18.9% a year before costs, the same picks in the
+  daytime -9.9%. Most picked: EWZ, GDX, EWY, SLV, EWT, FXI, XLE, USO. Fading: score 2.85
+  (2000-07), 1.21 (2008-14), 0.40 (2015-20), 0.29 (2021-26). On the 30 most liquid funds alone:
+  +1.22 whole period, +0.58 since 2015 (own Sharpe 0.62 after 1 bp a side).
+- #67 new-listing sag (short coins in days 2-30 on Binance against Bitcoin): +1.15; +1.04 / +1.26;
+  p 0.002. New coins trail coins listed 60+ days by 10.9% a month before costs (2021 +23, 2022
+  +1, 2023 +7, 2024 +3, 2025 +14, 2026 +21, after the coin's trading cost). As a trade it is not
+  usable: the short book's worst drop is -90%, worst day -55%, and it needs shorting small new
+  coins (not possible from the US; funding paid by shorts not in the test). Use: never hold a
+  coin in its first month.
+- #55 Treasury month-end on a fund (TLT, last 4 trading days of each month): +0.55; +0.57 / +0.53;
+  p 0.009. +3.8% a year unlevered, Sharpe 0.65, worst drop -13%; the other days of the month
+  earned +0.4% a year. Positive in 19 of 25 years. Same rule on the 7-10 year fund: Sharpe 0.95.
+  Monthly correlation with CHIMERA -0.03. Windows of 2, 3, 5, 6 days: Sharpe 0.77-0.90. CAVEATS:
+  (1) not new evidence: the futures version (flows_screen MONTH_END, 0.75 / 0.67) was seen on the
+  same years; (2) weak lately: Sharpe 0.32 over 2021-26, and negative in 10 of the 13 month-ends
+  from 2025-10 to 2026-10 (-6.4% in 2026 through October).
+  Data-handling flaw found after the run, not rerun: the unfinished month of November 2026 had its
+  latest four days counted as a month-end (-3.2%). It works against the signal.
+
+Not kept (luck p in brackets): expected announcers (0.031), stepping out of momentum picks after
+earnings (0.054; the stepped-out days earned 0.08% a year, so it costs nothing and adds nothing
+proven), copper / gold -> bonds (0.089), utilities dial (0.109), Fed-cycle even weeks (0.110; first
+half only), Fed liquidity (0.115), day before a holiday, funding clock, oil -> stocks, weekly
+buying pressure, volatility-managed S&P (-0.02) and Bitcoin (-0.16), day-night tug of war in large
+stocks (0.00), earnings-day jump drift (-0.45), miner stress, Korean premium, gold / platinum,
+Wikipedia fear, volume shock, funding froth, hour-of-day persistence (-0.37), valuation dial,
+Bitcoin weekend -> Monday (-0.84), new-listing quiet period (-0.83).
+Read: (1) every size dial failed again (seven here, four in batch 1, one of which beat luck in one
+half only): they do not raise return per unit of risk. (2) The overnight-up / daytime-down pattern has now shown up in three places
+(CHIMERA's picks, small stocks, liquid funds) and is fading in funds. (3) What passed is forced
+or paid flow (index funds at month-end, futures holders paying funding) and attention (new
+listings), not price patterns. (4) Earnings dates are approximated (8-K with the largest volume
+jump before each 10-Q / 10-K); wrong dates weaken #4, #12 and #72, so their failures are weaker
+evidence than the others.
+Not licensed: other windows, thresholds or universes for any signal; promoting a non-KEEP; calling
+a KEEP a strategy. Each KEEP's next step is a separate pre-registered test on data not used here.
+Pooled information (not a verdict): of batch 1's signals, #1, #3, #38, #39 still pass the luck cut
+across all 50.
