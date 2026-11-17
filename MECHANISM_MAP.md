@@ -1862,3 +1862,26 @@ volume filters, other coins, cheaper venues, hedged versions of the same trade.
 Carry-forward for the next search: price-pattern trades on liquid markets keep turning
 out real-but-competed-away (this, noise band, opening range, dip counts). Look for
 edges that exist because someone is forced or paid to be on the other side.
+
+## 2026-11-16 -- PIVOT follow-ups: WEEKLY_BREAK on unseen data, WALL_PIVOT confluence -- both FAIL (closed)
+scripts/archive/pivot2.py, frozen in e2c4026 before any real run; smokes verified (noise fails,
+planted passes); controls failed correctly. Logs: logs/archive/pivot2_weekly.txt (OLD ground),
+pivot2_weekly_fresh.txt (FRESH ground, run on its own -- the two together exceed the 3-minute shell
+limit; same code), pivot2_wall.txt. The docstring says 41 fresh funds; the list has 40.
+- WEEKLY_BREAK (the pivot_screen side row: buy a break of last week's R1, hold to the week's close).
+  OLD ground (same 18 funds, 1993 -> 2012-06): 5,005 trades, +29.4 bp before costs (t 4.3), Sharpe
+  0.71, beats all 200 random-entry books -- but HOLDING the same book scores 1.02. FAIL (below hold).
+  FRESH ground (40 other funds in 7 classes, 2012-07 -> 2026-11): 13,732 trades, +9.1 bp (t 3.3),
+  Sharpe 0.21 / 0.26, blend 1.27, -0.32 at double costs, hold 0.74, beats 92% of random books
+  (needs 95%). FAIL on every leg. The 1.00 / 0.77 seen in pivot_screen did not carry to fresh funds
+  in the same years: best-of-seven selection. Breaks do continue (+9 to +29 bp a week before costs,
+  better than random entries) but earn less than simply holding. Closed.
+- WALL_PIVOT (Blake: "our iv wall idea ... combining it with price pivots"): days when the
+  option-implied floor (close x (1 - vol index / sqrt(252))) and pivot S1 sit within 0.2 of the
+  day's expected move; resting buy at their midpoint, sold at the close; 20 assets, 2012-07 on.
+  1,179 trades, -7.4 bp before costs (t -1.1), Sharpe -1.16 / -0.28, blend 0.65. Floor on
+  non-confluence days: +1.9 bp. Top of the range + R1: short +3.1 bp, break -3.1 bp. Negative in
+  six of seven classes (crypto +30.9 bp, t 1.2, 20 bp cost). FAIL: agreement between the two
+  levels makes the level no stronger. Dealer walls from real option positions remain untested
+  (needs option-chain history).
+Not licensed: other tolerances, other levels (S2, P), exits, or a crypto-only version.

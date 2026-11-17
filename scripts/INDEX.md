@@ -88,6 +88,7 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 | `archive/fade_puts.py` | hype-fade with 6-month puts at model prices (stage 1); FAIL (puts lose even priced at the stock's own volatility; break-even multiple 0.78) |
 | `archive/play_orb_tick.py` | the opening breakout, long+short, re-judged on tick data (4,424 trade-by-trade minutes in `data/play_orb/ticks`); FAIL (78% of doubtful entries survive, but measured stop-order slippage is 3-11 bp in and 2-8 bp out against 7 bp of profit) |
 | `archive/pivot_screen.py` | classic pivot points (P, S1/S2, R1/R2) on 20 assets in 7 classes, daily + weekly levels, plus the textbook S1 -> P trade on minute bars; FAIL (S1 bounce -1.0 bp before costs on 20,325 trades) |
+| `archive/pivot2.py` | two pivot follow-ups: `weekly` = the weekly R1 break on unseen data (same funds before 2012-07; 40 other funds since), FAIL on both (0.71 but below holding; 0.21); `wall` = buy where the option-implied range floor and pivot S1 agree, FAIL (-7.4 bp before costs, worse than either level alone) |
 
 ## FX (closed 2026-11-15, 0 of 14 pass)
 

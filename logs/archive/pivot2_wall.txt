@@ -1,0 +1,10 @@
+  row              | early ann   shp | recent ann  shp |  whole ann  shp worst | corr  blend  badM | trades  bp before costs (t)  win  Sharpe at 2x costs
+  WALL_PIVOT judged|  -10.8% -1.16 |   -3.5% -0.28 |   -8.3% -0.81   -72% | +0.12  0.65  -2.1% |   1179    -7.4 (-1.1)   50%   -1.07
+  ctl RANDOM       |   -4.2% -0.43 |   -7.8% -0.64 |   -5.5% -0.51   -64% | +0.08  0.34  -1.4% |   1169    -0.7 (-0.1)   50%   -0.81
+  info floor alone |   -7.3% -0.72 |   -8.6% -0.84 |   -7.8% -0.76   -73% | +0.30  0.41  -3.1% |   9401    +1.9 (+0.9)   51%   -1.35
+  info top: short  |   +1.6%  0.24 |   -6.5% -0.47 |   -1.4% -0.09   -41% | -0.09  1.15  +0.8% |   1228    +3.1 (+0.6)   52%   -0.39
+  info top: break  |   -6.0% -0.70 |   -5.2% -0.37 |   -5.7% -0.54   -65% | +0.11  0.36  -1.5% |   1228    -3.1 (-0.6)   48%   -0.85
+  by class, bp before costs (t): US_INDEX -17.2 (-1.9), INTL -22.9 (-1.5), STOCKS -7.2 (-1.0), METALS -39.0 (-2.5), OIL -23.6 (-1.3), BONDS -12.8 (-1.2), CRYPTO +30.9 (+1.2)
+
+  pass = WALL_PIVOT: >= 100 trades AND Sharpe >= 0.5 (2012-07 -> 2021-10) AND >= 0.7 (2021-11 -> end) AND blend with CHIMERA > 1.42 AND Sharpe > 0 at double costs
+  VERDICT: WALL_PIVOT FAIL -> closed | control RANDOM fails (good)

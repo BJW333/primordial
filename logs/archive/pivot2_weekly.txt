@@ -1,0 +1,6 @@
+
+  ===== OLD (same funds, before 2012-07): 18 assets, 1993-02-08 -> 2012-06-29, 5,005 trades, +29.4 bp before costs (t +4.3), win 55%
+  WEEKLY_BREAK: Sharpe 0.71 (+6.9% a year at 10% vol, worst -21%) | at double costs +0.61 | HOLD the same book 1.02 | RANDOM books: median 0.30, 95th pct 0.57, beaten 100%
+  by year, % at 10% vol: 1993 -11, 1994 -9, 1995 +18, 1996 +18, 1997 -2, 1998 +37, 1999 +18, 2000 -2, 2001 -9, 2002 -6, 2003 +20, 2004 +7, 2005 +11, 2006 +16, 2007 +14, 2008 -3, 2009 +8, 2010 +6, 2011 +14, 2012 -1
+  by class, bp before costs: BONDS +7, INTL +25, METALS +40, OIL +12, STOCKS +55, US_INDEX +2
+  OLD (same funds, before 2012-07): FAIL

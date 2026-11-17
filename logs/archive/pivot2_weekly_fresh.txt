@@ -1,0 +1,8 @@
+
+  ===== FRESH (40 other funds, 2012-07 on): 40 assets, 2012-02-08 -> 2026-11-13, 13,732 trades, +9.1 bp before costs (t +3.3), win 55%
+  WEEKLY_BREAK: Sharpe 0.21 (+1.6% a year at 10% vol, worst -30%) | at double costs -0.32 | HOLD the same book 0.74 | RANDOM books: median -0.03, 95th pct 0.23, beaten 92%
+  2012-07 -> 2021-10 Sharpe 0.21 (need 0.5) | 2021-11 -> end 0.26 (need 0.7) | blend with CHIMERA 1.27 (need > 1.42), corr +0.22, -0.5% in its bad months
+  by year, % at 10% vol: 2012 +4, 2013 -1, 2014 -6, 2015 -9, 2016 -7, 2017 +5, 2018 +4, 2019 +16, 2020 +5, 2021 +1, 2022 +2, 2023 +14, 2024 +17, 2025 -9, 2026 -6
+  by class, bp before costs: BOND +8, COMMOD +5, COUNTRY +4, FX -1, PROPERTY +16, SECTOR +15, STOCK +19
+  FRESH (40 other funds, 2012-07 on): FAIL
+  (FRESH ground run on its own: the two grounds together exceed the 3-minute shell limit; same code, 165 s)
