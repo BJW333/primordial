@@ -83,48 +83,64 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 550 signals judged the same way
+## Signal scorecard (2026-11-16 / 17): 600 signals judged the same way
 `docs/SIGNAL_CATALOG.md` lists every signal and its verdict; `docs/SIGNAL_IDEAS.md` has the ideas, sources
-and results by batch. 573 ideas; 550 were testable on free data and were judged by `scripts/signal_bench.py`
+and results by batch. 623 ideas; 600 were testable on free data and were judged by `scripts/signal_bench.py`
 (22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100), `signal_bench5.py` (50),
-`signal_bench6.py` (150), `signal_bench7.py` (100, intraday) and `signal_bench8.py` (50). 101 passed the
-rule; none is a strategy yet. They are four findings seen many ways, plus one thin fifth (batches 5-8
-added 84 passes and no finding):
-- Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 50 relatives). In US
-  index funds, sector funds, the largest single stocks, and foreign stock funds. Cleanest form: the weak
-  close. About two-thirds of it is left when bought at the next open, except in foreign funds, where it is
-  mostly the overnight gap and needs an order at the close. It belongs to the market's fall: a sector,
-  stock or coin that falls while its market rises does not bounce. It is paid for fear (batch 8): after a
-  weak close the next day made +0.34% under the 200-day average against +0.11% above it, +0.27% in rough
-  months against +0.12% in calm ones, +0.30% when the VIX jumped against +0.04% when it did not rise,
-  +0.27% in the last 4 days of a month against +0.02% in the first 4. It is stock exposure on weak days,
-  so it moves with CHIMERA.
-- Bond funds rise into month-end (#3, #55, #102, #621). Small, tradable in size, weak over the last year.
-  Month-ends after stocks beat bonds pay twice as much (+0.43% against +0.20%), but trading only those
-  lowers the yearly total.
+`signal_bench6.py` (150), `signal_bench7.py` (100, intraday), `signal_bench8.py` (50) and
+`signal_bench9.py` (50, structural). 119 passed the rule; none is a strategy yet. They are four findings
+seen many ways, a thin fifth (the coin crash bounce) and a mixed sixth (the stock side of month-end):
+- Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 55 relatives). In US
+  index funds, sector funds, industry funds, the largest single stocks, and foreign stock funds. Cleanest
+  form: the weak close. About two-thirds of it is left when bought at the next open, except in foreign
+  funds, where it is mostly the overnight gap and needs an order at the close. It belongs to the market's
+  fall: a sector, stock or coin that falls while its market rises does not bounce. It is paid for fear
+  (batch 8): after a weak close the next day made +0.34% under the 200-day average against +0.11% above
+  it, +0.27% in rough months against +0.12% in calm ones, +0.30% when the VIX jumped against +0.04% when it
+  did not rise, +0.27% in the last 4 days of a month against +0.02% in the first 4. It is small after a
+  weak Friday (+0.03%), after a first weak close (+0.06%) and in option-expiry week (+0.05%; batch 9:
+  leads, not rules). It is not collected in a short-volatility fund or in junk bonds. It is stock exposure
+  on weak days, so it moves with CHIMERA.
+- Scheduled and forced flows in bonds (batch 9 widened this):
+  - Bond funds rise into month-end: TLT, IEF, AGG, LQD, HYG, EMB, TIP, MUB each made +0.13% to +0.34% over
+    the last 4 days of an average month (#3, #55, #102, #621, #658, #659). Treasuries and corporate bonds
+    lost over the last 13 month-ends. Month-ends after stocks beat bonds pay twice as much, but trading
+    only those lowers the yearly total. The give-back in the first 3 days (#664) is gone since 2018.
+  - Bonds rise the day after stocks outrun them over 5 days (#667): TLT +0.12% against +0.01%, in every
+    third, not a month-end effect; +2.9% a year, worst drop 9%. Rebalancing on a threshold.
+  - Bonds fall into auctions (#671): TLT -0.18% over the 3 days ending on a 10- or 30-year auction, in
+    every third. An avoid rule. The rebound after auctions is gone since 2020.
+- The stock side of month-end (#665, #666, #687; batch 9; mixed): the S&P fund made +1.02% over the last
+  4 days of months in which stocks trailed bonds, -0.05% when they led; 21 of 25 years. Half of it is the
+  weak-close bounce, and the same rule mid-month shows half the gap, so it is partly a plain bounce after
+  a bad month. Stock exposure after falls.
 - "Avoid the coins speculators are in": new listings, young coins, high funding, heavy futures trading
   (#67, #137, #140, #297). Long-only, deep drops.
 - Holding coins only in an uptrend (#342, #407, #427 and relatives): about the same return as holding
   with roughly half the worst drop, whatever trend rule is used, on two coins or eight. Rests on two or
-  three bear markets sat out.
-- The last two stack (#622, #623, batch 8): the quiet-coin picks held only while Bitcoin is above its
-  50-day average made about the same return (+72% and +88% a year) with the worst drop cut from -87% and
-  -69% to -52% and -40%. The whole gain is the 2022 bear market; the gate costs return in strong years.
+  three bear markets sat out. The pay is in the steepest part of the uptrend (#695: more than 30% above
+  the 50-day average, +1.15% a day against +0.14%), nearly all of it 2021.
+- The last two stack (#622, #623, #688): quiet-coin picks held only while Bitcoin is above its 50-day
+  average keep or raise the return with a smaller worst drop. CORRECTED in batch 9: the -52% and -40% worst
+  drops reported in batch 8 came with the gate read on Mondays; read every day they are about -59% and
+  -48% (ungated -87% and -69%). The gain is the 2022 bear market; the gate costs return in strong years.
 Also passed, not usable or nothing extra: the overnight pattern (#1, #69), crypto carry and late-evening
 hours (#65, #39), two size dials (#112 unverified, #334 harmful on CHIMERA), three direction models that
 only re-learned the dip bounce, a coin dip rule that is mostly 2021, four self-checking rules that score
 below the plain rule they check (#601, #607, #608, #609), a sector pick that does no better than the index
-fund (#646).
+fund (#646), the bond give-back that has faded (#664).
 Passed the rule but did not hold up: industry seasonality, small caps in January, Bitcoin liquidation
 bounce, last week's losers, the overbought exit, the inside day.
 Tallies: trend rules outside coins 0 of 39; bar patterns 0 real of 50; size dials 2 of 34; macro and
 cross-market lead-lag 0 of about 17; sky, weather and calendar lore 0 of 8; fear gauges 0 of 12; company
 events from filings 0 of 9; new data and cross-market rules in batch 8 (implied correlation,
-dispersion, yield-curve hump, 9-day fear, Bitcoin order book, VIX with stocks, coins against stocks) 0 of 11; prunings of CHIMERA's picks 0 of 2. Batch 4's fake-price run kept one
-signal of 100 from noise: expect about one false pass per large batch.
-- Thin fifth: large coins bounce in the 6 hours after a 6% fall in 6 hours (#596; relatives #625, #648).
-  Most of it in 2021, twice as large in an uptrend as in a downtrend, and it needs fills in a falling
-  market.
+dispersion, yield-curve hump, 9-day fear, Bitcoin order book, VIX with stocks, coins against stocks) 0 of 11;
+prunings of CHIMERA's picks 0 of 2; night-only holding 0 of 7 (the night earns more than the day in US
+funds, gold and bonds, but two trades a day cost 5% a year). Batch 4's fake-price run kept one signal of
+100 from noise: expect about one false pass per large batch.
+- Thin: large coins bounce in the 6 hours after a 6% fall in 6 hours (#596; relatives #625, #648, #689,
+  #690). Most of it in 2021, twice as large in an uptrend, and it does not need Bitcoin to have fallen too
+  (the opposite of stocks). It needs fills in a falling market.
 Intraday (batch 7, 30-minute bars of index funds and hourly bars of coins, for a strategy trading about
 10 times a week): the dip bounce is earned about 40% the night after a weak close and about half in the
 next session from 10:30 on, none in the first hour. Late-day weakness is bought back overnight (#541,
@@ -135,9 +151,13 @@ fast coin trends.
 Self-checks (batch 8): trading a rule only where it paid over the past year does not improve a working
 rule and does not rescue a failing one. Its one use: it would have kept the three-down-days rule switched
 off through 1960-1992, when that rule lost.
-Every family tried is mapped. More signals would add passes, not findings; the next step is
-pre-registered strategy tests: the dip bounce with closing- and opening-auction orders on QuantConnect,
-and the quiet coins with the trend gate on a second exchange's data.
+What survives has a mechanical reason: a forced or scheduled flow, or a premium for holding what others
+are afraid to. Bar patterns and trend rules outside coins,
+which have no such reason: 0 real of 89. The next step is pre-registered
+strategy tests, not more signals: the dip bounce with closing- and opening-auction orders on QuantConnect;
+one "bond flows" test (month-end across bond funds, the day after stocks outrun bonds, stepping aside
+into auctions); the quiet coins with the trend gate on a second exchange's data, the reading day fixed in
+advance.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.

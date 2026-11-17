@@ -1003,6 +1003,42 @@ Sources for batch 8 (looked up):
 - Dividend month premium (the ex-day idea that could not be tested): https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660
 - Named without a link: Cochrane and Piazzesi 2005; Cheng and Madhavan 2009.
 
+## RESULTS, batch 9 (run 2026-11-17, `scripts/signal_bench9.py`, log `logs/signal_bench9.txt`)
+All 50 judged (rules frozen in commit 607dafd; fake-price run kept nothing; no signal uses later data).
+600 signals have now been judged; 119 passed the rule. Eighteen in this batch; three things are new.
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 667 | TLT the day after stocks outran bonds over 5 days by a top-tenth margin | KEEP, NEW: +0.12% that day against +0.01%; every third; not a month-end effect; +2.9% a year, worst drop -9% | Small |
+| 671 | TLT always, but out on the 3 days ending on a 10- or 30-year auction | KEEP, NEW: TLT made -0.18% over those 3 days (486 auctions); every third | An avoid rule; the rebound after auctions is gone since 2020 |
+| 665 | S&P fund on the last 4 days of a month in which stocks trailed bonds | KEEP, NEW (mixed): +1.02% over the 4 days against -0.05% when stocks led; 21 of 25 years; +4.6% a year, worst drop -10% | Half of it is the weak-close bounce; the same rule mid-month shows half the gap; it is stocks having fallen, not bonds |
+| 666, 687 | Out of the S&P fund on those 4 days when stocks led; in on the first 3 days after | KEEP: first 3 days +0.43% against +0.12% | The mirror and the rebound of #665 |
+| 668 | Out of the S&P fund the day after stocks outran bonds | KEEP: -0.04% that day against +0.06% | Weak since 2010 |
+| 658, 659 | Month-end (last 4 days): IEF and AGG; HYG and EMB | KEEP: +0.19% to +0.29% a month in each | Finding B again, wider; EMB fading; Treasuries lost over the last 13 month-ends |
+| 664 | TLT always, but out on the first 3 days of a month | KEEP: first 3 days -0.21% a month | Gone: 0.00% since 2018 |
+| 677 | Weak close on 12 industry funds | KEEP: +0.19% next day against +0.01% | The same bounce as the S&P fund (+0.18%), not a better one |
+| 679, 680, 683, 685 | Weak close on a Monday; Tuesday to Thursday; in a cluster; the week after option expiry | KEEP | Slices of the known bounce |
+| 678, 682, 684 | Weak close on a Friday; a lone weak close; in option-expiry week | No: +0.03%, +0.06%, +0.05% next day | Where the bounce is small; only the expiry-week gap is clearly more than chance |
+| 695 | 8 coins while more than 30% above the 50-day average | KEEP: +1.15% next day against +0.14% | 2021 is nearly all of it; buys blow-offs |
+| 688 | Old coins (#137) with the trend gate | KEEP: +29% a year against +6% without the gate | Worst drop still -63% |
+| 689, 690 | Coin crash bounce when Bitcoin crashed too; when the coin fell alone | KEEP: +0.82%, +0.83% a trade | The crash bounce again; it does not need the market to fall |
+| 655, 656, 697 | Night only, sectors; night only, gold and silver; both quiet measures gated | Beat luck, failed a leg | Costs; a negative second half |
+| 651-654, 657 | Night only: foreign, Asian, European, US index, bond funds | No | Two trades a day cost 5% a year |
+| 686 | Bitcoin fell over the weekend -> index funds' Monday session | No (p 0.0575): +0.16% against +0.05% | Close; 107 Mondays |
+| the other 21 | | No | |
+
+What batch 9 says:
+- Flows with a reason keep working: month-end buying is in every bond fund tested; bonds rise the day
+  after stocks outrun them; bonds fall into auctions; stocks are strong into month-end after a bad month.
+- The night earns more than the day in US funds, gold and bonds, but not by enough to pay for two trades a
+  day. Foreign funds do not earn more at night.
+- The fear premium is not collected in a short-volatility fund or in junk bonds. It is in industry funds,
+  as large as in the index and no larger.
+- In coins the crash bounce does not need Bitcoin to have crashed, and the pay in an uptrend is in its
+  steepest part.
+- CORRECTION to batch 8: the gated coin picks' worst drop (-52% and -40%) was helped by reading the gate on
+  Mondays. Read every day it is about -59% and -48%.
+
 ## BATCH 9 (added 2026-11-17): 50 price and structural patterns (651-700)
 Blake, 13:08 ET: "do some research and come up with 50 more price or structural pattern ideas that have a
 high probability of working; be very creative, come up with new ideas, and test them".

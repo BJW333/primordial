@@ -1,0 +1,175 @@
+
+  SIGNAL BENCH, BATCH 9 -- real data: 50 signals judged
+
+  NIGHT AGAINST DAY
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  655 night only, 9 US sector funds                1999-01-04 2026-11-13  +0.08    +0.47    -0.43   -0.48      +0.56  0.0005  beats luck, fails halves/costs
+  656 night only, gold and silver                  2006-05-01 2026-11-13  +0.31    +0.17    +0.47   -0.12      +0.49  0.0005  beats luck, fails costs
+  657 night only, 5 bond funds                     2007-05-01 2026-11-13  -0.85    -0.42    -1.27   -2.36      -0.19  0.0030  beats luck, fails halves/costs/own return
+  654 night only, 4 US index funds                 2000-06-01 2026-11-13  -0.08    -0.05    -0.12   -0.58      +0.39  0.0155  beats luck, fails halves/costs/own return
+  653 night only, 4 European and American funds    2004-11-01 2026-11-13  -0.30    -0.20    -0.42   -0.74      +0.11  0.2454  no
+  651 night only, 11 foreign stock funds           2004-11-01 2026-11-13  -0.43    -0.30    -0.61   -0.90      +0.04  0.4058  no
+  652 night only, 5 Asian funds                    2004-11-01 2026-11-13  -0.50    -0.35    -0.69   -0.95      +0.01  0.5742  no
+
+  FORCED AND SCHEDULED FLOWS
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  658 month-end, Treasury and aggregate bond funds 2003-10-01 2026-10-30  +0.77    +0.71    +0.83   +0.66      +0.98  0.0005  KEEP
+  665 stocks into month-end when they lagged       2002-08-22 2026-11-13  +0.62    +0.78    +0.44   +0.61      +0.73  0.0005  KEEP
+  666 stocks into month-end when they led: out     2002-08-22 2026-11-13  +0.35    +0.43    +0.27   +0.32      +0.68  0.0005  KEEP
+  671 before the auction: out                      2002-07-31 2026-11-13  +0.52    +0.27    +0.75   +0.48      +0.50  0.0010  KEEP
+  664 bond give-back                               2002-08-01 2026-10-30  +0.55    +1.13    +0.04   +0.51      +0.52  0.0015  KEEP
+  667 threshold rebalancing, bonds                 2003-08-06 2026-11-13  +0.55    +0.44    +0.68   +0.50      +0.61  0.0035  KEEP
+  659 month-end, junk and emerging-market bonds    2008-01-02 2026-10-30  +0.58    +0.80    +0.29   +0.51      +0.78  0.0040  KEEP
+  687 stocks after pensions sold                   2002-08-28 2026-11-13  +0.45    +0.51    +0.39   +0.42      +0.68  0.0230  KEEP
+  668 threshold rebalancing, stocks: out           2003-08-06 2026-11-13  +0.34    +0.38    +0.31   +0.30      +0.76  0.0280  KEEP
+  669 dash for cash: out                           1993-03-01 2026-10-30  +0.25    +0.24    +0.27   +0.22      +0.68  0.0390  no
+  661 bond month-end in refunding months           2002-08-22 2026-11-13  +0.56    +0.40    +0.72   +0.54      +0.62  0.0500  no
+  670 after the auction                            2002-07-31 2026-11-13  +0.19    +0.58    -0.16   +0.16      +0.31  0.1309  no
+  660 municipal coupons                            2007-10-01 2026-10-30  +0.04    -0.27    +0.40   -0.11      +0.30  0.2599  no
+  663 bond quarter-end                             2002-08-22 2026-11-13  +0.21    +0.45    -0.01   +0.19      +0.29  0.7396  no
+  672 volatility falling fast                      2000-07-12 2026-11-13  -0.21    -0.45    +0.06   -0.24      +0.10  0.8516  no
+  673 commodity index roll: out                    2006-03-01 2026-10-30  -0.31    -0.11    -0.53   -0.34      +0.06  0.8881  no
+  662 bond month-end in the other months           2002-08-22 2026-11-13  +0.27    +0.38    +0.15   +0.23      +0.36  0.9515  no
+
+  THE FEAR PREMIUM IN NEW PLACES
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  677 weak close, 12 industry funds                2006-07-03 2026-11-13  +0.86    +0.79    +0.98   +0.76      +0.96  0.0005  KEEP
+  683 weak closes in a cluster                     2000-06-06 2026-11-13  +0.63    +0.78    +0.44   +0.59      +0.70  0.0005  KEEP
+  685 weak close the week after expiry             2000-06-01 2026-11-13  +0.54    +0.63    +0.44   +0.50      +0.64  0.0005  KEEP
+  679 weak close on a Monday                       2000-06-01 2026-11-13  +0.67    +0.82    +0.47   +0.63      +0.73  0.0010  KEEP
+  680 weak close, Tuesday to Thursday              2000-06-01 2026-11-13  +0.51    +0.69    +0.29   +0.43      +0.63  0.0015  KEEP
+  686 Bitcoin fell over the weekend                2017-08-21 2026-10-30  +0.43    +0.33    +0.57   +0.37      +0.45  0.0575  no
+  682 lone weak close                              2000-06-13 2026-11-13  +0.04    -0.07    +0.14   -0.03      +0.17  0.3163  no
+  700 the day everything was sold                  2002-08-01 2026-11-13  +0.01    -0.04    +0.05   -0.08      +0.09  0.3163  no
+  674 short-volatility fund after a weak close     2011-10-05 2026-11-13  -0.04    -0.25    +0.44   -0.17      +0.12  0.3188  no
+  676 junk bonds after a weak stock close          2008-01-02 2026-11-13  -0.09    -0.42    +0.47   -0.25      +0.09  0.3538  no
+  681 weak close around a Fed decision             2003-01-23 2026-11-13  +0.03    +0.22    -0.17   +0.01      +0.09  0.3983  no
+  684 weak close in option-expiry week             2000-06-01 2026-11-13  -0.03    +0.09    -0.23   -0.07      +0.08  0.4573  no
+  678 weak close on a Friday                       2000-06-01 2026-11-13  -0.08    -0.08    -0.07   -0.13      +0.03  0.5322  no
+  675 short-volatility fund after a VIX jump       2011-10-05 2026-11-13  -0.22    -0.39    +0.11   -0.29      -0.11  0.6537  no
+
+  COIN STRUCTURE
+    # signal                                       from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  695 uptrend, stretched                           2020-09-30 2026-10-31  +1.20    +1.54    +0.73   +1.17      +1.40  0.0005  KEEP
+  697 both quiet measures with the trend gate      2021-01-11 2026-10-25  +1.01    +1.77    -0.11   +0.96      +1.38  0.0005  beats luck, fails halves
+  690 crash bounce, the coin fell alone            2020-10-12 2026-10-25  +0.78    +0.78    +0.95   +0.57      +0.84  0.0010  KEEP
+  688 old coins with the trend gate                2021-03-01 2026-10-30  +1.01    +1.19    +0.80   +0.99      +0.77  0.0035  KEEP
+  689 crash bounce, Bitcoin crashed too            2020-10-12 2026-10-25  +0.70    +0.80    +0.63   +0.51      +0.76  0.0035  KEEP
+  693 the stronger of Bitcoin and Ether            2017-10-07 2026-10-31  +0.51    +0.63    +0.36   +0.46      +0.93  0.0375  no
+  692 uptrend, crowded                             2021-01-06 2026-10-31  +0.51    +0.35    +0.74   +0.48      +0.77  0.0745  no
+  696 funding falling                              2021-01-04 2026-10-25  +0.23    +0.41    -0.05   +0.05      +0.82  0.1324  no
+  691 uptrend, uncrowded                           2021-01-06 2026-10-31  +0.38    +0.31    +0.48   +0.33      +0.64  0.1374  no
+  694 uptrend, not stretched                       2020-09-30 2026-10-31  +0.19    +0.17    +0.24   +0.08      +0.95  0.2389  no
+  698 Bitcoin near its high                        2020-09-01 2026-10-31  +0.56    +0.56    +0.59   +0.54      +1.25  0.2554  no
+  699 rising floor                                 2020-09-01 2026-10-31  -0.20    -0.35    -0.00   -0.29      +0.73  0.5692  no
+
+      #651 night % a year before costs: 5.8; day % a year: 4.9
+      #652 night % a year before costs: 5.2; day % a year: 6.2
+      #653 night % a year before costs: 6.8; day % a year: 3.5
+      #654 night % a year before costs: 9.6; day % a year: 1.1
+      #655 night % a year before costs: 11.2; day % a year: -0.4
+      #656 night % a year before costs: 13.9; day % a year: -3.4
+      #657 night % a year before costs: 4.2; day % a year: -0.3
+      #661 months chosen: 97 of 291; % per window, chosen / other months: +0.56 / +0.23
+      #662 months chosen: 194 of 291; % per window, chosen / other months: +0.23 / +0.56
+      #663 months chosen: 97 of 291; % per window, chosen / other months: +0.26 / +0.38
+      #665 months chosen: 111 of 291; % per window, chosen / other months: +1.02 / -0.05
+      #666 months chosen: 180 of 291; % per window, chosen / other months: -0.05 / +1.02
+      #672 share of days in: 0.17; next-period % on its days / other days: +0.018 / +0.046
+      #676 share of days in: 0.18; next-period % on its days / other days: +0.027 / +0.020
+      #677 share of days in: 0.22; next-period % on its days / other days: +0.192 / +0.011
+      #678 share of days in: 0.04; next-period % on its days / other days: +0.032 / +0.043
+      #679 share of days in: 0.04; next-period % on its days / other days: +0.409 / +0.029
+      #680 share of days in: 0.12; next-period % on its days / other days: +0.170 / +0.024
+      #681 share of days in: 0.01; next-period % on its days / other days: +0.094 / +0.053
+      #682 share of days in: 0.02; next-period % on its days / other days: +0.074 / +0.041
+      #683 share of days in: 0.06; next-period % on its days / other days: +0.285 / +0.027
+      #684 share of days in: 0.05; next-period % on its days / other days: +0.047 / +0.042
+      #685 share of days in: 0.05; next-period % on its days / other days: +0.258 / +0.032
+      #686 share of days in: 0.05; next-period % on its days / other days: +0.161 / +0.003
+      #687 months chosen: 180 of 290; % per window, chosen / other months: +0.43 / +0.12
+      #688 weeks in: 172; weeks: 336
+      #689 trades a week, each: 0.47; trades a week, group: 3.7; share of time in: 0.023; net return per trade, %: 0.82
+      #690 trades a week, each: 0.34; trades a week, group: 2.7; share of time in: 0.015; net return per trade, %: 0.828
+      #691 share of days in: 0.2; next-period % on its days / other days: +0.221 / +0.067
+      #692 share of days in: 0.32; next-period % on its days / other days: +0.224 / +0.038
+      #693 share of days in: 0.32; next-period % on its days / other days: +0.259 / +0.105
+      #694 share of days in: 0.41; next-period % on its days / other days: +0.224 / +0.218
+      #695 share of days in: 0.08; next-period % on its days / other days: +1.146 / +0.139
+      #697 weeks in: 154; weeks: 302
+      #698 share of days in: 0.56; next-period % on its days / other days: +0.075 / +0.320
+      #699 share of days in: 0.59; next-period % on its days / other days: +0.244 / +0.191
+
+  score = Sharpe of (signal - the same things at the signal's average size). luck p = share of 2000 broken versions scoring at least as well.
+  KEEP = passes a 10% false-discovery cut across all 600 signals judged in batches 1-9, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active periods.
+  VERDICT, BATCH 9: KEEP #658, #659, #664, #665, #666, #667, #668, #671, #677, #679, #680, #683, #685, #687, #688, #689, #690, #695
+
+  NOTES ON THE KEEPS (written after the verdict; descriptions, not new verdicts)
+  NIGHT AGAINST DAY (none kept: the night earns more nearly everywhere, but two trades a day cost about 5% a year at 1 bp a side)
+    #651 11 foreign stock funds               night  +5.8% a year, day  +4.9%;  first half  +6.8 /  +3.7, second half  +4.8 /  +6.0
+    #652 5 Asian funds                        night  +5.2% a year, day  +6.2%;  first half  +6.3 /  +4.8, second half  +4.0 /  +7.5
+    #653 4 European and American funds        night  +6.8% a year, day  +3.5%;  first half  +7.5 /  +2.5, second half  +6.2 /  +4.5
+    #654 4 US index funds                     night  +9.6% a year, day  +1.1%;  first half  +7.8 /  -1.1, second half +11.3 /  +3.3
+    #655 9 US sector funds                    night +11.2% a year, day  -0.4%;  first half +13.6 /  -6.0, second half  +8.7 /  +5.2
+    #656 gold and silver                      night +13.9% a year, day  -3.4%;  first half +11.6 /  -2.7, second half +16.2 /  -4.1
+    #657 5 bond funds                         night  +4.2% a year, day  -0.3%;  first half  +6.5 /  -0.8, second half  +1.8 /  +0.3
+    Read: the prediction for foreign funds was wrong: Asian funds earn as much in New York hours as at night. The night does earn more than the day in US index and sector funds, gold and silver and bond funds, but against holding half the fund all the time the gain is smaller than 5% a year of costs in all but gold and silver, and that one turns negative at double costs. In sector funds the gap has narrowed from 20 points a year (1999-2012) to 3.5 (2013-2026).
+  THE STOCK SIDE OF MONTH-END REBALANCING (#665, #666, #687)
+    S&P fund, last 4 trading days of the month, 2002-2026. Months when stocks had trailed bonds: 111, average +1.02%, 70% positive. Months when stocks had led: 180, average -0.05%, 52% positive.
+        by third, trailed: 2002-2008 +1.42% / 2009-2017 +0.88% / 2017-2026 +0.76%;  led: 2002-2011 -0.21% / 2011-2019 -0.05% / 2019-2026 +0.10%
+        last 36 months: trailed +0.44% in 13 months, led +0.04% in 23
+        the trailing months split by the stock market's own month: stocks down 75 months, +1.47%; stocks up but less than bonds 36 months, +0.08%
+        how much is the dip bounce? In trailing months the 4 days held 96 days that followed a weak close (22% of them; led months 18%). Per window: +0.54% came on days after a weak close, +0.48% on the other days.
+    PLACEBO (the same rule moved 10 trading days earlier: a 4-day window mid-month, trigger read the day before it): stocks had trailed +0.62% in 114 months, had led +0.14% in 176. If this gap were as large as at month-end, the effect would be a plain reversal, not a month-end flow.
+    #665 as a rule: in the market 7% of days, +4.6% a year, Sharpe 0.73, worst drop -10%, positive in 21 of 25 years it traded
+    #687 the first 3 days of the next month: after stocks had led +0.43% (66% positive), after they had trailed +0.12%. Whole turn (last 4 + first 3 days): led +0.38%, trailed +1.16%
+  BOND FUNDS INTO MONTH-END (#658, #659) AND THE GIVE-BACK (#664)
+    TLT: last 4 days +0.34% a month (60% positive; +4.1% a year; last 13 month-ends -8.1% in all); first 3 days -0.21% (-2.6% a year); by third, last 4: 2002-2010 +0.38% / 2010-2018 +0.39% / 2018-2026 +0.25%; first 3: 2002-2010 -0.32% / 2010-2018 -0.32% / 2018-2026 +0.00%
+    IEF: last 4 days +0.23% a month (61% positive; +2.7% a year; last 13 month-ends -0.9% in all); first 3 days -0.06% (-0.7% a year); by third, last 4: 2002-2010 +0.25% / 2010-2018 +0.20% / 2018-2026 +0.24%; first 3: 2002-2010 -0.09% / 2010-2018 -0.10% / 2018-2026 +0.01%
+    AGG: last 4 days +0.19% a month (67% positive; +2.2% a year; last 13 month-ends -1.2% in all); first 3 days -0.00% (-0.0% a year); by third, last 4: 2003-2011 +0.20% / 2011-2019 +0.19% / 2019-2026 +0.16%; first 3: 2003-2011 -0.04% / 2011-2019 -0.03% / 2019-2026 +0.06%
+    LQD: last 4 days +0.23% a month (65% positive; +2.7% a year; last 13 month-ends -2.8% in all); first 3 days +0.00% (+0.0% a year); by third, last 4: 2002-2010 +0.25% / 2010-2018 +0.27% / 2018-2026 +0.17%; first 3: 2002-2010 -0.01% / 2010-2018 -0.08% / 2018-2026 +0.10%
+    HYG: last 4 days +0.24% a month (60% positive; +2.9% a year; last 13 month-ends +0.2% in all); first 3 days +0.14% (+1.7% a year); by third, last 4: 2007-2013 +0.35% / 2013-2020 +0.23% / 2020-2026 +0.15%; first 3: 2007-2013 +0.18% / 2013-2020 +0.03% / 2020-2026 +0.21%
+    EMB: last 4 days +0.29% a month (61% positive; +3.5% a year; last 13 month-ends -1.8% in all); first 3 days +0.19% (+2.3% a year); by third, last 4: 2008-2014 +0.63% / 2014-2020 +0.17% / 2020-2026 +0.06%; first 3: 2008-2014 +0.27% / 2014-2020 +0.14% / 2020-2026 +0.16%
+    TIP: last 4 days +0.22% a month (67% positive; +2.7% a year; last 13 month-ends +0.6% in all); first 3 days -0.01% (-0.1% a year); by third, last 4: 2004-2011 +0.28% / 2011-2019 +0.23% / 2019-2026 +0.16%; first 3: 2004-2011 -0.00% / 2011-2019 -0.06% / 2019-2026 +0.04%
+    MUB: last 4 days +0.13% a month (66% positive; +1.5% a year; last 13 month-ends +1.1% in all); first 3 days +0.06% (+0.7% a year); by third, last 4: 2007-2014 +0.13% / 2014-2020 +0.13% / 2020-2026 +0.12%; first 3: 2007-2014 +0.07% / 2014-2020 -0.02% / 2020-2026 +0.14%
+  REBALANCING ON A THRESHOLD (#667, #668)
+    the day after stocks outran bonds over 5 days by a top-tenth margin (10% of days): TLT +0.12% against +0.01% on other days; S&P fund -0.04% against +0.06%. Leaving out month-end days: TLT +0.14% against -0.02%
+        TLT on those days by third: 2003-2010 +0.10% / 2010-2019 +0.20% / 2019-2026 +0.07%;  S&P fund: 2003-2010 -0.14% / 2010-2019 +0.02% / 2019-2026 -0.01%
+        which half drives it? TLT the day after stocks had a top-tenth 5 days: +0.06%; after bonds had a bottom-tenth 5 days: +0.08%; both: +0.13% (103 days)
+    #667 as a rule: +2.9% a year, Sharpe 0.61, worst drop -9%
+  THE TREASURY AUCTION CYCLE (#671 kept, #670 not)
+    TLT over the 3 days ending on auction day: -0.18% (486 auctions; an average 3 days makes +0.05%); 10-year -0.22%, 30-year -0.12%; by third: 2002-2013 -0.14% / 2013-2020 -0.09% / 2020-2026 -0.30%
+    TLT over the 5 days after: +0.14% (an average 5 days makes +0.09%); by third: 2002-2013 +0.49% / 2013-2020 +0.16% / 2020-2026 -0.24%
+  THE WEAK CLOSE, SLICED (index funds, 2000-2026; next-day return after a weak close)
+    all weak closes: +0.18% (2137 dates)
+    by weekday of the weak close: Mon +0.41%; Tue +0.21%; Wed +0.19%; Thu +0.10%; Fri +0.03%
+        Friday against the rest: -0.13% a trade, chance p 0.122. After a weak Friday the weekend gap is +0.08% and Monday's session -0.05% (other weak closes: night +0.08%, session +0.14%)
+    by other weak closes in the prior 5 days: none +0.06% (1622 fund-days); one +0.21% (2151 fund-days); two or more +0.28% (1484 fund-days)
+        two or more against fewer: +0.12% a trade, chance p 0.148
+    by week: option-expiry week +0.05%; the week after +0.26%; other weeks +0.21%
+        expiry week against the rest: -0.19%, chance p 0.015; the week after against the rest: +0.05%, chance p 0.527
+    Read: the bounce is small after a weak Friday, after a first weak close and in option-expiry week. Only the expiry-week gap is unlikely to be chance on its own (p 0.015; with three cuts tried, about a 1-in-20 chance that one of them looks this good by luck). The Friday and the cluster gaps could be chance (p 0.12, 0.15). Leads, not rules.
+  WEAK CLOSE ON 12 INDUSTRY FUNDS (#677)
+    next day after a weak close, by fund: SMH +0.36, GDX +0.30, KRE +0.27, XRT +0.26, KBE +0.21, XBI +0.21, IBB +0.18, XME +0.17, IYT +0.13, XOP +0.10, XHB +0.09, ITB +0.05
+    all 12: +0.19% close to close; +0.18% from the next open to the open after; other days +0.01%. When the S&P fund also closed weak: +0.31%; when it did not: +0.08%. The S&P fund itself the day after its own weak close, same years: +0.18%
+  #686 (not kept, p 0.0575): Monday's session after Bitcoin fell 1%+ over the weekend +0.16% (107 Mondays); other Mondays +0.05%
+  COIN UPTREND, STRETCHED (#695: more than 30% above the 50-day average; 8 coins, 2020-2026)
+    in the market 8% of coin-days; +35% a year, Sharpe 1.40, worst drop -20%; holding the 8: +69%, 1.07, -78%
+    by year (coin-days held, rule's return, holding's return): 2020: 111, -7%, +63%; 2021: 772, +383%, +1436%; 2022: 41, -5%, -68%; 2023: 145, +13%, +129%; 2024: 279, +45%, +131%; 2025: 74, -8%, -23%; 2026: 12, -2%, -25%
+    next day on stretched days, by coin (days): BTC +0.33% (86), ETH +0.65% (169), BNB +1.84% (143), XRP +0.72% (187), ADA +1.05% (199), LTC -0.41% (105), SOL +1.61% (327), DOGE +1.91% (218)
+    a day late: +1.09% a day (on time +1.15%); the 10 best days are 44% of the total; since 2022 alone: +0.57% a day on 551 coin-days
+  OLD COINS WITH THE TREND GATE (#688)
+    gated: +29% a year, Sharpe 0.77, worst drop -63%, in the market 51% of the time. The same picks with no gate (#137): +6%, 0.44, -83%. Bitcoin with the same gate: +19%, 0.66, -58%. Bitcoin held: +10%, 0.45, -77%
+    by year, gated / not gated / Bitcoin gated: 2021: +211% / +55% / +14%; 2022: -47% / -65% / -46%; 2023: +113% / +81% / +130%; 2024: +29% / +89% / +72%; 2025: +2% / -16% / +11%; 2026: -7% / -13% / -2%
+    HOW MUCH DEPENDS ON WHEN THE GATE IS READ (before costs)? Every 7 days from the month's start (the rule as tested): picks +30% a year, worst drop -63%, 2022 -46%; Bitcoin +19%, -58%, -46%
+        read on Mondays: picks +28% a year, worst drop -57%, 2022 -32%; Bitcoin +19%, -45%, -35%
+        read every day: picks +34% a year, worst drop -61%, 2022 -46%; Bitcoin +29%, -57%, -49%
+        the same question for batch 8's #622: read on Mondays (as tested): picks +76% a year, worst drop -49%, 2022 -23%; Bitcoin +23%, -39%, -27%
+            read every day: picks +95% a year, worst drop -59%, 2022 -46%; Bitcoin +32%, -57%, -49%
+        the same question for batch 8's #623: read on Mondays (as tested): picks +91% a year, worst drop -39%, 2022 -11%; Bitcoin +20%, -39%, -27%
+            read every day: picks +96% a year, worst drop -48%, 2022 -35%; Bitcoin +30%, -57%, -49%
+  THE CRASH BOUNCE, WITH AND WITHOUT BITCOIN (#689, #690)
+    #689 crash bounce, Bitcoin crashed too: 1172 trades, +0.82% a trade after costs; an hour late +0.83%; by year (trades, % a trade): 2020: 36, +1.03; 2021: 473, +1.16; 2022: 278, +0.11; 2023: 76, +1.53; 2024: 116, +1.23; 2025: 159, +0.32; 2026: 34, +1.06
+    #690 crash bounce, the coin fell alone: 858 trades, +0.83% a trade after costs; an hour late +0.67%; by year (trades, % a trade): 2020: 72, +0.20; 2021: 304, +1.29; 2022: 148, +0.51; 2023: 61, +0.58; 2024: 122, +1.53; 2025: 122, -0.04; 2026: 29, +0.38
+    Read: in coins the bounce does not need the market to have fallen. A coin that crashed alone bounces as much as one that fell with Bitcoin: the opposite of stocks.
+    #697 (both quiet measures, gated) beat luck but its second half is negative (-0.11): combining the two measures is no better than either alone (#622, #623).

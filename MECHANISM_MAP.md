@@ -2641,3 +2641,154 @@ Not licensed: sizing the dip bounce up in downtrends or dropping it when the VIX
 fixed in advance (these splits were read off the same history); treating #622 / #623 as a strategy on
 one bear market; trading the bond month-end only with the trigger; any use of the order-book,
 correlation or dispersion data; more signal batches of these kinds.
+
+## SIGNAL BENCH, BATCH 9 (50 price and structural patterns, 651-700: night against day, forced and scheduled flows, the fear premium in new places, coin structure) -- 18 KEEP by the rule. New: bonds rise the day after stocks outrun them (#667), fall into Treasury auctions (#671), and the S&P fund is strong into month-end after a month in which stocks trailed bonds (#665, half of it the known dip bounce). Month-end buying is in every bond fund. Night-only holding fails on costs everywhere. CORRECTION to batch 8: the gated coin picks' small worst drop depended on reading the gate on Mondays 2026-11-17
+scripts/signal_bench9.py, frozen at commit 607dafd before any real-data run (smoke test passes; --check
+recomputes the 24 conditional daily rules with the last 300 rows of every price file removed and no
+earlier position moves; the 2 hourly rules pass batch 7's scramble test; the fake-price run kept
+nothing, lowest luck p 0.03: logs/signal_bench9_noise.txt). Log: logs/signal_bench9.txt (with
+after-the-verdict notes from scripts/signal_bench9_notes.py). Ideas and sources: docs/SIGNAL_IDEAS.md,
+"BATCH 9". Not hand-signed (Blake, 13:08 ET: "do some research and come up with 50 more price or
+structural pattern ideas that have a high probability of working; be very creative, come up with new
+ideas, and test them").
+Data: the groups of batches 5-8, plus 15 funds downloaded from Yahoo with dividend-adjusted open, high,
+low, close (AGG, MUB, JNK, SVXY and 11 industry funds: data/signal_bench9/).
+WHY THIS BATCH. Everything that survived 550 signals is a flow or a premium with a mechanical reason. So
+all 50 have one, and none repeats an earlier signal (turn of the month, expiry week, holidays, month-end
+dollar, the weekend futures gap, the funding clock were tested before).
+NEW LUCK TESTS (fixed before the run): night against day: each day a coin is tossed for which half is
+held, same costs, compared with half the fund held all the time. Rules that pick months: the same window
+in the same number of months picked at random, so the test is of the trigger, not of the window.
+Calendar windows: moved inside the month (as batch 4). Everything else as before. False-discovery cut
+across all 600 signals of batches 1-9.
+
+KEEP by the rule: #658, #659, #664, #665, #666, #667, #668, #671, #677, #679, #680, #683, #685, #687,
+#688, #689, #690, #695 (18). Stated odds before the run: night against day in foreign funds about 60%
+(WRONG, it failed); month-end in the other bond funds about 50% (passed); the gated coin picks about 50%
+(one of two passed); slices of the weak close mostly pass as relatives (they did).
+
+1. NIGHT AGAINST DAY (651-657): 0 KEEP.
+- Before costs, a year: 11 foreign stock funds night +5.8% / day +4.9%; 5 Asian funds +5.2 / +6.2; 4
+  European and American +6.8 / +3.5; 4 US index funds +9.6 / +1.1; 9 US sector funds +11.2 / -0.4; gold
+  and silver +13.9 / -3.4; 5 bond funds +4.2 / -0.3.
+- The prediction for foreign funds was wrong: Asian funds earn as much in New York hours as at night.
+- The night does earn more in US index and sector funds, gold and silver and bond funds. But holding
+  only the night is two trades a day: 5% a year at 1 bp a side. Against half the fund held all the time:
+  gold and silver +0.31 (+0.17 / +0.47, p 0.0005) but -0.12 at double costs; sectors +0.08 with a
+  negative second half (the gap narrowed from 20 points a year in 1999-2012 to 3.5 in 2013-2026); index
+  funds -0.08; bonds -0.85; foreign funds -0.30 to -0.50.
+- READ: the night-over-day gap is real and not tradable at these costs. It is the reason the dip bounce
+  is half earned overnight (batch 7), not a separate rule.
+
+2. FORCED AND SCHEDULED FLOWS (658-673, 687): 9 KEEP.
+- MONTH-END BUYING IS IN EVERY BOND FUND. #658 IEF and AGG on the last 4 trading days: +0.77; +0.71 /
+  +0.83; p 0.0005. #659 HYG and EMB: +0.58; +0.80 / +0.29; p 0.004. Last 4 days, a month: TLT +0.34%
+  (60% positive), IEF +0.23%, AGG +0.19% (67% positive), LQD +0.23%, HYG +0.24%, EMB +0.29% (fading:
+  +0.63 / +0.17 / +0.06 by third), TIP +0.22%, MUB +0.13%. All eight are positive in every third. Last 13 month-ends, summed: TLT -8.1%, IEF -0.9%, AGG -1.2%, LQD -2.8%, EMB -1.8%, HYG +0.2%,
+  TIP +0.6%, MUB +1.1%: the weak last year (finding B's caveat) is in Treasuries and corporate bonds
+  alike. These are finding B again, wider.
+- #664 the give-back (TLT always, out on the first 3 days of a month): +0.55; +1.13 / +0.04; p 0.0015.
+  TLT's first 3 days made -0.21% a month: -0.32% in 2002-2010, -0.32% in 2010-2018, 0.00% in 2018-2026.
+  It existed and is gone. Not usable now. IEF -0.06%, the others about zero.
+- REBALANCING ON A THRESHOLD (new). #667 TLT the day after the 5-day gap between stocks and bonds is in
+  the top tenth of its past year: +0.55; +0.44 / +0.68; p 0.0035. TLT +0.12% on those days (10% of days)
+  against +0.01% on others; by third +0.10% / +0.20% / +0.07%; unchanged with month-end days left out
+  (+0.14% against -0.02%). After stocks had a top-tenth 5 days +0.06%; after bonds had a bottom-tenth 5
+  days +0.08%; both +0.13%. As a rule +2.9% a year, Sharpe 0.61, worst drop -9%. #668 the same day out
+  of the S&P fund: +0.34; +0.38 / +0.31; p 0.028; the S&P fund made -0.04% on those days against +0.06%
+  (first third -0.14%, since then about zero). This is Harvey, Mazzoleni and Melone's rebalancing
+  pressure, on a threshold instead of a calendar. Bonds side holds in every third; the stock side is
+  weak since 2010.
+- THE AUCTION CYCLE (new, an avoid rule). #671 TLT always, out on the 3 days ending on a 10- or 30-year
+  auction: +0.52; +0.27 / +0.75; p 0.001. Over those 3 days TLT made -0.18% (486 auctions; an average 3
+  days makes +0.05%); 10-year -0.22%, 30-year -0.12%; by third -0.14% / -0.09% / -0.30%. The rebound
+  after (#670, 5 days) is not kept: +0.19, second half negative (+0.49% / +0.16% / -0.24% by third).
+  Bonds are sold into auctions; they no longer bounce after.
+- THE STOCK SIDE OF MONTH-END (new, mixed). #665 S&P fund on the last 4 days of months in which stocks
+  trailed bonds (read 5 days before the end): +0.62; +0.78 / +0.44; p 0.0005. 111 such months averaged
+  +1.02% over the 4 days, 70% positive; the 180 months when stocks led averaged -0.05%. By third +1.42%
+  / +0.88% / +0.76%; last 36 months +0.44% in 13 months. As a rule: in the market 7% of days, +4.6% a
+  year, Sharpe 0.73, worst drop -10%, positive in 21 of 25 years.
+  WHAT IT IS, HONESTLY: (a) it is about stocks having fallen, not about bonds: months when stocks were
+  down +1.47% (75 months), months when stocks were up but less than bonds +0.08% (36). (b) Half of it is
+  the weak-close bounce at month-end (#627): of the +1.02%, +0.54% came on the 22% of days that followed
+  a weak close. (c) PLACEBO: the same rule moved 10 trading days earlier (a mid-month window) gives
+  +0.62% after stocks trailed against +0.14% after they led. So about half of the gap is a plain bounce
+  after a bad stretch, found mid-month too, and month-end about doubles it. It is stock exposure after
+  falls: expect it to move with finding A.
+- #666 the mirror (out of the S&P fund on the last 4 days when stocks led): +0.35; +0.43 / +0.27; p
+  0.0005. #687 S&P fund on the first 3 days after a month in which stocks led: +0.45; +0.51 / +0.39; p
+  0.023: +0.43% (66% positive) against +0.12% after months when stocks trailed. Whole turn (last 4 +
+  first 3 days): after stocks led +0.38%, after they trailed +1.16%.
+- NOT KEPT: TLT month-end in refunding months (#661) +0.56% a window against +0.23% in other months: the
+  right direction, p 0.05, not kept; quarter-ends (#663) no better than other month-ends (+0.26% against
+  +0.38%); dash for cash, out on the 8th- to 4th-last days (#669) +0.25, p 0.039, misses the cut;
+  municipal coupons (#660) +0.04; volatility falling fast (#672) -0.21; commodity index roll (#673)
+  -0.31.
+
+3. THE FEAR PREMIUM IN NEW PLACES (674-686, 700): 5 KEEP, all relatives of finding A.
+- #677 weak close on 12 industry funds: +0.86; +0.79 / +0.98; p 0.0005. +0.19% next day against +0.01%;
+  +0.18% bought at the next open and held to the open after. By fund: SMH +0.36, GDX +0.30, KRE +0.27,
+  XRT +0.26, KBE +0.21, XBI +0.21, IBB +0.18, XME +0.17, IYT +0.13, XOP +0.10, XHB +0.09, ITB +0.05.
+  When the S&P fund also closed weak +0.31%; when it did not +0.08%: again the market's fall, not the
+  fund's own. The S&P fund itself made +0.18% in the same years: industry funds are the same bounce, not
+  a better one.
+- SLICES (index funds; all weak closes +0.18% next day). By weekday of the weak close: Mon +0.41% (#679
+  KEEP, +0.67), Tue +0.21%, Wed +0.19%, Thu +0.10% (#680 Tue-Thu KEEP, +0.51), Fri +0.03% (#678 -0.08).
+  After a weak Friday the weekend gap is +0.08% and Monday's session -0.05%. Friday against the rest:
+  -0.13% a trade, chance p 0.12.
+- By other weak closes in the prior 5 days: none +0.06% (#682 lone weak close +0.04, no), one +0.21%,
+  two or more +0.28% (#683 KEEP, +0.63). Two or more against fewer: chance p 0.15.
+- By week: option-expiry week +0.05% (#684 -0.03, no), the week after +0.26% (#685 KEEP, +0.54), other
+  weeks +0.21%. Expiry week against the rest: -0.19% a trade, chance p 0.015.
+- READ: the bounce is small after a weak Friday, after a first weak close and in expiry week. Only the
+  expiry-week gap is unlikely to be chance on its own, and three cuts were tried. Leads, not rules.
+- NOT KEPT: Bitcoin fell 1%+ over the weekend -> index funds' Monday session (#686): +0.16% against
+  +0.05% on other Mondays, 107 Mondays, +0.43, p 0.0575: close, new, worth one more look on more data.
+  Short-volatility fund after a weak close (#674) -0.04 and after a VIX jump (#675) -0.22: the fear
+  premium is not collected in SVXY. Junk bonds after a weak stock close (#676) -0.09. Around a Fed
+  decision (#681) +0.03. The day everything was sold -> bonds (#700) +0.01.
+
+4. COIN STRUCTURE (688-699): 4 KEEP.
+- #695 uptrend, stretched (8 coins, more than 30% above the 50-day average): +1.20; +1.54 / +0.73; p
+  0.0005. +1.15% next day against +0.14%; a day late +1.09%. In the market 8% of coin-days; +35% a year,
+  Sharpe 1.40, worst drop -20% (holding the 8: +69%, 1.07, -78%). The mirror, uptrend not stretched
+  (#694): +0.19, no. So the pay in a coin uptrend is in its steepest part. CAVEATS: 772 of 1,434
+  coin-days and nearly all the return are 2021 (+383%; 2023 +13%, 2024 +45%, 2020, 2022, 2025, 2026 each
+  -2% to -8%); the 10 best days are 44% of the total; since 2022 +0.57% a day on 551 coin-days; LTC
+  negative. A relative of finding D (the trend), and it buys blow-offs.
+- #688 old coins (#137) with the trend gate: +1.01; +1.19 / +0.80; p 0.0035. +29% a year, Sharpe 0.77,
+  worst drop -63%, in the market 51% of the time; no gate +6%, 0.44, -83%; Bitcoin with the same gate
+  +19%, 0.66, -58%. By year, gated / not: 2021 +211 / +55; 2022 -47 / -65; 2023 +113 / +81; 2024 +29 /
+  +89; 2025 +2 / -16; 2026 -7 / -13. The gate helps the return here, and the worst drop is still -63%.
+- #689 crash bounce when Bitcoin fell 3%+ too: +0.70; +0.80 / +0.63; p 0.0035; 1,172 trades, +0.82% a
+  trade. #690 when the coin fell alone: +0.78; +0.78 / +0.95; p 0.001; 858 trades, +0.83% a trade (an
+  hour late +0.67%). In coins the bounce does not need the market to have fallen: the opposite of
+  stocks. 2025 is weak in both (+0.32%, -0.04% a trade).
+- NOT KEPT: both quiet measures with the gate (#697) +1.01 but second half -0.11: no better than either
+  measure alone; the stronger of Bitcoin and Ether (#693) +0.51, p 0.0375, misses the cut; uptrend with
+  low funding (#691) +0.38 and with high funding (#692) +0.51: crowding does not split an uptrend;
+  funding falling (#696) +0.23; Bitcoin within 25% of its high (#698) p 0.26; rising floor (#699) -0.20.
+
+CORRECTION TO BATCH 8 (#622, #623). The second look at #688 asked how much depends on when the gate is
+read, and the answer is: a lot. Before costs, gate read on Mondays (as tested in batch 8): #622 worst
+drop -49%, 2022 -23%; #623 -39%, -11%. Gate read every day: #622 -59%, 2022 -46%; #623 -48%, -35%
+(returns are higher: +95% and +96% a year against +76% and +91%). Bitcoin with the gate: -39% on
+Mondays, -57% daily. So batch 8's "worst drop cut from -87% and -69% to -52% and -40%" was helped by the
+weekday: read daily it is about -59% and -48%. The gate still cuts the worst drop by 20 to 30 points and
+still passed its test; the size of the cut was overstated. Any strategy test must fix the reading day in
+advance and report other days.
+
+VERDICT. 18 KEEP; three things are new. (1) Bonds rise the day after stocks outrun them over 5 days
+(#667): small, steady in every third, not a month-end effect. (2) Bonds fall over the 3 days into 10-
+and 30-year auctions (#671): an avoid rule. (3) The S&P fund is strong into month-end after a month in
+which stocks trailed bonds (#665): about half the known dip bounce, about half month-end. Month-end
+buying is in every bond fund tested. The other passes are relatives of findings A, C, D and E.
+Scorecard after 9 batches: 600 judged, 119 passed the rule, 97 work today (6 findings: A-E and the stock
+side of month-end), 16 real but not usable or nothing extra, 6 not real.
+Licensed next: one pre-registered "bond flows" test on QuantConnect: month-end across TLT, IEF, AGG, LQD
+with the threshold-rebalancing day (#667) and the auction step-aside (#671), on bond futures as well as
+funds; and #665 inside the dip-bounce test as a separate leg. #686 once more on a longer Bitcoin history
+(Bitstamp from 2012).
+Not licensed: trading the Friday, cluster or expiry-week slices; night-only holding; the give-back
+(#664); #695 as a strategy (it is 2021); sizing anything on batch 8's -40% figure for the gated coins.
