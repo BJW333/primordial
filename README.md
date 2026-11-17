@@ -26,7 +26,7 @@ attention. Full design rationale: `docs/SPEC.md`.
 | `patches/` | one-off scripts that applied past changes |
 | `CHANGELOG.md`, `MECHANISM_MAP.md` | running history of changes and of what was learned |
 
-**What's live:** CHIMERA (momentum, QuantConnect paper). **Passed, waiting to deploy:** TSY_CAL
+**What's live:** CHIMERA (momentum, QuantConnect paper). **Passed, waiting to deploy:** nothing. TSY_CAL was shelved 2026-11-16 after its corrected QuantConnect run missed the bar. Every idea and its verdict: `docs/RESEARCH_SUMMARY.md`; audit of the record: `docs/AUDIT_2026-11-16.md`.
 (Treasury calendar, `scripts/flows_screen.py`). Everything else tested so far is closed or shelved.
 
 ## Quick start

@@ -1885,3 +1885,43 @@ limit; same code), pivot2_wall.txt. The docstring says 41 fresh funds; the list 
   levels makes the level no stronger. Dealer walls from real option positions remain untested
   (needs option-chain history).
 Not licensed: other tolerances, other levels (S2, P), exits, or a crypto-only version.
+
+### BACKFILL part 2 (written 2026-11-16): CHIMERA-build experiments, 2026-10-27 -> 2026-11-03
+Each had a log and an index line but no entry here. The description is the script's own; the
+result is the last verdict line of its log, copied by script (nothing re-run, nothing retyped).
+
+- momentum_overlay: test CHIMERA's on/off rules on Primordial's own daily -> LOCK30+S20: Sharpe 1.02 vs 1.14, worst -34.7% vs -37.6% -> FAIL
+- momentum_rebound: Blake's EXACT stop-and-buy-back idea on top of the -> LOCK30+R20: Sharpe 0.68 vs 1.14, worst -40.1% vs -37.6% -> FAIL
+- momentum_rebound10: Blake's stop-and-buy-back idea, ADX swapped for a NEW 10-DAY HIGH on top of the -> LOCK30+H20: Sharpe 0.78 vs 1.14, worst -30.6% vs -37.6% -> FAIL
+- profit_guard: Blake's "protect the year" idea, two parts tested separately. -> IDEA 2 GUARD   : FAIL
+- buyback_lab: creative BUY-BACK switches for a momentum stop, each built -> PASS -- port DDCTRL to QuantConnect as a switch
+- dd_check: two checks on DDCTRL (drawdown control) before trusting it. -> FAIL -- DDCTRL is mostly just holding less; keep CHIMERA-70
+- dd2_lab: DD2: the drawdown dimmer, rebuilt. Pass test: judge.py. -> FINAL: DD2 alone (book 126d, zero 1.0x vol, floor 0%) -> FAIL
+- regime_sizer: REGIME SIZER alone (TEST A) and with the DD2 dimmer on -> TEST B  REGIME + DD2 126d, 1.5x vol    -> FAIL
+- regime_fast: can REGIME react faster than once a month? -> FAIL -- keep REGIME checking monthly
+- momentum_tranche: fix the HOLDINGS, not the timing. -> SPEED BLEND: Sharpe 1.00 vs 1.21, worst -19.3% vs -19.1%, losing yrs 2 vs 2, halves 1.46/1.27 and 0.67/1.16 -> FAIL
+- momentum_variants: change WHICH stocks the book picks instead of timing -> HIGH52    Sharpe 0.36 vs 1.19 | worst -37.9% vs -37.6% | last5y 0.06 vs 1.14 -> FAIL
+- momentum_cap: ONE pre-stated test: does capping how many of the top 20 -> Sharpe 0.74 vs 0.82 | worst drop -50.0% vs -48.5% -> FAIL
+- momentum_gap: Huang (2022, Review of Financial Studies) "The Momentum -> FAIL -- keep LOCK30 as is
+- momentum_more: a second batch of add-ons on steady momentum (all -> BASE: return +23.0% vs same-risk SPY +22.3% | Sharpe 0.79 vs SPY 0.91 -> FAIL
+- value_momentum: does a VALUE book (cheap stocks) cancel momentum's bad -> VM70+LOCK30: Sharpe 0.78 vs STEADY 1.10 and T70 0.99 | worst -45.0% vs -37.6% -> FAIL
+- crowding_signal: TWO research-based crash signals for a winners-only -> FAIL -- keep CHIMERA-70 as is
+- crowd_combo_search: CROWD and WBETA combined with every warning sign -> FAIL -- keep CHIMERA-70 as is
+- macro_combo_search: can an early warning predict momentum's drops if we -> FAIL -- keep CHIMERA-70 as is
+- crash_warning_search: can an EARLY WARNING spot momentum crashes before -> FAIL -- keep LOCK30 as is
+- adx_psar: Wilder's own pairing: ADX (is there a strong trend?) + -> 2008-21 Sharpe 0.22 (need >= 0.3), last 5y 0.27 (need >= 0.5), improves momentum blend: True -> FAIL
+Read: every stop, buy-back, crowding, macro-warning and stock-selection change to steady momentum
+failed its pre-stated test; buyback_lab's DDCTRL pass was reversed by dd_check (it was mostly just
+holding less). Only the monthly REGIME sizer survived, and it is in CHIMERA.
+
+## AUDIT 2026-11-16 -- record checked; one measurement added (full text: docs/AUDIT_2026-11-16.md)
+- All round-3 tests ran the code frozen before them; stale status lines fixed; two backfill blocks
+  added above. Mistakes and weak spots are listed in the audit file.
+- Measurement (not a strategy test): on 190 random stock-days 2017-2026, the SIP daily-bar close
+  equals the closing-auction print 98% of the time (mean gap 0.1 bp); the bar open equals the
+  opening-auction print 89% of the time, mean signed gap +0.5 bp (seller's favour), mean absolute
+  gap 4 bp. NIGHT's assumed 2 bp a side was therefore a guess on the high side for auction orders;
+  its FAIL-by-rule rested on that guess. NIGHT stays shelved until Blake reopens it; reopening
+  means a new pre-registered QuantConnect test with auction orders, not a re-score of the old run.
+- Flagged as the two results in the ledger closest to the goal: the hype-fade short book with a
+  50% stop (never run forward; dropped only because it shorts stocks) and NIGHT.

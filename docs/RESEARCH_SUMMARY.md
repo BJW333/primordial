@@ -16,6 +16,8 @@ to CHIMERA and the S&P, in markets that can take $10M+.
 | Strategy | What it is | Status |
 |---|---|---|
 | CHIMERA | Monthly momentum on liquid US stocks; size set by a market-regime rule (100 / 70 / 35%); the rest in gold, or managed futures / T-bills when stressed; locks gains after +30% in a year | QuantConnect paper trading. Backtest 2017-2026: about 25% a year, Sharpe 0.96, worst drop 21% |
+| industry_rotation | Monthly momentum rotation across 20 US industries through sector funds (`docs/STRATEGY.md`) | QuantConnect paper trading since 2026-08-13 (24-rebalance test clock) |
+| deep_state | Buy-the-dip rule on stocks (the first survivor) | Paper trading on Alpaca from a server per `MECHANISM_MAP.md` section 6; its QuantConnect copy was closed 2026-11-03 to make room for CHIMERA. Blake rates it weak |
 
 ## What passed a test, and what happened next
 | Idea | Result | Where it stands |

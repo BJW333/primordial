@@ -7,7 +7,7 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 
 | script | what it does |
 |---|---|
-| `flows_screen.py` | futures/commodity flow screen -- source of TSY_CAL, the one PASS |
+| `flows_screen.py` | futures/commodity flow screen -- source of TSY_CAL (passed this screen; corrected QuantConnect run failed; shelved 2026-11-16) |
 
 ## CHIMERA core (momentum, regime, exposure judge)
 
