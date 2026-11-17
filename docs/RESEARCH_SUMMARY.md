@@ -81,6 +81,53 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
+## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
+Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.
+
+In CHIMERA now
+| Add-on | Effect (QuantConnect, 2017-2026) | Evidence |
+|---|---|---|
+| Lock: after +30% in a calendar year, move to sector funds | Sharpe 0.64 -> 0.75, worst drop -56% -> -43%, same return | 25 / 30 / 35% all beat plain |
+| Hold 70% (rest T-bills) | worst drop -43% -> -31%, return 25.2% -> 24.0% | this is simply holding less |
+| REGIME size (100 / 70 / 35% by market state, monthly) | worst drop -31% -> -19% at the same return | smaller drop in 1927-89, 1990-2016 and 2017-26; luck test p 0.15 |
+| GUARD sleeve (gold; managed futures or T-bills when stressed) | +1.6% a year, same drop | missed its bar; Blake's choice |
+
+Helped on a test, not adopted
+| Add-on | On what | Effect | Why not adopted |
+|---|---|---|---|
+| Size each position by its volatility | coin breakout | worst drop -36% -> -25% and -46% -> -28%, same return | missed its margin in one period; family closed |
+| Step out for the day after a 1% gap up, with an on/off switch (GAPSTEP) | momentum picks | Sharpe 0.80 -> 1.00 | switch designed after seeing 2020; shelved |
+| Hold overnight only (NIGHT) | momentum picks | +36% a year before costs against +26% | failed at double costs; shelved |
+| Weight picks by inverse volatility; prefer smooth climbers (FIP) | momentum | beat the S&P 2021-26 | lost to plain momentum 2017-21 |
+| Keep a pick while it is in the top 60 | momentum | about the same return, half the trades | not a gain |
+| Hold 40 days instead of 15 | dip buys | 15 days lost two-thirds of the edge | the dip idea itself did not survive |
+| Only buy dips above the 200-day average | dip buys | small gain in small caps, none in large | same |
+| Cover a short at +50% | hype fade | fixed the squeezes | the fade is dead |
+| Quiet-volume dip condition | small coins | sorted trades, +0.5% before costs | under the 0.7% cost |
+| 20% Bitcoin / Ether trend sleeve | momentum | passed | all from 2017 |
+
+Did nothing or hurt
+- Stops and exits: trailing stops (20%, 35%, volatility-based), 50-day-average exit, -20 / -25% stop with a
+  buy-back, Blake's stop + volume + trend buy-back, 10-day-high buy-back, eight buy-back switches, profit
+  floor, lock into T-bills, +5% take-profit, letting winners run in coins, wider targets, stops on grids.
+- Size dials: volatility targeting of the momentum book, drawdown dimmers (two versions), regime x dimmer,
+  weekly or faster regime, leverage (more return, more drop), book-level volatility target on coins.
+- Market filters: S&P under its 200-day average -> T-bills, Bitcoin-trend filter, market on/off switch.
+- Crash warnings: about 3,800 rules in five searches (price signs, credit, yield curve, jobs, crowding, the
+  momentum gap, hype among losers). None beat luck.
+- Entry filters: volume confirmation, trend-strength filters (ADX, alone and with volume or commodity data),
+  trend-consistency vote, option-dealer positioning gate, market-holding-up gate, quiet-week filter,
+  order-flow filter, two levels agreeing (option range + pivot), dip counts, insider buying on a dip,
+  dip depth, sector cap, avoid-hyped filter (it removed the winners).
+- Different picks: residual momentum, 52-week high, slow-and-steady ranking, 12 + 6 month blend, staggered
+  tranches, value blend, big caps only, quality, low volatility, earnings surprise, top 40 / 60, top 5 coins.
+- Other things to hold: managed-futures fund sleeve, long-only trend sleeve, industry rotation as sleeve /
+  crash switch / lock target, any basket other than the 11 sectors after the lock.
+- Hedges and options: Bitcoin hedge on coin breaks, puts on the fade, options on deep_state.
+- Cheaper execution: lower fees and futures venues did not rescue any failed idea.
+Pattern: only changes to HOW MUCH is held, or WHEN it is held at all, ever helped. Nothing that tried to
+predict (filters, warnings, stops, confirmations) did.
+
 ## Lessons that keep repeating
 1. Fast edges are real and smaller than costs. Anything trading many times a day is decided by a few basis points of fill price.
 2. Rules that cut drawdown give up about the same amount of return. Sizing changes the shape, not the quality.
