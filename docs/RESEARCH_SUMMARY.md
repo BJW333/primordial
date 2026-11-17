@@ -83,30 +83,35 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 250 signals judged the same way
+## Signal scorecard (2026-11-16 / 17): 400 signals judged the same way
 `docs/SIGNAL_CATALOG.md` lists every signal and its verdict; `docs/SIGNAL_IDEAS.md` has the ideas, sources
-and results by batch. 273 ideas; 250 were testable on free data and were judged by `scripts/signal_bench.py`
-(22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100) and `signal_bench5.py` (50).
-Thirty passed the rule; none is a strategy yet. They are few findings seen many ways. What is left after a
-second look at each:
-- US stock funds bounce the day after a weak day (#211 and ten relatives in batch 5). Cleanest form: the
-  weak close (#302), +0.19% next day against +0.01%, in every third of 2000-2026, about two-thirds of it
-  left when bought at the next open. Also in sector, foreign and property funds; not in bonds,
-  commodities, currencies or coins. It is stock exposure on weak days: correlated with CHIMERA.
+and results by batch. 423 ideas; 400 were testable on free data and were judged by `scripts/signal_bench.py`
+(22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100), `signal_bench5.py` (50)
+and `signal_bench6.py` (150). Seventy-six passed the rule; none is a strategy yet. They are four findings
+seen many ways (batches 5 and 6 added 59 passes and no new finding):
+- Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 40 relatives). In US
+  index funds, sector funds, the largest single stocks, and foreign stock funds. Cleanest form: the weak
+  close. About two-thirds of it is left when bought at the next open, except in foreign funds, where it is
+  mostly the overnight gap and needs an order at the close. It belongs to the market's fall: a sector,
+  stock or coin that falls while its market rises does not bounce. It is stock exposure on weak days, so
+  it moves with CHIMERA.
 - Bond funds rise into month-end (#3, #55, #102). Small, tradable in size, weak over the last year.
 - "Avoid the coins speculators are in": new listings, young coins, high funding, heavy futures trading
   (#67, #137, #140, #297). Long-only, deep drops.
-- A trend filter on Bitcoin and Ether (#342, #341): same return as holding with about half the worst
-  drop; rests on two bear markets avoided.
-- The overnight-up / daytime-down pattern (#1, #69). Real, fading, hard to trade.
-- Crypto funding carry and late-evening hours (#65, #39). Carry has been switched off since 2025.
-- Two size dials (#112 financial conditions, unverified; #334 volatility, small and harmful on CHIMERA).
+- Holding coins only in an uptrend (#342, #407, #427 and relatives): about the same return as holding
+  with roughly half the worst drop, whatever trend rule is used, on two coins or eight. Rests on two or
+  three bear markets sat out.
+Also passed, not usable or nothing extra: the overnight pattern (#1, #69), crypto carry and late-evening
+hours (#65, #39), two size dials (#112 unverified, #334 harmful on CHIMERA), three direction models that
+only re-learned the dip bounce, a coin dip rule that is mostly 2021.
 Passed the rule but did not hold up: industry seasonality, small caps in January, Bitcoin liquidation
-bounce, last week's losers, the overbought exit.
-Tallies: trend indicators on funds 0 of 9; bar patterns 0 of 8; size dials 2 of 34; rumour-mill ideas
-outside the dip family 3 of about 74; macro and cross-market lead-lag 0 of about 17; sky, weather and
-calendar lore 0 of 8; fear gauges 0 of 12; company events from filings 0 of 9.
-Batch 4's fake-price run kept one signal of 100 from noise: expect about one false pass per large batch.
+bounce, last week's losers, the overbought exit, the inside day.
+Tallies: trend rules outside coins 0 of 39; bar patterns 0 real of 50; size dials 2 of 34; macro and
+cross-market lead-lag 0 of about 17; sky, weather and calendar lore 0 of 8; fear gauges 0 of 12; company
+events from filings 0 of 9. Batch 4's fake-price run kept one signal of 100 from noise: expect about one
+false pass per large batch.
+The dip, trend and bar-pattern family is mapped. More signals of that kind would add passes, not findings;
+the next step is a pre-registered strategy test of the dip bounce and of the coin trend filter.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.

@@ -1,0 +1,387 @@
+
+  SIGNAL BENCH, BATCH 6 -- real data: 150 signals judged
+
+  DIPS
+    # signal                               grp   from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  351 two down days                        IDX   2000-06-01 2026-11-13  +0.58    +0.59    +0.58   +0.51      +0.69  0.0005  KEEP
+  363 RSI(3) under 20                      IDX   2000-06-02 2026-11-13  +0.73    +0.68    +0.79   +0.69      +0.79  0.0005  KEEP
+  364 RSI(5) under 25                      IDX   2000-06-06 2026-11-13  +0.71    +0.74    +0.68   +0.68      +0.76  0.0005  KEEP
+  365 two-day RSI(2) under 35              IDX   2000-06-02 2026-11-13  +0.60    +0.54    +0.72   +0.57      +0.68  0.0005  KEEP
+  366 Williams %R under -90                IDX   2000-06-12 2026-11-13  +0.74    +0.95    +0.49   +0.70      +0.80  0.0005  KEEP
+  367 very weak close                      IDX   2000-06-01 2026-11-13  +0.68    +0.81    +0.52   +0.61      +0.77  0.0005  KEEP
+  368 weak close two days running          IDX   2000-06-01 2026-11-13  +0.64    +0.84    +0.40   +0.60      +0.72  0.0005  KEEP
+  369 weak close on a wide down day        IDX   2000-06-27 2026-11-13  +0.62    +0.81    +0.42   +0.56      +0.71  0.0005  KEEP
+  373 RSI(2) dip, out above prior high     IDX   2000-06-01 2026-11-13  +0.56    +0.61    +0.52   +0.54      +0.65  0.0005  KEEP
+  374 weak close, out on first up close    IDX   2000-06-01 2026-11-13  +0.87    +0.93    +0.80   +0.78      +0.91  0.0005  KEEP
+  377 weak close, sectors                  SECT  1999-01-04 2026-11-13  +0.68    +0.97    +0.33   +0.55      +0.83  0.0005  KEEP
+  385 weak close, foreign funds            WORLD 2004-11-01 2026-11-13  +0.97    +1.14    +0.76   +0.87      +1.01  0.0005  KEEP
+  391 weak close, large stocks             STK   2004-09-01 2026-11-13  +0.28    +0.59    -0.08   -0.34      +0.70  0.0005  beats luck, fails halves/costs
+  392 three down days, large stocks        STK   2004-09-01 2026-11-13  +0.46    +0.39    +0.55   +0.16      +0.75  0.0005  KEEP
+  393 RSI(2) under 10, large stocks        STK   2004-09-01 2026-11-13  +0.29    +0.29    +0.30   +0.02      +0.59  0.0005  KEEP
+  395 under the lower band, large stocks   STK   2004-09-17 2026-11-13  +0.43    +0.43    +0.44   +0.31      +0.57  0.0005  KEEP
+  353 close below yesterday's low          IDX   2000-06-01 2026-11-13  +0.52    +0.62    +0.39   +0.42      +0.66  0.0015  KEEP
+  354 close below the 3-day low            IDX   2000-06-02 2026-11-13  +0.55    +0.69    +0.38   +0.48      +0.66  0.0015  KEEP
+  352 four down days                       IDX   2000-06-05 2026-11-13  +0.48    +0.56    +0.40   +0.46      +0.54  0.0020  KEEP
+  372 RSI(2) dip, out above 5-day avg      IDX   2000-06-05 2026-11-13  +0.48    +0.59    +0.35   +0.45      +0.57  0.0020  KEEP
+  370 20-day closing low                   IDX   2000-06-26 2026-11-13  +0.50    +0.47    +0.54   +0.46      +0.56  0.0025  KEEP
+  394 fall of 3%, large stocks             STK   2004-09-01 2026-11-13  +0.27    +0.40    +0.12   +0.14      +0.37  0.0025  KEEP
+  387 RSI(2) under 10, foreign funds       WORLD 2004-11-01 2026-11-13  +0.60    +0.68    +0.53   +0.56      +0.67  0.0035  KEEP
+  378 three down days, sectors             SECT  1999-01-04 2026-11-13  +0.43    +0.55    +0.28   +0.37      +0.57  0.0045  KEEP
+  379 RSI(2) under 10, sectors             SECT  1999-01-04 2026-11-13  +0.43    +0.46    +0.39   +0.38      +0.55  0.0050  KEEP
+  380 under the lower band, sectors        SECT  1999-01-22 2026-11-13  +0.38    +0.27    +0.49   +0.35      +0.45  0.0075  KEEP
+  401 fall of 8%, 8 coins                  ALT   2020-09-01 2026-10-31  +0.75    +1.03    +0.28   +0.68      +0.81  0.0085  KEEP
+  357 fall of 1.5%                         IDX   2000-06-01 2026-11-13  +0.40    +0.48    +0.30   +0.35      +0.47  0.0110  KEEP
+  386 three down days, foreign funds       WORLD 2004-11-01 2026-11-13  +0.44    +0.53    +0.32   +0.39      +0.54  0.0120  KEEP
+  355 gap down and fall                    IDX   2000-06-01 2026-11-13  +0.38    +0.49    +0.28   +0.33      +0.49  0.0125  KEEP
+  384 sector fell with the S&P             SECT  1999-01-04 2026-11-13  +0.26    +0.31    +0.21   +0.12      +0.50  0.0125  KEEP
+  390 under the lower band, foreign        WORLD 2004-11-05 2026-11-13  +0.41    +0.36    +0.47   +0.38      +0.46  0.0170  KEEP
+  389 down 3% in three days, foreign       WORLD 2004-11-01 2026-11-13  +0.39    +0.57    +0.11   +0.37      +0.44  0.0175  KEEP
+  382 two worst sectors of 5 days          SECT  1999-01-04 2026-11-13  +0.22    +0.74    -0.46   +0.06      +0.57  0.0185  beats luck, fails halves
+  403 RSI(2) dip in an uptrend, coins      ALT   2020-09-30 2026-10-31  +0.55    +0.83    -0.16   +0.50      +0.63  0.0205  beats luck, fails halves
+  358 fall of 2.5%                         IDX   2000-06-01 2026-11-13  +0.32    +0.41    +0.21   +0.30      +0.36  0.0255  no
+  362 dip in a downtrend                   IDX   2001-03-14 2026-11-13  +0.34    +0.44    +0.21   +0.32      +0.43  0.0255  no
+  359 5-day return in bottom tenth         IDX   2001-06-06 2026-11-13  +0.32    +0.37    +0.27   +0.30      +0.40  0.0270  no
+  397 down 5% in a week, stocks            STK   2004-09-02 2026-11-13  +0.27    +0.38    +0.14   +0.21      +0.51  0.0285  no
+  371 double seven                         IDX   2001-03-14 2026-11-13  +0.30    +0.41    +0.19   +0.28      +0.62  0.0385  no
+  360 3% under the 10-day average          IDX   2000-06-12 2026-11-13  +0.28    +0.36    +0.17   +0.26      +0.32  0.0450  no
+  404 weak close above the cloud, coins    ALT   2020-10-28 2026-10-31  +0.31    +0.53    -0.18   +0.16      +0.46  0.0555  no
+  400 three down days, 8 coins             ALT   2020-09-01 2026-10-31  +0.40    +0.40    +0.47   +0.24      +0.63  0.0565  no
+  381 yesterday's worst sector             SECT  1999-01-04 2026-11-13  +0.00    +0.40    -0.50   -0.24      +0.40  0.0740  no
+  402 down 15% in three days, coins        ALT   2020-09-01 2026-10-31  +0.48    +0.47    +0.69   +0.44      +0.60  0.1029  no
+  375 correction (10% under 1-year high)   IDX   2001-05-29 2026-11-13  +0.18    +0.09    +0.31   +0.17      +0.32  0.1429  no
+  361 pullback in an uptrend               IDX   2001-03-14 2026-11-13  +0.07    +0.12    +0.02   +0.00      +0.49  0.2269  no
+  406 20% under the 20-day high, coins     ALT   2020-09-04 2026-10-31  +0.34    +0.51    +0.07   +0.31      +0.69  0.2619  no
+  399 weak close, 8 coins                  ALT   2020-09-01 2026-10-31  -0.20    +0.07    -0.73   -0.56      +0.21  0.3063  no
+  376 5% under the 10-day high             IDX   2000-06-16 2026-11-13  +0.08    +0.02    +0.15   +0.07      +0.20  0.3223  no
+  383 sector fell, S&P rose                SECT  1999-01-04 2026-11-13  -0.08    -0.15    -0.00   -0.24      +0.26  0.3568  no
+  396 pullback in an uptrend, stocks       STK   2005-06-06 2026-11-13  -0.39    -0.30    -0.49   -0.80      +0.49  0.4098  no
+  388 open under yesterday's low, foreign  WORLD 2004-11-01 2026-11-13  -0.26    -0.39    -0.07   -0.50      -0.01  0.4108  no
+  356 gap down and recover                 IDX   2000-06-01 2026-11-13  -0.10    -0.08    -0.14   -0.17      +0.03  0.5647  no
+  398 stock fell, S&P rose                 STK   2004-09-01 2026-11-13  -0.81    -0.92    -0.69   -1.52      -0.14  0.6487  no
+  405 coin fell, Bitcoin rose              ALT   2020-09-01 2026-10-31  -0.96    -0.90    -1.05   -1.35      -0.41  0.9035  no
+
+  TRENDS
+    # signal                               grp   from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  407 above the 50-day average, BTC ETH    COIN  2017-10-06 2026-10-31  +0.97    +1.04    +0.91   +0.94      +1.33  0.0005  KEEP
+  409 10-day above 30-day, BTC ETH         COIN  2017-09-16 2026-10-31  +0.82    +1.17    +0.33   +0.80      +1.20  0.0005  KEEP
+  411 above 30 days ago, BTC ETH           COIN  2017-09-17 2026-10-31  +0.88    +0.99    +0.75   +0.83      +1.24  0.0005  KEEP
+  421 above the cloud, 8 coins             ALT   2020-10-28 2026-10-31  +1.08    +1.28    +0.85   +1.04      +1.40  0.0010  KEEP
+  426 above 30 days ago, 8 coins           ALT   2020-09-11 2026-10-31  +1.03    +1.59    +0.27   +0.93      +1.41  0.0015  KEEP
+  427 coins while Bitcoin is above its clo ALT   2020-09-01 2026-10-31  +1.21    +1.56    +0.76   +1.17      +1.58  0.0020  KEEP
+  425 above the 50-day average, 8 coins    ALT   2020-09-30 2026-10-31  +1.01    +1.30    +0.63   +0.94      +1.42  0.0030  KEEP
+  418 above the cloud, not overheated      COIN  2017-11-03 2026-10-31  +0.73    +0.99    +0.37   +0.70      +1.10  0.0035  KEEP
+  410 20-day above 50-day, BTC ETH         COIN  2017-10-06 2026-10-31  +0.68    +1.01    +0.25   +0.67      +1.04  0.0055  KEEP
+  419 conversion above base line, BTC ETH  COIN  2017-09-12 2026-10-31  +0.79    +1.18    +0.25   +0.77      +1.17  0.0055  KEEP
+  417 20-day slope up, BTC ETH             COIN  2017-09-06 2026-10-31  +0.75    +1.37    -0.14   +0.72      +1.15  0.0060  beats luck, fails halves
+  413 20-day average rising, BTC ETH       COIN  2017-09-11 2026-10-31  +0.67    +1.14    +0.01   +0.65      +1.09  0.0065  KEEP
+  408 above the 100-day average, BTC ETH   COIN  2017-11-25 2026-10-31  +0.70    +0.96    +0.36   +0.68      +1.03  0.0140  KEEP
+  420 above the 10-week average, BTC ETH   COIN  2017-10-23 2026-10-31  +0.54    +0.95    -0.02   +0.53      +0.94  0.0185  beats luck, fails halves
+  422 above the 20-day average, 8 coins    ALT   2020-09-01 2026-10-31  +0.63    +0.81    +0.38   +0.49      +1.31  0.0335  no
+  423 supertrend, 8 coins                  ALT   2020-09-01 2026-10-31  +0.75    +1.14    +0.17   +0.73      +1.21  0.0355  no
+  412 above 90 days ago, BTC ETH           COIN  2017-11-16 2026-10-31  +0.45    +0.57    +0.31   +0.43      +0.86  0.0450  no
+  415 Kaufman average rising, BTC ETH      COIN  2017-09-27 2026-10-31  +0.42    +0.69    +0.03   +0.34      +0.96  0.0580  no
+  416 Hull average rising, BTC ETH         COIN  2017-09-10 2026-10-31  +0.45    +0.74    +0.04   +0.39      +0.97  0.0595  no
+  414 Heikin-Ashi up, BTC ETH              COIN  2017-08-28 2026-10-31  +0.29    +0.33    +0.23   +0.16      +0.85  0.0875  no
+  428 3 strongest of 8 coins               ALT   2020-09-11 2026-10-31  +0.13    +0.28    -0.13   -0.09      +1.04  0.1404  no
+  424 MACD, 8 coins                        ALT   2020-09-14 2026-10-31  +0.28    +0.52    -0.06   +0.20      +1.17  0.1749  no
+  429 MACD, index funds                    IDX   2000-07-17 2026-11-13  -0.01    -0.01    -0.01   -0.04      +0.43  0.4908  no
+  433 above 12 months ago, index funds     IDX   2001-05-30 2026-11-13  -0.02    +0.14    -0.29   -0.03      +0.66  0.4918  no
+  441 10-day above 30-day, 24 funds        X     2007-05-23 2026-11-13  -0.03    +0.03    -0.12   -0.05      +0.66  0.4923  no
+  435 recent 50-day high, index funds      IDX   2000-08-21 2026-11-13  -0.02    +0.07    -0.14   -0.03      +0.53  0.5207  no
+  453 above 12 months ago, foreign funds   WORLD 2005-10-10 2026-11-13  -0.10    -0.08    -0.15   -0.11      +0.40  0.5227  no
+  437 20-day average rising, index funds   IDX   2000-07-03 2026-11-13  -0.03    +0.09    -0.19   -0.04      +0.55  0.5232  no
+  442 above the 100-day average, 24 funds  X     2007-08-31 2026-11-13  -0.08    +0.05    -0.27   -0.10      +0.73  0.5362  no
+  439 above 12 months ago, 24 funds        X     2008-04-11 2026-11-13  -0.13    -0.07    -0.23   -0.14      +0.69  0.5877  no
+  440 above 3 months ago, 24 funds         X     2007-07-12 2026-11-13  -0.13    +0.05    -0.38   -0.15      +0.64  0.6007  no
+  430 supertrend, index funds              IDX   2000-06-13 2026-11-13  -0.06    +0.16    -0.33   -0.06      +0.53  0.6017  no
+  446 recent 6-month high, 24 funds        X     2007-11-05 2026-11-13  -0.11    +0.05    -0.35   -0.12      +0.54  0.6202  no
+  452 above the 50-day average, foreign    WORLD 2004-12-20 2026-11-13  -0.11    -0.03    -0.25   -0.13      +0.41  0.6427  no
+  432 10-day above 30-day, index funds     IDX   2000-07-11 2026-11-13  -0.08    +0.03    -0.22   -0.09      +0.49  0.6432  no
+  451 above the cloud, foreign funds       WORLD 2005-01-31 2026-11-13  -0.12    +0.01    -0.34   -0.14      +0.40  0.6517  no
+  458 recent 50-day high, large stocks     STK   2004-11-11 2026-11-13  -0.19    -0.00    -0.40   -0.26      +0.84  0.6927  no
+  445 60-day slope up, 24 funds            X     2007-07-06 2026-11-13  -0.16    -0.05    -0.33   -0.17      +0.58  0.6982  no
+  449 sector beat the S&P over 20 days     SECT  1999-01-25 2026-11-13  -0.20    -0.42    +0.06   -0.28      +0.49  0.7411  no
+  443 Heikin-Ashi up, 24 funds             X     2007-05-01 2026-11-13  -0.33    -0.59    -0.01   -0.47      +0.36  0.7471  no
+  456 above the 50-day average, stocks     STK   2004-10-29 2026-11-13  -0.31    -0.30    -0.31   -0.41      +0.92  0.7486  no
+  448 MACD, sectors                        SECT  1999-02-11 2026-11-13  -0.15    -0.38    +0.13   -0.17      +0.43  0.7606  no
+  454 MACD, foreign funds                  WORLD 2004-11-26 2026-11-13  -0.18    -0.29    -0.04   -0.21      +0.26  0.7996  no
+  431 above the cloud, index funds         IDX   2000-09-18 2026-11-13  -0.18    -0.00    -0.42   -0.19      +0.45  0.8106  no
+  434 above 3 months ago, index funds      IDX   2000-08-28 2026-11-13  -0.20    -0.10    -0.34   -0.21      +0.42  0.8591  no
+  444 Kaufman average rising, 24 funds     X     2007-06-08 2026-11-13  -0.37    -0.64    -0.03   -0.44      +0.38  0.8716  no
+  438 calm uptrend, index funds            IDX   2001-06-26 2026-11-13  -0.23    +0.02    -0.54   -0.25      +0.38  0.9035  no
+  455 above the cloud, large stocks        STK   2004-12-09 2026-11-13  -0.43    -0.36    -0.50   -0.51      +0.80  0.9420  no
+  450 sector / S&P at a 50-day high        SECT  1999-03-12 2026-11-13  -0.33    -0.39    -0.27   -0.36      +0.20  0.9550  no
+  447 above the 50-day average, sectors    SECT  1999-03-08 2026-11-13  -0.34    -0.32    -0.37   -0.36      +0.41  0.9645  no
+  457 above 12 months ago, large stocks    STK   2005-08-19 2026-11-13  -0.44    -0.38    -0.59   -0.47      +0.87  0.9735  no
+  436 Heikin-Ashi up, index funds          IDX   2000-06-13 2026-11-13  -0.46    -0.66    -0.22   -0.53      +0.12  0.9795  no
+
+  PATTERNS
+    # signal                               grp   from       to          score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  496 three up closes, BTC ETH             COIN  2017-08-21 2026-10-31  +0.63    +0.74    +0.51   +0.52      +0.93  0.0085  KEEP
+  483 inside day, 24 funds                 X     2007-05-01 2026-11-13  +0.28    +0.40    +0.11   +0.03      +0.56  0.0100  KEEP
+  470 outside day down                     IDX   2000-06-01 2026-11-13  +0.26    +0.42    +0.07   +0.17      +0.43  0.0400  no
+  467 three black crows, bought            IDX   2000-06-06 2026-11-13  +0.25    +0.34    +0.13   +0.23      +0.34  0.0755  no
+  497 weak weekly close, index funds       IDX   2000-06-01 2026-11-13  +0.18    +0.06    +0.31   +0.16      +0.37  0.1319  no
+  469 inside day after a down day          IDX   2000-06-01 2026-11-13  +0.13    +0.21    +0.03   +0.05      +0.28  0.1514  no
+  499 strong weekly close, BTC ETH         COIN  2017-08-21 2026-10-31  +0.23    +0.30    +0.13   +0.19      +0.66  0.1974  no
+  493 close above the 3-day high, BTC ETH  COIN  2017-08-21 2026-10-31  +0.07    +0.21    -0.13   -0.10      +0.43  0.2219  no
+  473 narrowest day of 4                   IDX   2000-06-02 2026-11-13  -0.02    -0.10    +0.08   -0.16      +0.30  0.2429  no
+  491 inside day, BTC ETH                  COIN  2017-08-19 2026-10-31  -0.10    -0.23    +0.11   -0.35      +0.30  0.3173  no
+  468 inside day                           IDX   2000-06-01 2026-11-13  -0.02    -0.11    +0.09   -0.14      +0.20  0.3258  no
+  489 hammer, BTC ETH                      COIN  2017-08-23 2026-10-31  -0.00    +0.30    -0.53   -0.07      +0.10  0.3818  no
+  498 three down weeks, index funds        IDX   2000-06-19 2026-11-13  +0.06    -0.04    +0.23   +0.05      +0.17  0.3883  no
+  463 doji after three down days           IDX   2000-06-05 2026-11-13  -0.00    -0.02    +0.02   -0.03      +0.06  0.4293  no
+  492 narrowest day of 4, BTC ETH          COIN  2017-08-21 2026-10-31  -0.22    -0.36    -0.01   -0.47      +0.26  0.4673  no
+  484 narrowest day of 4, 24 funds         X     2007-05-01 2026-11-13  -0.34    -0.38    -0.29   -0.63      +0.19  0.4823  no
+  490 bullish engulfing, BTC ETH           COIN  2017-08-19 2026-10-31  -0.18    +0.35    -0.97   -0.38      +0.12  0.4943  no
+  500 inside week, index funds             IDX   2000-06-05 2026-11-13  -0.03    -0.21    +0.17   -0.05      +0.13  0.5212  no
+  465 piercing line                        IDX   2000-06-01 2026-11-13  -0.07    -0.11    -0.01   -0.11      +0.03  0.5332  no
+  461 bullish engulfing                    IDX   2000-06-01 2026-11-13  -0.09    +0.21    -0.52   -0.15      +0.03  0.5397  no
+  495 strong close, BTC ETH                COIN  2017-08-18 2026-10-31  -0.33    -0.09    -0.73   -0.57      +0.11  0.6127  no
+  487 gap down that fills, 24 funds        X     2007-05-01 2026-11-13  -0.26    -0.22    -0.34   -0.42      -0.03  0.6437  no
+  476 gap down that fills                  IDX   2000-06-01 2026-11-13  -0.18    -0.17    -0.21   -0.25      -0.04  0.7171  no
+  466 three white soldiers                 IDX   2000-06-06 2026-11-13  -0.14    -0.10    -0.18   -0.17      +0.13  0.7251  no
+  471 key reversal up                      IDX   2000-06-13 2026-11-13  -0.25    -0.25    -0.25   -0.28      -0.16  0.8321  no
+  486 key reversal up, 24 funds            X     2007-05-01 2026-11-13  -0.34    -0.32    -0.44   -0.41      -0.21  0.8401  no
+  474 two inside days                      IDX   2000-06-01 2026-11-13  -0.23    -0.43    +0.10   -0.26      -0.17  0.8446  no
+  459 hammer after a fall                  IDX   2000-06-06 2026-11-13  -0.30    -0.33    -0.26   -0.33      -0.21  0.8911  no
+  482 bullish engulfing, 24 funds          X     2007-05-01 2026-11-13  -0.41    -0.06    -0.85   -0.54      -0.20  0.8921  no
+  464 morning star                         IDX   2000-06-01 2026-11-13  -0.27    -0.27    -0.27   -0.30      -0.21  0.8946  no
+  481 hammer, 24 funds                     X     2007-05-01 2026-11-13  -0.48    -0.47    -0.49   -0.55      -0.35  0.9365  no
+  478 close above the 3-day high           IDX   2000-06-02 2026-11-13  -0.40    -0.49    -0.30   -0.51      -0.01  0.9485  no
+  472 swing low confirmed                  IDX   2000-06-05 2026-11-13  -0.39    -0.74    +0.09   -0.46      +0.17  0.9530  no
+  479 three-bar reversal                   IDX   2000-06-01 2026-11-13  -0.41    -0.37    -0.49   -0.48      -0.22  0.9570  no
+  460 shooting star: out                   IDX   2000-06-06 2026-11-13  -0.39    -0.95    +0.24   -0.45      +0.48  0.9660  no
+  462 bearish engulfing: out               IDX   2000-06-02 2026-11-13  -0.43    -0.47    -0.40   -0.47      +0.38  0.9910  no
+  485 close above the 3-day high, 24 funds X     2007-05-01 2026-11-13  -0.78    -0.95    -0.58   -1.00      -0.24  0.9935  no
+  477 close above yesterday's high         IDX   2000-06-01 2026-11-13  -0.64    -0.69    -0.58   -0.76      -0.17  0.9950  no
+  475 gap up that holds                    IDX   2000-06-01 2026-11-13  -0.64    -0.60    -0.68   -0.75      -0.34  0.9980  no
+  480 strong close                         IDX   2000-06-01 2026-11-13  -0.67    -0.88    -0.43   -0.80      -0.22  0.9980  no
+  488 strong close, 24 funds               X     2007-05-01 2026-11-13  -0.98    -1.08    -0.88   -1.23      -0.37  0.9985  no
+  494 key reversal up, BTC ETH             COIN  2017-08-28 2026-10-31  -1.13    -1.12    -1.24   -1.20      -0.98  1.0000  no
+
+      #351 share of days in: 0.2; share of its days already known dip days: 0.65; score with known dip days taken out: -0.14
+      #352 share of days in: 0.04; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #353 share of days in: 0.24; share of its days already known dip days: 0.65; score with known dip days taken out: -0.28
+      #354 share of days in: 0.15; share of its days already known dip days: 0.76; score with known dip days taken out: -0.36
+      #355 share of days in: 0.07; share of its days already known dip days: 0.63; score with known dip days taken out: 0.04
+      #356 share of days in: 0.07; share of its days already known dip days: 0.14; score with known dip days taken out: -0.3
+      #357 share of days in: 0.1; share of its days already known dip days: 0.79; score with known dip days taken out: -0.19
+      #358 share of days in: 0.03; share of its days already known dip days: 0.83; score with known dip days taken out: -0.0
+      #359 share of days in: 0.1; share of its days already known dip days: 0.59; score with known dip days taken out: -0.37
+      #360 share of days in: 0.06; share of its days already known dip days: 0.68; score with known dip days taken out: -0.42
+      #361 share of days in: 0.28; share of its days already known dip days: 0.44; score with known dip days taken out: -0.53
+      #362 share of days in: 0.15; share of its days already known dip days: 0.53; score with known dip days taken out: -0.25
+      #363 share of days in: 0.11; share of its days already known dip days: 0.78; score with known dip days taken out: -0.13
+      #364 share of days in: 0.08; share of its days already known dip days: 0.76; score with known dip days taken out: 0.07
+      #365 share of days in: 0.11; share of its days already known dip days: 0.73; score with known dip days taken out: -0.16
+      #366 share of days in: 0.09; share of its days already known dip days: 0.84; score with known dip days taken out: 0.34
+      #367 share of days in: 0.11; share of its days already known dip days: 1.0; score with known dip days taken out: 0.19
+      #368 share of days in: 0.04; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #369 share of days in: 0.08; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #370 share of days in: 0.09; share of its days already known dip days: 0.78; score with known dip days taken out: -0.18
+      #371 share of days in: 0.3; share of its days already known dip days: 0.36; score with known dip days taken out: -0.37
+      #372 share of days in: 0.18; share of its days already known dip days: 0.55; score with known dip days taken out: -0.35
+      #373 share of days in: 0.18; share of its days already known dip days: 0.54; score with known dip days taken out: -0.21
+      #374 share of days in: 0.26; share of its days already known dip days: 0.88; score with known dip days taken out: 0.07
+      #375 share of days in: 0.24; share of its days already known dip days: 0.32; score with known dip days taken out: -0.51
+      #376 share of days in: 0.17; share of its days already known dip days: 0.35; score with known dip days taken out: -0.51
+      #377 share of days in: 0.21; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #378 share of days in: 0.09; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #379 share of days in: 0.11; share of its days already known dip days: 0.82; score with known dip days taken out: -0.06
+      #380 share of days in: 0.05; share of its days already known dip days: 0.78; score with known dip days taken out: -0.01
+      #381 share of days in: 0.11; share of its days already known dip days: 0.5; score with known dip days taken out: -0.41
+      #382 share of days in: 0.22; share of its days already known dip days: 0.38; score with known dip days taken out: -0.55
+      #383 share of days in: 0.12; share of its days already known dip days: 0.39; score with known dip days taken out: -0.15
+      #384 share of days in: 0.34; share of its days already known dip days: 0.56; score with known dip days taken out: -0.47
+      #385 share of days in: 0.19; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #386 share of days in: 0.09; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #387 share of days in: 0.11; share of its days already known dip days: 0.78; score with known dip days taken out: 0.24
+      #388 share of days in: 0.25
+      #389 share of days in: 0.09; share of its days already known dip days: 0.65; score with known dip days taken out: -0.07
+      #390 share of days in: 0.05; share of its days already known dip days: 0.71; score with known dip days taken out: 0.09
+      #391 share of days in: 0.2; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #392 share of days in: 0.1; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #393 share of days in: 0.11; share of its days already known dip days: 0.83; score with known dip days taken out: -0.55
+      #394 share of days in: 0.04; share of its days already known dip days: 0.76; score with known dip days taken out: -0.39
+      #395 share of days in: 0.04; share of its days already known dip days: 0.77; score with known dip days taken out: -0.29
+      #396 share of days in: 0.29; share of its days already known dip days: 0.46; score with known dip days taken out: -1.27
+      #397 share of days in: 0.15; share of its days already known dip days: 0.36; score with known dip days taken out: -0.57
+      #398 share of days in: 0.16; share of its days already known dip days: 0.42; score with known dip days taken out: -1.05
+      #399 share of days in: 0.15; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #400 share of days in: 0.11; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #401 share of days in: 0.03; share of its days already known dip days: 0.7; score with known dip days taken out: 0.07
+      #402 share of days in: 0.05; share of its days already known dip days: 0.36; score with known dip days taken out: -0.36
+      #403 share of days in: 0.02; share of its days already known dip days: 0.75; score with known dip days taken out: 0.33
+      #404 share of days in: 0.05; share of its days already known dip days: 1.0; score with known dip days taken out: 0.0
+      #405 share of days in: 0.09; share of its days already known dip days: 0.31; score with known dip days taken out: -0.55
+      #406 share of days in: 0.22; share of its days already known dip days: 0.27; score with known dip days taken out: -0.5
+      #407 share of days in: 0.52
+      #408 share of days in: 0.53
+      #409 share of days in: 0.52
+      #410 share of days in: 0.52
+      #411 share of days in: 0.53
+      #412 share of days in: 0.54
+      #413 share of days in: 0.52
+      #414 share of days in: 0.52
+      #415 share of days in: 0.49
+      #416 share of days in: 0.53
+      #417 share of days in: 0.52
+      #418 share of days in: 0.42
+      #419 share of days in: 0.5
+      #420 share of days in: 0.53
+      #421 share of days in: 0.41
+      #422 share of days in: 0.48
+      #423 share of days in: 0.46
+      #424 share of days in: 0.52
+      #425 share of days in: 0.49
+      #426 share of days in: 0.5
+      #427 share of days in: 0.47
+      #428 share of days in: 0.38
+      #429 share of days in: 0.51
+      #430 share of days in: 0.59
+      #431 share of days in: 0.64
+      #432 share of days in: 0.63
+      #433 share of days in: 0.77
+      #434 share of days in: 0.67
+      #435 share of days in: 0.45
+      #436 share of days in: 0.57
+      #437 share of days in: 0.63
+      #438 share of days in: 0.43
+      #439 share of days in: 0.67
+      #440 share of days in: 0.62
+      #441 share of days in: 0.58
+      #442 share of days in: 0.63
+      #443 share of days in: 0.55
+      #444 share of days in: 0.57
+      #445 share of days in: 0.61
+      #446 share of days in: 0.38
+      #447 share of days in: 0.63
+      #448 share of days in: 0.51
+      #449 share of days in: 0.49
+      #450 share of days in: 0.19
+      #451 share of days in: 0.56
+      #452 share of days in: 0.6
+      #453 share of days in: 0.66
+      #454 share of days in: 0.51
+      #455 share of days in: 0.57
+      #456 share of days in: 0.62
+      #457 share of days in: 0.75
+      #458 share of days in: 0.39
+      #459 share of days in: 0.02
+      #460 share of days in: 0.98
+      #461 share of days in: 0.03
+      #462 share of days in: 0.88
+      #463 share of days in: 0.01
+      #464 share of days in: 0.01
+      #465 share of days in: 0.02
+      #466 share of days in: 0.09
+      #467 share of days in: 0.04
+      #468 share of days in: 0.11
+      #469 share of days in: 0.05
+      #470 share of days in: 0.06
+      #471 share of days in: 0.03
+      #472 share of days in: 0.52
+      #473 share of days in: 0.26
+      #474 share of days in: 0.0
+      #475 share of days in: 0.12
+      #476 share of days in: 0.05
+      #477 share of days in: 0.32
+      #478 share of days in: 0.22
+      #479 share of days in: 0.08
+      #480 share of days in: 0.29
+      #481 share of days in: 0.02
+      #482 share of days in: 0.03
+      #483 share of days in: 0.11
+      #484 share of days in: 0.26
+      #485 share of days in: 0.21
+      #486 share of days in: 0.03
+      #487 share of days in: 0.06
+      #488 share of days in: 0.26
+      #489 share of days in: 0.02
+      #490 share of days in: 0.09
+      #491 share of days in: 0.21
+      #492 share of days in: 0.26
+      #493 share of days in: 0.15
+      #494 share of days in: 0.03
+      #495 share of days in: 0.21
+      #496 share of days in: 0.12
+      #497 share of days in: 0.23
+      #498 share of days in: 0.08
+      #499 share of days in: 0.31
+      #500 share of days in: 0.08
+
+  score = Sharpe of (signal - the same things at the signal's average size). luck p = share of 2000 broken versions scoring at least as well.
+  KEEP = passes a 10% false-discovery cut across all 400 signals judged in batches 1-6, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active days.
+  VERDICT, BATCH 6: KEEP #351, #352, #353, #354, #355, #357, #363, #364, #365, #366, #367, #368, #369, #370, #372, #373, #374, #377, #378, #379, #380, #384, #385, #386, #387, #389, #390, #392, #393, #394, #395, #401, #407, #408, #409, #410, #411, #413, #418, #419, #421, #425, #426, #427, #483, #496
+    dips: 32 of 56 kept
+    trends: 12 of 52 kept
+    patterns: 2 of 42 kept
+
+  NOTES ON THE KEEPS (written after the verdict; descriptions, not new verdicts)
+  DIPS THAT PASSED (31 on funds and stocks; the coin one is below)
+    For each: score; by third of its history; BOUGHT AT THE NEXT OPEN (score, luck p); next-day return on its days against other days
+    #351 two down days                      IDX   +0.58; thirds +0.83 / +0.28 / +0.52; next open +0.39 (halves +0.47 / +0.30, p 0.010); +0.15% against +0.02%
+    #352 four down days                     IDX   +0.48; thirds +0.45 / +0.52 / +0.56; next open +0.46 (halves +0.50 / +0.41, p 0.008); +0.30% against +0.03%
+    #353 close below yesterday's low        IDX   +0.52; thirds +0.99 / -0.12 / +0.44; next open +0.19 (halves +0.23 / +0.15, p 0.062); +0.13% against +0.02%
+    #354 close below the 3-day low          IDX   +0.55; thirds +1.01 / -0.02 / +0.44; next open +0.33 (halves +0.44 / +0.19, p 0.018); +0.16% against +0.02%
+    #355 gap down and fall                  IDX   +0.38; thirds +0.64 / +0.08 / +0.37; next open -0.03 (halves +0.01 / -0.07, p 0.427); +0.18% against +0.03%
+    #357 fall of 1.5%                       IDX   +0.40; thirds +0.58 / -0.00 / +0.44; next open +0.31 (halves +0.41 / +0.19, p 0.026); +0.20% against +0.03%
+    #363 RSI(3) under 20                    IDX   +0.73; thirds +0.93 / +0.32 / +0.84; next open +0.43 (halves +0.58 / +0.25, p 0.012); +0.25% against +0.02%
+    #364 RSI(5) under 25                    IDX   +0.71; thirds +0.90 / +0.42 / +0.74; next open +0.49 (halves +0.72 / +0.19, p 0.004); +0.31% against +0.02%
+    #365 two-day RSI(2) under 35            IDX   +0.60; thirds +0.70 / +0.24 / +0.83; next open +0.43 (halves +0.47 / +0.38, p 0.012); +0.21% against +0.02%
+    #366 Williams %R under -90              IDX   +0.74; thirds +1.00 / +0.56 / +0.61; next open +0.57 (halves +0.89 / +0.20, p 0.002); +0.29% against +0.02%
+    #367 very weak close                    IDX   +0.68; thirds +0.86 / +0.48 / +0.66; next open +0.55 (halves +0.62 / +0.46, p 0.002); +0.22% against +0.02%
+    #368 weak close two days running        IDX   +0.64; thirds +1.01 / +0.25 / +0.55; next open +0.42 (halves +0.59 / +0.21, p 0.008); +0.31% against +0.03%
+    #369 weak close on a wide down day      IDX   +0.62; thirds +0.76 / +0.49 / +0.58; next open +0.39 (halves +0.57 / +0.20, p 0.010); +0.24% against +0.02%
+    #370 20-day closing low                 IDX   +0.50; thirds +0.60 / +0.13 / +0.65; next open +0.38 (halves +0.49 / +0.23, p 0.016); +0.22% against +0.02%
+    #372 RSI(2) dip, out above 5-day avg    IDX   +0.48; thirds +0.67 / +0.38 / +0.36; next open +0.43 (halves +0.63 / +0.21, p 0.010); +0.15% against +0.02%
+    #373 RSI(2) dip, out above prior high   IDX   +0.56; thirds +0.76 / +0.34 / +0.52; next open +0.45 (halves +0.60 / +0.27, p 0.004); +0.15% against +0.02%
+    #374 weak close, out on first up close  IDX   +0.87; thirds +1.11 / +0.50 / +0.91; next open +0.62 (halves +0.77 / +0.43, p 0.002); +0.17% against -0.00%
+    #377 weak close, sectors                SECT  +0.68; thirds +0.79 / +0.86 / +0.40; next open +0.65 (halves +1.03 / +0.18, p 0.002); +0.14% against +0.02%
+    #378 three down days, sectors           SECT  +0.43; thirds +0.84 / +0.19 / +0.34; next open +0.42 (halves +0.81 / -0.06, p 0.006); +0.14% against +0.03%
+    #379 RSI(2) under 10, sectors           SECT  +0.43; thirds +0.58 / +0.36 / +0.39; next open +0.31 (halves +0.58 / -0.01, p 0.032); +0.14% against +0.03%
+    #380 under the lower band, sectors      SECT  +0.38; thirds +0.33 / +0.21 / +0.61; next open +0.22 (halves +0.42 / +0.01, p 0.074); +0.21% against +0.03%
+    #384 sector fell with the S&P           SECT  +0.26; thirds +0.05 / +0.61 / +0.06; next open +0.36 (halves +0.58 / +0.08, p 0.002); +0.08% against +0.02%
+    #385 weak close, foreign funds          WORLD +0.97; thirds +1.34 / +0.50 / +0.90; next open +0.32 (halves +0.37 / +0.26, p 0.024); +0.22% against +0.00%
+    #386 three down days, foreign funds     WORLD +0.44; thirds +0.66 / +0.25 / +0.30; next open +0.01 (halves +0.25 / -0.37, p 0.371); +0.16% against +0.03%
+    #387 RSI(2) under 10, foreign funds     WORLD +0.60; thirds +0.84 / +0.27 / +0.57; next open +0.07 (halves +0.32 / -0.35, p 0.269); +0.22% against +0.02%
+    #389 down 3% in three days, foreign     WORLD +0.39; thirds +0.67 / +0.31 / +0.07; next open +0.09 (halves +0.32 / -0.26, p 0.297); +0.23% against +0.02%
+    #390 under the lower band, foreign      WORLD +0.41; thirds +0.57 / +0.06 / +0.44; next open +0.02 (halves +0.20 / -0.20, p 0.357); +0.24% against +0.03%
+    #392 three down days, large stocks      STK   +0.46; thirds +0.45 / +0.27 / +0.66; next open +0.47 (halves +0.63 / +0.27, p 0.002); +0.22% against +0.06%
+    #393 RSI(2) under 10, large stocks      STK   +0.29; thirds +0.42 / +0.06 / +0.35; next open +0.45 (halves +0.62 / +0.25, p 0.002); +0.18% against +0.06%
+    #394 fall of 3%, large stocks           STK   +0.27; thirds +0.65 / -0.61 / +0.18; next open +0.34 (halves +0.55 / +0.11, p 0.002); +0.36% against +0.07%
+    #395 under the lower band, large stocks STK   +0.43; thirds +0.72 / +0.06 / +0.44; next open +0.37 (halves +0.57 / +0.18, p 0.004); +0.32% against +0.07%
+    #385 gap by member (% next day on its days minus other days): FXI +0.35, EWY +0.35, EEM +0.32, EWJ +0.29, EWT +0.27, EWZ +0.20, EFA +0.17, EWA +0.15, EWG +0.13, EWU +0.13, EWC +0.00
+    #377 gap by member (% next day on its days minus other days): XLF +0.20, XLK +0.19, XLP +0.17, XLU +0.13, XLE +0.12, XLY +0.10, XLB +0.08, XLI +0.08, XLV +0.05
+    #392 gap by member (% next day on its days minus other days): AMZN +0.29, AAPL +0.28, MSFT +0.26, GOOG +0.17, JPM +0.16, XOM +0.11, JNJ +0.11, GS +0.09, WMT +0.05, IBM +0.04
+    MARKET DIP OR LAGGARD? scores from the log: sector fell with the S&P +0.26 (#384) against sector fell while the S&P rose -0.08 (#383); large stock fell while the S&P rose -0.81 (#398); coin fell while Bitcoin rose -0.96 (#405). The bounce belongs to the market's fall, not to the one that lagged.
+    #385 weak close on 11 foreign stock funds, held alone: in 19% of days, +9.6% a year after costs, Sharpe 1.01, worst drop -16%; bought at the next open +4.5% a year, Sharpe 0.47; correlation with the S&P fund's same-day return +0.54, with CHIMERA's picker +0.33
+        positive in 20 of 23 years; last five: 2022 -4.3%, 2023 -0.7%, 2024 +7.8%, 2025 +8.4%, 2026 +18.0%
+
+  #401 A COIN THE DAY AFTER IT FALLS 8%+ (8 coins, 2020-2026)
+    561 coin-days; next day +2.29% against +0.15%; by year (falls, summed return of the rule): 2020: 59, +17%; 2021: 193, +112%; 2022: 131, +5%; 2023: 30, +3%; 2024: 58, +7%; 2025: 67, -5%; 2026: 23, +8%
+    a day late: score +0.31, halves +0.32 / +0.45, luck p 0.0999
+    by coin (next-day % after the fall, number of falls): DOGE +6.6 (97), BNB +2.2 (44), ADA +2.1 (80), BTC +1.7 (24), XRP +1.4 (75), ETH +1.4 (55), SOL +1.0 (115), LTC +0.8 (71)
+  COIN TRENDS THAT PASSED (12). Trend rules on index funds, 24 funds, sectors, foreign funds and large stocks: 0 of 30.
+    #407 above the 50-day average, BTC ETH    +62% a year, Sharpe 1.33, worst drop -55% | holding +56%, 0.79, -88% | a day late +0.94 (p 0.002) | 2022-26 only +0.77 (p 0.022)
+    #408 above the 100-day average, BTC ETH   +50% a year, Sharpe 1.03, worst drop -52% | holding +51%, 0.71, -88% | a day late +0.67 (p 0.010) | 2022-26 only +0.42 (p 0.092)
+    #409 10-day above 30-day, BTC ETH         +57% a year, Sharpe 1.20, worst drop -44% | holding +58%, 0.81, -88% | a day late +0.78 (p 0.002) | 2022-26 only +0.24 (p 0.263)
+    #410 20-day above 50-day, BTC ETH         +51% a year, Sharpe 1.04, worst drop -65% | holding +56%, 0.79, -88% | a day late +0.69 (p 0.008) | 2022-26 only +0.18 (p 0.273)
+    #411 above 30 days ago, BTC ETH           +60% a year, Sharpe 1.24, worst drop -66% | holding +58%, 0.81, -88% | a day late +1.02 (p 0.002) | 2022-26 only +0.67 (p 0.036)
+    #413 20-day average rising, BTC ETH       +51% a year, Sharpe 1.09, worst drop -54% | holding +57%, 0.79, -88% | a day late +0.71 (p 0.008) | 2022-26 only +0.03 (p 0.413)
+    #418 above the cloud, not overheated      +46% a year, Sharpe 1.10, worst drop -48% | holding +54%, 0.76, -88% | a day late +0.74 (p 0.006) | 2022-26 only +0.36 (p 0.110)
+    #419 conversion above base line, BTC ETH  +55% a year, Sharpe 1.17, worst drop -49% | holding +57%, 0.79, -88% | a day late +0.75 (p 0.006) | 2022-26 only +0.19 (p 0.303)
+    #421 above the cloud, 8 coins             +67% a year, Sharpe 1.40, worst drop -51% | holding +81%, 1.07, -78% | a day late +1.05 (p 0.004) | 2022-26 only +0.35 (p 0.108)
+    #425 above the 50-day average, 8 coins    +71% a year, Sharpe 1.42, worst drop -48% | holding +80%, 1.07, -78% | a day late +1.04 (p 0.004) | 2022-26 only +0.30 (p 0.156)
+    #426 above 30 days ago, 8 coins           +72% a year, Sharpe 1.41, worst drop -51% | holding +80%, 1.06, -78% | a day late +1.29 (p 0.002) | 2022-26 only +0.25 (p 0.164)
+    #427 coins while Bitcoin is above its cloud +82% a year, Sharpe 1.58, worst drop -49% | holding +78%, 1.03, -78% | a day late +1.09 (p 0.008) | 2022-26 only +0.66 (p 0.044)
+    how alike: average correlation between the 12 daily edges +0.66 (lowest +0.48)
+    #427 by year (compounded), rule / holding: 2020: +36% / +42%; 2021: +1800% / +1436%; 2022: -23% / -68%; 2023: +102% / +129%; 2024: +62% / +131%; 2025: -5% / -23%; 2026: +19% / -25%
+    #421 by year (compounded), rule / holding: 2020: +59% / +58%; 2021: +996% / +1436%; 2022: -30% / -68%; 2023: +36% / +129%; 2024: +97% / +131%; 2025: -14% / -23%; 2026: +5% / -25%
+    #407 by year (compounded), rule / holding: 2017: +145% / +199%; 2018: -23% / -77%; 2019: +44% / +42%; 2020: +316% / +395%; 2021: +185% / +199%; 2022: -40% / -65%; 2023: +97% / +123%; 2024: +52% / +83%; 2025: +45% / -6%; 2026: +21% / -17%
+    #421 above the cloud, score coin by coin: BTC +0.94, ETH +0.59, BNB +0.88, XRP +0.16, ADA +0.81, LTC -0.01, SOL +1.15, DOGE +0.67
+  BAR PATTERNS THAT PASSED (2 of 42)
+    #496 three up closes, BTC ETH: thirds +0.95 / +0.33 / +0.55; a day late +0.51 (halves +0.63 / +0.35, p 0.023); next day +0.48% against +0.11%
+    #483 inside day, 24 funds: thirds +0.59 / -0.46 / +0.50; bought at the next open -0.02 (halves +0.05 / -0.10, p 0.119); next day +0.07% against +0.03%
+    #496: share of its days that are also above the 50-day average (the trend rule #407): 78%

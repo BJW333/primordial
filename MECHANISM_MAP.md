@@ -2323,3 +2323,84 @@ diversifier. (4) Still nothing at 17% a year with a 10% worst drop on its own.
 Not licensed: the "any of five" combination or any other mix of dip signs without a pre-registered test
 (market-on-close and next-open versions, on QuantConnect); other settings, lookbacks or funds for any
 indicator; treating #342 as a strategy or as re-opening the 200-day switch; using #334 on CHIMERA.
+
+
+## SIGNAL BENCH, BATCH 6 (150 chart signals, 351-500: 56 dips, 52 trends, 42 bar patterns) -- 46 KEEP by the rule and no new finding: 31 widen the dip bounce in stocks, 13 widen the coin trend filter, 2 do not hold up 2026-11-17
+scripts/signal_bench6.py, frozen at commit edf21e1 before any real-data run (fake-price run kept
+nothing; --check shows none of the 150 uses later data: logs/signal_bench6_noise.txt). Log:
+logs/signal_bench6.txt (with after-the-verdict notes from scripts/signal_bench6_notes.py). Ideas:
+docs/SIGNAL_IDEAS.md, "BATCH 6". Not hand-signed (Blake, 11:59 ET: "lastly 150 signals that are focused
+towards dips, trends and bar patterns, and test them"). Groups: IDX (SPY QQQ IWM DIA), SECT (9 sector
+funds, 1999-), WORLD (11 foreign stock funds, 2004-), STK (10 largest US stocks, 2004-, 5 bp a side), X
+(24 funds), COIN (Bitcoin, Ether), ALT (8 large coins, 2020-, 10 bp a side). Pass rule as before,
+false-discovery cut across all 400 signals of batches 1-6. Known in advance from batch 5: the dip bounce
+in US stock funds and the coin trend filter; so each dip prints its score with the known dip days (after
+a weak close or three down days) taken out, and every pass was re-run bought at the next open.
+
+DIPS: 32 of 56 KEEP. All but one are the known finding seen another way.
+- US index funds, 17 of 26: two and four down days, close below yesterday's / the 3-day low, gap down
+  and fall, falls of 1.5%, RSI(3), RSI(5), two-day RSI(2), Williams %R, very weak close, weak close
+  twice, weak close on a wide down day, 20-day low, and three in-until-out versions. Scores +0.38 to
+  +0.87. With the known dip days taken out nearly all score zero or below (the exceptions: Williams
+  %R +0.34, very weak close +0.19). Best: #374 weak close held until the first up close: +0.87;
+  thirds +1.11 / +0.50 / +0.91; +0.62 bought at the next open (p 0.002). Bought at the next open,
+  15 of the 17 keep a score of +0.31 to +0.62 (p 0.002-0.026); #355 gap down and fall goes to zero
+  and #353 to +0.19.
+  NOT passing: pullback in an uptrend (+0.07), correction (10% under the high), 5% under the 10-day
+  high, gap down and recover, double seven (+0.30, p 0.04), falls of 2.5% (too few days).
+- Sector funds (1999-2026), 5 of 8: weak close +0.68 (+0.65 at the next open, second half +0.18),
+  three down days, RSI(2), lower band, sector fell with the S&P.
+- Foreign stock funds (2004-2026), 5 of 6: weak close +0.97; +1.14 / +0.76; held alone +9.6% a year,
+  Sharpe 1.01, worst drop -16%, 20 of 23 years (2022 -4.3%, 2023 -0.7%, 2026 +18.0%). BUT bought at
+  the next open it keeps +0.32 (+4.5% a year, Sharpe 0.47) and the other four keep nothing: in
+  foreign funds the bounce is mostly the overnight gap, so it exists only for an order at the close.
+  Largest in FXI, EWY, EEM, EWJ, EWT; nothing in EWC.
+- The 10 largest US stocks, 4 of 8: three down days +0.46, RSI(2), fall of 3%, lower band; all keep
+  +0.34 to +0.47 bought at the next open (p 0.002-0.004); largest in AMZN, AAPL, MSFT. The weak close
+  beats luck there but dies at double costs (5 bp a side).
+- THE BOUNCE BELONGS TO THE MARKET'S FALL, NOT THE LAGGARD: sector fell with the S&P +0.26, sector
+  fell while the S&P rose -0.08; large stock fell while the S&P rose -0.81; coin fell while Bitcoin
+  rose -0.96; yesterday's worst sector 0.00.
+- Coins, 1 of 8: #401 a coin the day after it falls 8%+ (+0.75; +1.03 / +0.28; p 0.0085). DOES NOT
+  HOLD UP WELL: +112% of its summed return came in 2021 and +5%, +3%, +7%, -5%, +8% in the years
+  since; Dogecoin +6.6% a time against +0.8 to +2.2% for the others; a day late +0.31 (p 0.10).
+  Weak close, three down days and the other coin dips: no.
+TRENDS: 12 of 52 KEEP, all on coins; 0 of 30 on index funds, 24 funds, sectors, foreign funds, large stocks.
+- Bitcoin and Ether (2017-2026), 8 of 14: above the 50-day average (#407: +0.97; +1.04 / +0.91),
+  above the 100-day, 10 above 30, 20 above 50, above 30 days ago, 20-day average rising, cloud and
+  not overheated, conversion above base line. Eight coins (2020-2026), 4 of 8: above the cloud
+  (+1.08), above the 50-day average, above 30 days ago, and each coin held only while Bitcoin is
+  above its cloud (#427: +1.21).
+- One finding: average correlation between the 12 daily edges +0.66. Each earns about what holding
+  earns (#407 +62% a year against +56%) with Sharpe 1.0-1.6 against 0.7-1.1 and worst drop -44% to
+  -66% against -88% (two coins) or about -50% against -78% (eight coins). All 12 still pass acted on
+  a day late (p 0.002-0.010). On 2022-26 alone only #407 (+0.77, p 0.02), #411 above 30 days ago
+  (+0.67) and #427 (+0.66) stay clear; the rest are +0.03 to +0.42. #407 by year against holding:
+  2018 -23% / -77%, 2022 -40% / -65%, 2025 +45% / -6%, 2026 +21% / -17%; it trails in 2017, 2020,
+  2021, 2023, 2024. Coin by coin (cloud): SOL +1.15, BTC +0.94, BNB +0.88, ADA +0.81, DOGE +0.67,
+  ETH +0.59, XRP +0.16, LTC -0.01.
+  CAVEAT as for #342: the gain is bear markets sat out, so the real sample is two or three cycles; a
+  relative of the 200-day switch the ledger closed, which this does not re-open.
+BAR PATTERNS: 2 of 42 KEEP, neither a pattern finding.
+- #496 three up closes in a row on Bitcoin and Ether (+0.63; +0.74 / +0.51): 78% of its days are
+  trend days (#407); it is the coin trend seen on a short clock.
+- #483 inside day on 24 funds (+0.28; 2x costs +0.03): nothing in the middle third (-0.46), gone
+  bought at the next open. The false pass a batch this size is expected to have.
+- Hammer, shooting star, engulfing, doji, morning star, piercing line, soldiers, crows, inside and
+  outside days, key reversals, swing lows, narrow days, gaps, strong closes, weekly bars: no, on
+  index funds, 24 funds and coins alike.
+
+Read: (1) 400 signals judged, 76 passed the rule, and there are still four findings. Batches 5 and 6
+added 59 passes and no new finding; they mapped the edges of two known ones. (2) The dip bounce: US
+index and sector funds, foreign stock funds (at the close only), the largest single stocks; a market
+fall, not a laggard; any reasonable way of saying "the market just had a weak day" finds it, and the
+weak close says it best. (3) The coin trend filter: any reasonable trend rule, two coins or eight;
+same return, about half the worst drop; the 50-day average is the simplest that also holds on 2022-26.
+(4) Trend rules outside coins: 0 of 39 across batches 5 and 6. Bar patterns: 0 real of 50. (5) Nothing
+at 17% a year with a 10% worst drop on its own; the dip bounce is stock exposure (correlated with
+CHIMERA), the coin trend still has drops near 50%.
+Not licensed: picking the best-scoring variants (#374, #407, #427, #385) and calling them the result;
+any mix of dip signs or of trend rules without its own pre-registered test; other settings; treating
+#385's at-the-close numbers as achievable without testing real closing-auction fills on QuantConnect;
+re-opening the 200-day switch; any further signal batches on dips, trends or patterns (this family is
+mapped: a seventh batch would add passes, not findings).

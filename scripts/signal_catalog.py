@@ -16,9 +16,13 @@ import signal_bench as sb  # noqa: E402
 
 ROOT = sb.ROOT
 BATCH = [("1", "signal_bench", "5e28332"), ("2", "signal_bench2", "ea91c5a"), ("3", "signal_bench3", "176a2cf"),
-         ("4", "signal_bench4", "b36dc09"), ("5", "signal_bench5", "6b96b35")]
-KEEP = {1, 39, 3, 55, 65, 69, 67, 112, 137, 102, 140, 201, 211, 221, 287, 251, 297, 301, 302, 312, 350, 342, 345, 346, 334, 330, 349, 341, 303, 309}
-LEG = {38: "first half negative", 110: "negative at double costs", 139: "second half negative", 202: "second half negative"}
+         ("4", "signal_bench4", "b36dc09"), ("5", "signal_bench5", "6b96b35"), ("6", "signal_bench6", "edf21e1")]
+KEEP = {1, 39, 3, 55, 65, 69, 67, 112, 137, 102, 140, 201, 211, 221, 287, 251, 297, 301, 302, 312, 350, 342, 345, 346, 334, 330, 349, 341, 303, 309,
+        351, 352, 353, 354, 355, 357, 363, 364, 365, 366, 367, 368, 369, 370, 372, 373, 374, 377, 378, 379, 380, 384, 385, 386, 387, 389, 390, 392, 393,
+        394, 395, 401, 407, 408, 409, 410, 411, 413, 418, 419, 421, 425, 426, 427, 483, 496}
+LEG = {38: "first half negative", 110: "negative at double costs", 139: "second half negative", 202: "second half negative",
+       391: "second half negative; negative at double costs", 382: "second half negative", 403: "second half negative",
+       417: "second half negative", 420: "second half negative"}
 WORK = {  # finding -> [(id, what it is, numbers, catch)]
     "A. US stock funds bounce the day after a weak day": [
         (302, "Index funds (SPY, QQQ, IWM, DIA) the day after a close in the bottom fifth of the day's range", "+0.19% next day against +0.01%; every third of 2000-2026; still +0.67 bought at the next open", "The cleanest form of the finding"),
@@ -28,6 +32,10 @@ WORK = {  # finding -> [(id, what it is, numbers, catch)]
         (330, "Index funds the day after a close in the bottom quarter of the 20-day range", "+0.15% against +0.02%; holds bought at the next open", ""),
         (303, "Index funds the day after a close under the lower Bollinger band", "+0.26% on 5% of days", "Weaker bought at the next open"),
         (312, "Weak close on 24 funds", "Stock funds (sectors, foreign, property): score +0.94", "Nothing in bonds, commodities or currencies"),
+        (374, "Index funds from a weak close until the first up close", "Score +0.87, every third; +0.62 bought at the next open", "The best-scoring form in batch 6"),
+        (377, "Weak close on 9 US sector funds, 1999-2026", "+0.14% next day against +0.02%; +0.65 bought at the next open", "Second half weaker"),
+        (385, "Weak close on 11 foreign stock funds, 2004-2026", "+0.22% next day against 0.00%; alone +9.6% a year, Sharpe 1.01, worst drop 16%, 20 of 23 years", "Only +0.32 bought at the next open: most of it is the overnight gap, so it must be bought at the close"),
+        (392, "The 10 largest US stocks the day after three down days", "+0.22% against +0.06%; +0.47 bought at the next open", "5 bp a side assumed; the weak close itself does not survive costs in single stocks"),
     ],
     "B. Bond funds rise into month-end": [
         (3, "Pension rebalancing: bonds do better into month-end when stocks beat bonds during the month", "Small, steady in both halves of 2002-2026", "Small"),
@@ -43,8 +51,16 @@ WORK = {  # finding -> [(id, what it is, numbers, catch)]
     "D. A trend filter on Bitcoin and Ether": [
         (342, "Hold Bitcoin and Ether only while above the Ichimoku cloud", "Same +54% a year as holding; Sharpe 1.23 against 0.76; worst drop -48% against -88%", "The gain is two bear markets avoided; relative of the closed 200-day switch"),
         (341, "Hold them only while above the 20-day average", "Sharpe 1.13 against 0.78; worst drop -50%", "Same idea, weaker since 2022"),
+        (407, "Hold Bitcoin and Ether only while above the 50-day average", "+62% a year against +56% holding; Sharpe 1.33 against 0.79; worst drop -55% against -88%; still passes a day late and on 2022-26 alone", "The simplest form; trails holding in strong years"),
+        (427, "Hold 8 large coins only while Bitcoin is above its cloud", "+82% a year against +78%; Sharpe 1.58 against 1.03; worst drop -49% against -78%", "2020-2026 only: one bear market"),
     ],
 }
+REL = {  # relatives that passed in batch 6: the same finding seen another way
+    "A. US stock funds bounce the day after a weak day": [351, 352, 354, 357, 363, 364, 365, 366, 367, 368, 369, 370, 372, 373, 378, 379, 384, 393, 394, 395,
+                                                          353, 355, 380, 386, 387, 389, 390],
+    "D. A trend filter on Bitcoin and Ether": [408, 409, 410, 411, 413, 418, 419, 421, 425, 426, 496],
+}
+CLOSE_ONLY = {353, 355, 380, 386, 387, 389, 390}
 NOT_NOW = {39: "Crypto late-evening hours: only improves the timing of trades made anyway; tested without costs",
            65: "Bitcoin funding carry with a switch: off since early 2025",
            1: "Overnight-persistence stock picker: the picks are tiny speculative stocks",
@@ -53,12 +69,14 @@ NOT_NOW = {39: "Crypto late-evening hours: only improves the timing of trades ma
            334: "Range-forecast dial: no better than a plain volatility dial; hurts on CHIMERA's picker",
            345: "Pattern table: learned the dip bounce (finding A); weaker than the plain rule",
            346: "Logistic model on index funds: learned the dip bounce; weaker than the plain rule",
-           349: "Look-alike days: learned the dip bounce; nearly gone at double costs"}
+           349: "Look-alike days: learned the dip bounce; nearly gone at double costs",
+           401: "A coin the day after it falls 8%+: mostly 2021 and Dogecoin; weak acted on a day late"}
 NOT_REAL = {201: "Same-month seasonality in 49 industries: nothing in 1960-89 or since 2010",
             221: "Small caps in January: dead since the 1990s",
             287: "Bitcoin bounce after a 3% hourly fall: nothing since 2022",
             251: "Last week's 20 worst large stocks: market exposure, +2.7% a year once removed",
-            309: "Overbought exit: fails bought at the next open; nothing in 2009-2018"}
+            309: "Overbought exit: fails bought at the next open; nothing in 2009-2018",
+            483: "Inside day on 24 funds: nothing in the middle third; gone bought at the next open"}
 
 
 def main():
@@ -70,7 +88,9 @@ def main():
         tested += len(rows[b])
     name = {r["id"]: r["name"] for b in rows for r in rows[b]}
     unt = {i: v for i, v in sb.NOT_RUN.items() if i not in name}
-    work = sum(len(v) for v in WORK.values())
+    work = sum(len(v) for v in WORK.values()) + sum(len(v) for v in REL.values())
+    relids = {i for v in REL.values() for i in v}
+    byid = {r["id"]: r for b in rows for r in rows[b]}
     assert work + len(NOT_NOW) + len(NOT_REAL) == len(KEEP), (work, len(NOT_NOW), len(NOT_REAL))
     o = ["# Signal catalog: every signal created in Primordial", "",
          "Written by `scripts/signal_catalog.py` from the result files in `out/signal_bench*/`. Re-run it after any new batch.",
@@ -88,6 +108,10 @@ def main():
          f"## 1. Work today ({work} signals, {len(WORK)} findings)"]
     for k, v in WORK.items():
         o += ["", f"**{k}**", "| # | Signal | Numbers | Catch |", "|---|---|---|---|"] + [f"| {i} | {a} | {b} | {c} |" for i, a, b, c in v]
+        if k in REL:
+            o += ["", f"The same finding seen another way ({len(REL[k])} more passes; score in brackets"
+                  + ("; * = holds only when bought at the close, not at the next open" if k.startswith("A") else "") + "): "
+                  + ", ".join(f"#{i} {name[i]} ({byid[i]['T']:+.2f}){'*' if i in CLOSE_ONLY else ''}" for i in REL[k]) + "."]
     o += ["", "Finding A is stock exposure taken on weak days: its monthly correlation with CHIMERA is about +0.45, so it is not a diversifier.",
           "", f"## 2. Passed and real, but not usable now or nothing extra ({len(NOT_NOW)})", "| # | Signal and why not |", "|---|---|"]
     o += [f"| {i} | {v} |" for i, v in NOT_NOW.items()]
@@ -103,22 +127,27 @@ def main():
               "| # | Signal | Kind | From | To | Score | 1st half | 2nd half | 2x costs | Own Sharpe | Luck | Verdict |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
         for r in rows[b]:
             i = r["id"]
-            v = ("PASS" + (": works today" if any(i == x[0] for w in WORK.values() for x in w) else ": not usable now" if i in NOT_NOW else ": not real")
+            v = ("PASS" + (": works today" if (i in relids or any(i == x[0] for w in WORK.values() for x in w)) else ": not usable now" if i in NOT_NOW else ": not real")
                  if i in KEEP else "beat luck, failed a leg" if i in LEG else "close" if r["p"] < 0.05 else "no")
             o.append(f"| {i} | {r['name']} | {r['kind']} | {r['start'][:4]} | {r['end'][:4]} | {r['T']:+.2f} | {r['T_h1']:+.2f} | {r['T_h2']:+.2f} | {r['T_2x']:+.2f} |"
                      f" {r['own_sh']:+.2f} | {r['p']:.4f} | {v} |")
     o += ["", f"## 6. Written down, not testable on free data ({len(unt)})", "| # | Signal | What it needs |", "|---|---|---|"]
     o += [f"| {i} | {v[0]} | {v[1]} |" for i, v in sorted(unt.items())]
     o += ["", "## 7. What the tests say",
-          "- The passes are few findings seen many ways: batch 5's 13 passes are 3 findings, one of them already known.",
+          "- The passes are few findings seen many ways. Batches 5 and 6 added 59 passes and no new finding: they widened two known ones.",
+          "- The dip bounce is in US index funds, sector funds, foreign stock funds (at the close) and the largest single stocks. It belongs to",
+          "  the market's fall, not to the laggard: a sector, stock or coin that falls while its market rises does not bounce.",
+          "- Holding coins only in an uptrend passes with a dozen different trend rules and on 8 coins: about the same return as holding with",
+          "  roughly half the worst drop. The same rules do nothing on stock, bond or commodity funds or on large stocks (0 of 39).",
           "- What works is forced or paid flow (month-end bond buying), a crowd habit in stock funds (the bounce after weak days), avoiding",
           "  whatever is new, hot or crowded in coins, and stepping out of coins in downtrends.",
-          "- Trend indicators on funds: 0 of 9. Bar patterns: 0 of 8. Size dials: 2 of 34. Macro and cross-market lead-lag: 0 of about 17.",
+          "- Trend rules outside coins: 0 of 39. Bar patterns: 0 real of 50. Size dials: 2 of 34. Macro and cross-market lead-lag: 0 of about 17.",
           "  Sky, weather and calendar lore: 0 of 8. Fear gauges: 0 of 12. Company events from filings: 0 of 9.",
           "- A fake-price run kept 1 signal of 100 from pure noise: expect about one false pass per large batch, so every pass is taken apart.",
           "", "## 8. Open follow-ups (none started)",
-          "1. Finding A on QuantConnect: the weak close (#302) and three down days (#211), at-the-close and next-open orders, rules fixed in advance.",
-          "2. One \"quiet coins\" test (#137, #140, #297) on another exchange's coins; with and without the trend filter (#342) as a separate, pre-registered question.",
+          "1. Finding A on QuantConnect: the weak close (#302, #374) and three down days (#211) on index, sector and foreign stock funds, at-the-close",
+          "   and next-open orders, rules fixed in advance.",
+          "2. One \"quiet coins\" test (#137, #140, #297) on another exchange's coins; with and without the trend filter (#407 or #427) as a separate, pre-registered question.",
           "3. Bond month-end (#55, #102) on 1990-2002 Treasury yields and other countries' bond funds.",
           "4. #112 on as-published data (needs a free FRED API key).", ""]
     open(os.path.join(ROOT, "docs", "SIGNAL_CATALOG.md"), "w").write("\n".join(o))

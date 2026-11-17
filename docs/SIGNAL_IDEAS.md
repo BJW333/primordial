@@ -559,6 +559,27 @@ Sources for batch 5 (looked up by the chat that wrote the plan):
 - Moving averages predicting Bitcoin: https://ideas.repec.org/a/bla/finmgt/v50y2021i1p107-137.html
 
 
+## RESULTS, batch 6 (run 2026-11-17, `scripts/signal_bench6.py`, log `logs/signal_bench6.txt`)
+All 150 judged (rules frozen in commit edf21e1; fake-price run kept nothing; no signal uses later data).
+400 signals have now been judged; 76 passed the rule. Forty-six in this batch, and no new finding:
+
+| Family | Passed | What they are |
+|---|---|---|
+| Dips | 32 of 56 | 31 are the known dip bounce in stocks, now also seen in sector funds, foreign stock funds and the 10 largest stocks. One coin dip (#401) is mostly 2021 and Dogecoin |
+| Trends | 12 of 52 | All on coins: holding Bitcoin, Ether or 8 large coins only in an uptrend. Trend rules on every other group: 0 of 30 |
+| Bar patterns | 2 of 42 | #496 is the coin trend on a short clock; #483 does not hold up. No candlestick or bar pattern works |
+
+What batch 6 adds to what was known:
+- The dip bounce is the market's, not the laggard's. A sector, stock or coin that falls while its market
+  rises does not bounce (scores -0.08, -0.81, -0.96).
+- In foreign stock funds the bounce is the biggest at the close (#385: +0.97; alone +9.6% a year, Sharpe
+  1.01, worst drop 16%) and mostly gone bought at the next open (+0.32): it is the overnight gap.
+- In US index funds, sectors and large stocks about two-thirds survives buying at the next open.
+- The coin trend filter does not depend on the rule: 50-day average, 100-day, crossovers, 30-day
+  momentum, cloud, on two coins or eight. Same return as holding, about half the worst drop. The 50-day
+  average (#407) is the simplest that also holds on 2022-26 alone.
+- Pullbacks in an uptrend, corrections, gap recoveries and every bar pattern: nothing.
+
 ## BATCH 6 (added 2026-11-17): 150 chart signals (351-500): 56 dips, 52 trends, 42 bar patterns
 Blake, 11:59 ET: "lastly 150 signals that are focused towards dips, trends and bar patterns, and test
 them". Exact rules: header of `scripts/signal_bench6.py`, frozen before the run. Groups: IDX (4 US index
