@@ -462,3 +462,76 @@ Sources for batch 4 (looked up tonight):
 - Treasury auction cycles: https://researchonline.lse.ac.uk/id/eprint/46329
 - Binance top-trader ratio (what the series is): https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api/Top-Trader-Long-Short-Ratio
 - Named without a link (from memory, not looked up tonight): every other paper named in the table.
+
+
+## BATCH 5 (added 2026-11-17): 50 chart signals (301-350): dips, trend indicators, ranges, direction models
+Blake, 10:38 and 11:00 ET: "50 more signals: ranges, indicators, prediction, directional prediction; do
+research, then test them". The list, groups and pass rule were fixed in a plan before any run (project
+doc `claude/2026-11-17-signal-bench-batch5-plan.md`); the exact settings are in the header of
+`scripts/signal_bench5.py`, frozen before the run. Groups: IDX = SPY, QQQ, IWM, DIA (2000-2026); X = 24
+funds across stocks, bonds, gold, oil, commodities, property, sectors, currencies (2007-2026); COIN =
+Bitcoin and Ether (2017-2026). Each signal runs on every member of its group and the results are averaged.
+Known in advance: #211 passed in batch 4 and 301-310, 330 and 350 are its relatives, so higher odds there
+do not mean a new finding; each prints its score with #211's days taken out. The trend indicators get low
+odds: Bajgrowicz and Scaillet 2012 find technical rules vanish after costs and a false-discovery cut.
+(R) = rumour mill or trader's rule.
+
+| # | Idea (group) | Why it might work / source | Odds |
+|---|---|---|---|
+| 301 | RSI(2) under 10 (IDX) | Connors' RSI(2) rule (R); relative of #211 | 15% |
+| 302 | Weak close (IDX) | Close position in the day's range (IBS) as a next-day signal (Kinlay; QuantConnect forum) (R) | 15% |
+| 303 | Under the lower band (IDX) | Bollinger's lower band as oversold (R) | 15% |
+| 304 | 10-day closing low (IDX) | New short-term low, then a bounce (R) | 8% |
+| 305 | Down 3% in three days (IDX) | Fast fall, then a bounce (R) | 15% |
+| 306 | Washout day (IDX) | Capitulation day (R) | 8% |
+| 307 | Stochastic turning up (IDX) | Stochastic oversold cross (R) | 8% |
+| 308 | First up day after 3 down (IDX) | Confirmation day after a run of falls (R) | 8% |
+| 309 | Overbought exit (IDX) | Step aside when overbought (R) | 8% |
+| 310 | RSI(14) swing (IDX) | Classic RSI(14) swing (R) | 8% |
+| 311 | RSI(2) under 10, 24 funds (X) | The same dip rule outside US stock indexes | 4% |
+| 312 | Weak close, 24 funds (X) | The same | 4% |
+| 313 | Band swing, 24 funds (X) | Band mean reversion (R) | 4% |
+| 314 | Three down days, 24 funds (X) | #211's rule on 24 other funds | 4% |
+| 315 | MACD (X) | MACD (Appel); Neely and others 2014 find indicators forecast the stock premium | 4% |
+| 316 | Parabolic SAR (X) | Wilder's parabolic SAR (R) | 4% |
+| 317 | Supertrend (X) | Supertrend (R) | 4% |
+| 318 | Above the cloud (X) | Ichimoku cloud (R) | 4% |
+| 319 | Aroon (X) | Aroon (Chande) (R) | 4% |
+| 320 | CCI above 100 (X) | CCI (Lambert) (R) | 4% |
+| 321 | Donchian 55 / 20 (X) | Donchian / Turtle rules | 4% |
+| 322 | Keltner breakout (X) | Keltner channel breakout (R) | 4% |
+| 323 | Golden cross (X) | Golden cross (R); a relative of the closed 200-day switch | 4% |
+| 324 | Narrowest day of 7, uptrend (IDX) | Crabel's narrowest range of 7 (R) | 4% |
+| 325 | Inside day, then breakout (X) | Inside-day breakout (R) | 4% |
+| 326 | Squeeze, then breakout (X) | Bollinger squeeze (R) | 4% |
+| 327 | Outside day up (IDX) | Outside day (R) | 4% |
+| 328 | Wide up day (X) | Wide-range up bar as demand (R) | 4% |
+| 329 | Top of the 20-day range (X) | Strength inside the recent range | 4% |
+| 330 | Bottom of the 20-day range (IDX) | Weakness inside the recent range; relative of #211 | 8% |
+| 331 | Open above yesterday's high (IDX) | Gap above the prior high (R) | 4% |
+| 332 | Monthly breakout (X) | Monthly range breakout (R) | 4% |
+| 333 | Wide day expected (IDX) | Range forecast (Corsi 2009 style): are wide days paid? | 4% |
+| 334 | Range-forecast dial (IDX) | The same forecast as a size dial | 4% |
+| 335 | Wide day expected, coins (COIN) | The same on coins | 4% |
+| 336 | RSI(2) under 10, coins (COIN) | Dip rule on coins | 4% |
+| 337 | Weak close, coins (COIN) | The same | 4% |
+| 338 | Band swing, coins (COIN) | The same | 4% |
+| 339 | MACD, coins (COIN) | Detzel and others 2021: moving averages predict Bitcoin | 4% |
+| 340 | Supertrend, coins (COIN) | Supertrend on coins (R) | 4% |
+| 341 | Above the 20-day average, coins (COIN) | Detzel and others 2021 | 4% |
+| 342 | Above the cloud, coins (COIN) | Cloud on coins (R) | 4% |
+| 343 | Three down days, coins (COIN) | #211's rule on coins | 4% |
+| 344 | Narrowest day of 7, coins (COIN) | Narrow day on coins (R) | 4% |
+| 345 | Pattern table (IDX) | Simple conditional table of next-day direction (my own) | 8% |
+| 346 | Logistic model, index funds (IDX) | Direction model from 8 chart inputs (my own) | 8% |
+| 347 | Logistic model, 24 funds (X) | The same on 24 funds | 4% |
+| 348 | Logistic model, coins (COIN) | The same on coins | 4% |
+| 349 | Look-alike days (IDX) | Nearest-neighbour look-alike days (my own) | 8% |
+| 350 | Three of five dip signs (IDX) | Agreement of several dip signs (R) | 15% |
+
+Sources for batch 5 (looked up by the chat that wrote the plan):
+- Close position in the day's range: https://jonathankinlay.com/?p=2199 ; https://www.quantconnect.com/forum/discussion/5675/mean-reversion-effect-in-etf-price-series/
+- RSI(2) rule: https://www.cxoadvisory.com/?p=2679
+- Technical rules after costs and a false-discovery cut: https://archive-ouverte.unige.ch/unige:79889
+- Technical indicators forecasting the stock premium: https://files.stlouisfed.org/files/htdocs/wp/2010/2010-008.pdf
+- Moving averages predicting Bitcoin: https://ideas.repec.org/a/bla/finmgt/v50y2021i1p107-137.html
