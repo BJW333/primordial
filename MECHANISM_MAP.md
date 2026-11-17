@@ -2155,3 +2155,95 @@ copper, chips, Bitcoin against stocks) scored 0 of about 17.
 Not licensed: other windows, thresholds, universes or lags; promoting a non-KEEP; treating #112 as
 proven before a run on as-published data; treating #137 / #140 as strategies before a test on
 another exchange's coins.
+
+
+## SIGNAL BENCH, BATCH 4 (100 more signals, 201-300) -- 6 KEEP by the rule; one worth a follow-up (#211), one joins the quiet-coin family (#297), four do not hold up 2026-11-17
+scripts/signal_bench4.py, frozen at commit b36dc09 before any real-data run. Log: logs/signal_bench4.txt
+(with after-the-verdict notes from scripts/signal_bench4_notes.py). Ideas and sources:
+docs/SIGNAL_IDEAS.md, "BATCH 4". Not hand-signed (Blake: "another 100 signal ideas completely different
+then write a script to test them; after this we are done creating signals tonight").
+Same judge. Pass rule: luck p passes a 10% false-discovery cut across all 200 signals of batches 1-4;
+score positive in both halves and at double costs; own return positive at double costs; 100+ active
+periods. 2,000 broken versions per signal.
+
+FAKE-PRICE RUN KEPT ONE (logs/signal_bench4_noise.txt): #298 at p 0.001. Checked before the freeze: six
+other sets of fake prices gave it p 0.24-0.72; 320 further fake draws on eight signals were uniform. So
+the luck test is sound and this is the false alarm a 10% cut allows: about one run in ten of 100 signals
+keeps something from noise. Every KEEP below was therefore checked for when it worked, whether it can be
+traded as tested, and whether it is only market exposure.
+
+LUCK TEST CHANGED FOR CALENDAR RULES (before the run). Moving a calendar rule in time can land it back
+on the same calendar days, so its luck p had a floor (about 1 in 7 for a weekday rule; shown in --smoke:
+a planted Monday effect gets p 0.20 under the old test, 0.002 under the new). New test: rotate the rule
+by a random amount inside each lunar month / year / 4-year term. Batch 3's #130 (Monday Bitcoin) and
+#147 (weekend Bitcoin) re-checked that way: p 0.036 and 0.77. Neither passes; verdicts unchanged.
+
+KEEP by the rule (score; halves; luck p), with what the notes found:
+- #211 after three down days (hold the S&P fund for one day after three falls in a row; 1993-2026):
+  +0.63; +0.65 / +0.60; p 0.0005. THE ONE TO FOLLOW UP. 719 days (8% of all); +26 bp on those days
+  against +3 bp on the rest; +29 / +25 / +25 bp in 1993-2003 / 2004-14 / 2015-26; positive in 32 of
+  34 years (2015 -8.1%, 2019 -1.2%). Alone, after costs: +5.3% a year in the market 8% of days, own
+  Sharpe 0.72, worst drop -18% (worst days -7%: Oct 1997, Aug 1998, Oct 2008). It grows with the
+  number of falls (1: +8 bp, 2: +14, 3: +26, 4: +43, 5: +66; same since 2015) and shows on the
+  Nasdaq fund (+44 bp), small caps (+21), the Dow (+17) and long bonds (+12, both halves), not on
+  gold; faded abroad (EFA +29 -> +2 bp). Correlation with CHIMERA's picker +0.23 daily, 0.00 monthly.
+  CAVEATS: (1) the test buys at the close of the third down day, which needs an order placed just
+  before a close you are still measuring; bought at the next open instead it keeps the daytime half
+  only (score +0.30, +0.37 / +0.21, p 0.011). (2) It is a trader's rule in print since about 2004.
+  (3) It did not exist before the 1990s: on the 1926-1992 market index the day after three falls
+  was -5 bp (stale index prices; INFO). It is a feature of the dip-buying era and could end with it.
+  (4) It is paid most when fear is high (VIX above its 1-year median: +31 bp; below: +16 bp).
+- #297 least speculative coins (of Bitcoin and 12 large coins, hold the 3 with the least futures
+  against spot volume, weekly; 2021-2026): +0.86; +1.19 / +0.50; p 0.006. Picks +83% a year (plain
+  average) against +52% for the 13 and +29% for Bitcoin; Sharpe of the gap to Bitcoin +1.06. By
+  year against the 13: 2021 +122%, 2022 +44%, 2023 -40%, 2024 +12%, 2025 +23%, 2026 +29%. Most
+  picked: TRX, BNB, XRP, DOT, LTC, ADA. Correlation of its edge with #140 (lowest funding) only
+  +0.21, so a third reading of "avoid the coins the speculators are in" (#67, #137, #140), from
+  different data. CAVEATS: worst drop -69%; 13 coins, 6 years, one exchange.
+- #201 same-month seasonality in industries (5 of 49 industries with the best record in the coming
+  calendar month; 1931-2026): +0.34; +0.40 / +0.27; p 0.0005. +3.2% a year over all industries.
+  DOES NOT HOLD UP: by era +5.2% (1931-59), +0.1% (1960-89), +7.5% (1990-2009), -0.4% a year
+  (2010-26); gone at 20 bp a side; there are no funds for 49 industries.
+- #221 small caps in January (Ken French smallest fifth; 1926-2026): +0.77; +1.02 / +0.49; p 0.0005.
+  HISTORY ONLY: January +6.5% (1926-59), +6.6% (1960-89), +2.7% (1990-2009), +1.3% against +1.0%
+  in other months (2010-26). On the small-cap fund since 2001 January (+0.5%) is worse than other
+  months (+0.9%).
+- #287 liquidation bounce (Bitcoin for 4 hours after an hourly fall of 3%+; 2017-2026): +0.88;
+  +1.23 / +0.17; p 0.0005. FADED AND NOT FILLABLE: +151% in 2017, +28% 2020, +52% 2021, about zero
+  since (2022-26: 68 falls, p 0.14). Entered an hour later: +0.40, second half +0.05.
+- #251 last week's losers (20 large stocks with the worst 5 days, re-picked every 5 days; 2016-2026):
+  +0.41; +0.37 / +0.45; p 0.0015. NOT AN EDGE: the picks' beta is 1.60 (W, CVNA, GME, UPST...); after
+  removing beta +2.7% a year (Sharpe 0.11); worst drop -63%; negative at 20 bp a side; bought one day
+  later +0.24 with +0.09 in the second half; its edge is +0.40 correlated with CHIMERA's.
+
+Beat luck, failed a leg: #202 five-year loser industries (+0.16; +0.32 / -0.04; p 0.0005).
+Not kept, luck p under 0.05: sunny New York (0.011; nothing in the second half, negative at double
+costs), high unit price coins (0.014; own return negative), alt-season switch (0.016; +0.73, both
+halves), steep curve -> long bonds (0.017; +0.31, both halves), January bounce in industries (0.019),
+graduation (0.022), winter half (0.025; +0.20, both halves over 100 years), negative co-skewness
+(0.025), high-beta on Fed days (0.033; first half negative), pre-election year (0.038), holder growth
+(0.045), low beta to Bitcoin (0.047), stablecoins arriving (0.050). The other 80: no (list in the log).
+By family: calendar, weather and sky lore (moon, storms, sun, winter half, election cycle, January
+barometer, Bitcoin's fourth quarter) 0 of 8; fear gauges of 13 funds 0 of 12; company events from SEC
+filings 0 of 9 (issuer tender offers +0.35 on 131 events, first half negative); add-ons inside
+CHIMERA's picks 0 of 3 (the jump pause gives up 4% a year); Binance futures positioning 0 of 5; size
+dials 0 of 13.
+Worst of the batch (INFO): calm and boring industries (p 0.98, 0.9995: over 100 years the volatile
+industries beat the calm ones), beaten-down coins (-0.94: coins far below their high kept lagging, so
+"buy what fell" is not the mirror of "the hot coin sags"), Friday announcers (-0.78), Bitcoin after
+CME asset managers add (-0.71).
+
+Read: (1) 200 signals judged, 17 passed the rule. Counting only what survives a second look: bond
+month-end flows (#3, #55, #102), the fading overnight pattern (#1, #69), crypto carry and hours (#65
+off since 2025, #39), avoiding crowded / young / speculated coins (#67, #137, #140, #297), one
+unverified dial (#112), and now the one-day bounce after falls in US stock indexes (#211). (2) Size
+dials are 1 of 33. Rumour-mill ideas are 3 of about 74 by the rule (new-listing sag, the bounce after
+falls, the faded liquidation bounce). (3) Nothing meets 17% a year with a 10% worst drop on its own.
+LESSONS: (a) a random-stock luck test does not remove market exposure: a picker that selects jumpy
+stocks passes in a rising market (#251). Report beta-adjusted return for every picker that passes.
+(b) Calendar rules need the rotation test. (c) With 100 signals at a 10% cut, expect about one false
+KEEP per batch; a KEEP is where the checking starts.
+Not licensed: other streak lengths, holding periods or funds for #211 (the 1-5 ladder and the other
+funds in the notes are INFO); treating #211 as a strategy before a pre-registered test with
+market-on-close orders on QuantConnect; treating #297 / #140 / #137 as strategies before a test on
+another exchange's coins; promoting any non-KEEP.

@@ -1,0 +1,211 @@
+
+  SIGNAL BENCH, BATCH 4 -- real data: 100 signals judged
+    # signal                             from       to         kind   score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  201 same-month seasonality             1931-07-01 2026-09-30 edge   +0.34    +0.40    +0.27   +0.23      +0.78  0.0005  KEEP
+  202 five-year losers                   1931-08-01 2026-09-30 edge   +0.16    +0.32    -0.04   +0.14      +0.67  0.0005  beats luck, fails halves
+  211 after three down days              1993-02-04 2026-11-13 edge   +0.63    +0.65    +0.60   +0.59      +0.72  0.0005  KEEP
+  221 small caps in January              1926-07-01 2026-09-30 edge   +0.77    +1.02    +0.49   +0.77      +0.95  0.0005  KEEP
+  287 liquidation bounce                 2017-08-17 2026-10-31 edge   +0.88    +1.23    +0.17   +0.75      +0.90  0.0005  KEEP
+  251 last week's losers                 2016-04-15 2026-05-29 edge   +0.41    +0.37    +0.45   +0.24      +0.63  0.0015  KEEP
+  297 least speculative                  2021-01-11 2026-10-25 edge   +0.86    +1.19    +0.50   +0.83      +1.18  0.0060  KEEP
+  216 sunny New York                     1945-01-02 2026-09-30 edge   +0.12    +0.29    +0.00   -0.02      +0.62  0.0110  no
+  292 high unit price                    2021-05-01 2026-10-30 edge   +0.86    +0.39    +1.25   +0.84      -0.04  0.0135  no
+  278 alt-season switch                  2017-10-06 2026-10-31 edge   +0.73    +0.94    +0.44   +0.65      +0.99  0.0155  no
+  240 steep curve -> bonds               2002-07-31 2026-11-13 edge   +0.31    +0.34    +0.27   +0.30      +0.43  0.0165  no
+  207 January bounce                     1928-01-03 2026-01-30 edge   +0.47    +0.96    -0.07   +0.41      +1.41  0.0185  no
+  266 graduation                         2016-07-12 2026-06-01 edge   +0.20    +0.42    -0.03   +0.17      +0.76  0.0220  no
+  212 winter half                        1926-07-01 2026-09-30 edge   +0.20    +0.11    +0.29   +0.20      +0.61  0.0245  no
+  206 negative co-skewness               1927-08-01 2026-09-30 edge   +0.05    +0.15    -0.11   +0.02      +0.61  0.0250  no
+  248 high-beta on Fed days              2017-02-01 2026-04-30 edge   +1.05    -0.52    +2.00   +0.76      +0.47  0.0330  no
+  213 pre-election year                  1926-07-01 2026-09-30 edge   +0.19    +0.14    +0.24   +0.19      +0.51  0.0375  no
+  276 holder growth                      2017-08-18 2026-10-31 edge   +0.57    +0.87    +0.12   +0.55      +0.95  0.0445  no
+  290 low beta to Bitcoin                2021-05-01 2026-10-30 edge   +0.61    +1.21    +0.05   +0.57      +0.13  0.0470  no
+  299 stablecoins arriving               2022-03-01 2026-10-30 edge   +0.73    +0.84    +0.60   +0.68      +0.17  0.0495  no
+  223 rate-shock dial                    1962-04-05 2026-09-30 dial   +0.03    +0.14    -0.02   +0.03      +0.74  0.0500  no
+  215 industries moving together         1931-10-01 2026-09-30 edge   +0.15    +0.25    +0.06   +0.15      +0.50  0.0650  no
+  293 down-day resilience (coins)        2021-05-01 2026-10-30 edge   +0.53    +1.15    -0.06   +0.49      +0.08  0.0705  no
+  258 issuer tender offers               2016-02-02 2026-05-18 edge   +0.35    -0.25    +0.84   +0.32      +0.66  0.0985  no
+  204 low-beta industries                1927-08-01 2026-09-30 edge   -0.01    +0.14    -0.20   -0.02      +0.76  0.1004  no
+  279 busier network                     2017-08-20 2026-10-31 edge   +0.50    +0.73    +0.16   +0.45      +0.90  0.1039  no
+  243 gold/silver stretched              2009-05-01 2026-11-13 edge   +0.30    +0.01    +0.56   +0.30      +0.60  0.1044  no
+  244 miners cheap to gold               2009-05-26 2026-11-13 edge   +0.26    -0.16    +0.75   +0.26      +0.38  0.1119  no
+  250 crowded bond shorts                2009-06-15 2026-11-13 edge   +0.36    +0.25    +0.46   +0.36      +0.53  0.1159  no
+  274 paid to be long                    2020-01-10 2026-10-31 edge   +0.42    +0.66    +0.07   +0.40      +0.77  0.1209  no
+  286 Asia leads the day                 2017-08-18 2026-10-31 edge   -0.25    -0.07    -0.55   -0.90      +0.59  0.1244  no
+  228 narrow-breadth dial                2003-08-01 2026-11-13 dial   +0.03    +0.02    +0.04   +0.03      +0.69  0.1259  no
+  270 top traders vs crowd               2021-09-02 2026-10-31 edge   +0.47    +0.82    +0.01   +0.36      +0.75  0.1359  no
+  226 overnight when feared              1993-02-02 2026-11-13 edge   -0.28    -0.36    -0.21   -0.71      +0.34  0.1514  no
+  298 out of Korea's spotlight           2021-05-01 2026-10-30 edge   +0.35    +0.29    +0.41   +0.33      -0.02  0.1574  no
+  224 jobless-claims dial                1968-02-02 2026-09-30 dial   +0.01    -0.02    +0.04   +0.01      +0.71  0.1899  no
+  262 loud earnings                      2016-02-12 2026-05-27 edge   -0.34    -0.24    -0.41   -0.41      +0.61  0.2019  no
+  210 new-moon fortnight                 1926-07-01 2026-09-30 edge   +0.03    -0.00    +0.07   +0.01      +0.47  0.2289  no
+  214 January barometer                  1927-01-03 2026-09-30 edge   +0.07    +0.04    +0.11   +0.07      +0.55  0.2409  no
+  296 US-hours coins                     2021-06-07 2026-10-31 edge   +0.18    -0.01    +0.41   +0.09      +0.19  0.2669  no
+  218 industry-dispersion dial           1929-02-07 2026-09-30 dial   +0.00    -0.03    +0.04   +0.00      +0.61  0.2734  no
+  289 fourth quarter                     2017-08-18 2026-10-31 edge   +0.38    +0.52    +0.18   +0.38      +0.75  0.2794  no
+  252 last month's losers                2016-05-02 2026-06-01 edge   +0.01    +0.36    -0.26   -0.04      +0.38  0.3108  no
+  294 weekday coins                      2021-05-01 2026-10-30 edge   +0.10    +0.45    -0.25   +0.04      -0.24  0.3138  no
+  227 buy the gap down                   1993-02-01 2026-11-13 edge   -0.04    +0.05    -0.17   -0.13      -0.01  0.3168  no
+  273 aggressive futures buyers          2021-09-08 2026-10-31 edge   +0.19    +0.13    +0.25   +0.14      +0.80  0.3258  no
+  222 yield-curve dial                   1976-06-03 2026-09-30 dial   -0.01    +0.07    -0.04   -0.01      +0.75  0.3263  no
+  265 filing flurry                      2016-01-11 2026-06-01 edge   -0.22    -0.59    +0.03   -0.32      +0.60  0.3313  no
+  268 CHIMERA: no lottery picks          2017-03-01 2026-06-01 edge   +0.13    -0.36    +0.66   +0.13      +0.99  0.3378  no
+  225 recession-alarm dial               1960-01-11 2026-09-30 dial   -0.00    -0.10    +0.07   -0.00      +0.71  0.3443  no
+  275 exchange-inflow dial               2017-08-18 2026-10-31 dial   +0.00    +0.04    -0.07   -0.01      +0.81  0.3443  no
+  245 five-year loser countries          2001-04-02 2026-11-13 edge   -0.01    -0.18    +0.11   -0.02      +0.39  0.3518  no
+  281 expected over actual               2022-03-25 2026-10-31 edge   +0.11    +0.39    -0.22   +0.05      +0.39  0.3573  no
+  239 put/call panic                     2007-11-09 2019-10-07 edge   +0.08    -0.12    +0.46   +0.07      +0.26  0.3843  no
+  264 big-drop bounce                    2016-01-12 2026-05-28 edge   -0.31    -0.00    -0.55   -0.40      -0.03  0.3863  no
+  257 neglected large stocks             2016-05-02 2026-06-01 edge   -0.08    -0.17    +0.00   -0.19      +0.59  0.3968  no
+  235 most-feared assets                 2010-08-02 2026-11-13 edge   +0.04    -0.15    +0.21   +0.03      +0.45  0.3978  no
+  238 heavy short selling                2019-08-09 2026-06-02 edge   +0.11    +0.16    +0.04   +0.10      +0.72  0.3978  no
+  249 cold snap -> gas                   2007-04-19 2026-11-13 edge   +0.07    +0.04    +0.09   +0.07      -0.08  0.4068  no
+  269 CHIMERA: no hottest picks          2017-03-01 2026-06-01 edge   +0.07    -0.20    +0.36   +0.07      +0.92  0.4078  no
+  241 strong auction                     2009-02-13 2026-11-13 edge   +0.07    +0.46    -0.29   +0.05      +0.13  0.4153  no
+  219 breadth thrust                     1929-04-26 2026-09-30 edge   +0.02    -0.00    +0.04   +0.02      +0.39  0.4213  no
+  231 crash-insurance dial               1993-02-02 2026-11-13 dial   -0.02    -0.05    +0.01   -0.03      +0.63  0.4243  no
+  267 CHIMERA: jump pause                2017-03-01 2026-06-01 edge   -0.20    -0.64    +0.46   -0.27      +0.88  0.4288  no
+  247 last month's countries             1996-07-01 2026-11-13 edge   -0.04    +0.07    -0.16   -0.09      +0.39  0.4333  no
+  234 bond fear premium                  2005-01-04 2026-11-13 edge   +0.01    +0.14    -0.13   -0.02      +0.10  0.4388  no
+  229 bonds-stop-hedging dial            2002-10-29 2026-11-13 dial   -0.02    -0.01    -0.02   -0.02      +0.65  0.4448  no
+  285 half-price Bitcoin                 2017-08-18 2026-10-31 edge   -0.01    -0.01    -0.00   -0.02      +0.50  0.4533  no
+  230 fear of fear                       2008-01-04 2026-11-13 edge   -0.01    -0.20    +0.20   -0.03      +0.18  0.4873  no
+  254 steady volume                      2016-05-02 2026-06-01 edge   -0.15    -0.41    +0.09   -0.23      +0.63  0.4973  no
+  209 overstretched dial                 1993-11-12 2026-11-13 dial   -0.02    -0.05    +0.01   -0.02      +0.62  0.5002  no
+  220 breadth washout                    1926-10-11 2026-09-30 edge   -0.00    -0.07    +0.08   -0.00      +0.12  0.5007  no
+  253 out of step                        2016-08-01 2026-06-01 edge   -0.16    -0.21    -0.09   -0.17      +0.60  0.5152  no
+  217 magnetic storms                    1932-01-11 2026-09-30 edge   -0.02    -0.08    +0.03   -0.05      +0.55  0.5197  no
+  284 coin breadth                       2021-03-04 2026-10-31 edge   -0.13    -0.09    -0.18   -0.17      +0.16  0.5452  no
+  283 alt-froth dial                     2020-01-08 2026-10-31 dial   -0.03    -0.06    +0.01   -0.03      +0.83  0.5917  no
+  260 earnings-dip bounce                2016-02-12 2026-04-27 edge   -0.37    +0.02    -0.72   -0.43      +0.32  0.6112  no
+  259 earnings streak                    2016-06-30 2026-05-19 edge   -0.53    -0.60    -0.48   -0.62      +0.63  0.6277  no
+  271 shorts piling in                   2020-09-15 2026-10-31 edge   -0.14    -0.02    -0.36   -0.16      +0.14  0.6422  no
+  256 boring stocks                      2016-05-02 2026-06-01 edge   -0.31    -0.38    -0.25   -0.38      +0.77  0.6967  no
+  300 smaller coins                      2021-05-01 2026-10-30 edge   -0.35    -0.40    -0.30   -0.42      -0.33  0.7196  no
+  272 leverage flush                     2020-09-11 2026-10-31 edge   -0.27    -0.04    -0.69   -0.29      +0.01  0.7296  no
+  242 month-end dollar                   2005-12-13 2026-10-30 edge   -0.20    -0.49    +0.16   -0.28      -0.19  0.7396  no
+  237 oil panic                          2009-10-16 2026-11-13 edge   -0.16    -0.28    -0.13   -0.16      -0.13  0.7416  no
+  232 small-cap fear premium             2010-09-17 2026-11-13 edge   -0.18    -0.38    -0.03   -0.20      +0.35  0.7566  no
+  255 down-day resilience                2016-08-01 2026-06-01 edge   -0.37    +0.01    -0.85   -0.39      +0.38  0.7706  no
+  246 calm countries                     1996-07-01 2026-11-13 edge   -0.21    -0.20    -0.23   -0.23      +0.45  0.8196  no
+  277 Bitcoin's share                    2021-02-06 2026-10-31 edge   -0.37    -0.25    -0.55   -0.42      +0.11  0.8206  no
+  282 Korean volume dial                 2017-12-25 2026-10-31 dial   -0.04    -0.06    -0.01   -0.05      +0.59  0.8321  no
+  263 after the lock-up                  2016-08-11 2026-05-27 edge   -0.38    -0.11    -0.58   -0.41      -0.09  0.8376  no
+  236 insurance-dear assets              2009-10-01 2026-11-13 edge   -0.27    -0.42    -0.15   -0.28      +0.25  0.8616  no
+  291 out of step with Bitcoin           2021-05-01 2026-10-30 edge   -0.74    -0.55    -0.98   -0.80      -0.26  0.9275  no
+  288 extreme-greed dial                 2018-02-02 2026-10-31 dial   -0.10    -0.17    -0.01   -0.12      +0.60  0.9355  no
+  208 fresh highs                        1994-02-02 2026-11-13 edge   -0.27    -0.17    -0.38   -0.29      +0.29  0.9550  no
+  261 Friday announcers                  2016-02-18 2026-05-20 edge   -0.78    -0.56    -0.96   -0.83      +0.36  0.9630  no
+  295 beaten-down coins                  2021-07-01 2026-10-30 edge   -0.94    -1.08    -0.81   -0.98      -0.17  0.9630  no
+  203 calm industries                    1927-08-01 2026-09-30 edge   -0.30    -0.35    -0.25   -0.33      +0.75  0.9760  no
+  280 CME asset managers                 2018-05-14 2026-10-31 edge   -0.71    -0.92    -0.43   -0.74      +0.04  0.9840  no
+  233 tech fear premium                  2010-09-15 2026-11-13 edge   -0.59    -0.17    -0.90   -0.62      +0.32  0.9975  no
+  205 boring industries                  1927-08-01 2026-09-30 edge   -0.39    -0.37    -0.41   -0.48      +0.63  0.9995  no
+      #201 most picked: Coal Smoke Gold MedEq Agric Chips
+      #202 most picked: Coal RlEst Toys Gold Txtls Books
+      #203 most picked: Food Util Telcm Smoke Rtail Drugs
+      #204 most picked: Util Smoke Gold Telcm Food Beer
+      #205 most picked: Util Food Telcm Smoke Clths Drugs
+      #206 most picked: Util BusSv Food Txtls Other Mach
+      #207 most picked: Coal Gold Toys RlEst PerSv Steel
+      #209 same dial on CHIMERA's stock picker: 0.18
+      #216 uses the day's own weather (a forecast would be needed to trade it)
+      #218 same dial on CHIMERA's stock picker: -0.11
+      #222 same dial on CHIMERA's stock picker: -0.06
+      #223 same dial on CHIMERA's stock picker: 0.07
+      #224 same dial on CHIMERA's stock picker: -0.2 | revised series (revisions are small)
+      #225 same dial on CHIMERA's stock picker: -0.05
+      #227 bought at the open
+      #228 same dial on CHIMERA's stock picker: 0.06
+      #229 same dial on CHIMERA's stock picker: 0.0
+      #231 same dial on CHIMERA's stock picker: 0.02
+      #235 most picked: TLT USO GLD EWZ QQQ IWM
+      #236 most picked: USO EWZ SLV IWM QQQ EEM
+      #241 strong auctions: 230
+      #242 foreign stocks measured in dollars
+      #245 most picked: EWJ ECH TUR EWI EWM EWN
+      #246 most picked: EWL EWM EWU EWC EWJ EWN
+      #247 most picked: EWZ EWW TUR EWY EZA EWT
+      #248 stocks in the universe, average: 795; most picked: UPST CVNA W MARA XYZ AFRM
+      #251 stocks in the universe, average: 787; most picked: W CVNA SRPT GME UPST RH
+      #252 stocks in the universe, average: 788; most picked: W CAR MARA SRPT NVAX UPST
+      #253 stocks in the universe, average: 790; most picked: CPB ED DUK WEC CLX CMS
+      #254 stocks in the universe, average: 786; most picked: TSLA QQQ BHP NVDA BRK.A AAPL
+      #255 stocks in the universe, average: 791; most picked: KR ED CPB CLX WEC XEL
+      #256 stocks in the universe, average: 788; most picked: KO NVS BRK.A EPD JNJ PG
+      #257 stocks in the universe, average: 789; most picked: ARW HRB HTHT SFM DOX IONS
+      #258 events: 131
+      #259 events: 2833 | announcement dates approximated
+      #260 events: 2082 | announcement dates approximated
+      #261 events: 1030 | announcement dates approximated
+      #262 events: 5204 | announcement dates approximated
+      #263 events: 416 | only IPOs that reached $5M a day of trading at some point
+      #264 events: 5805
+      #265 events: 2272
+      #266 events: 1888
+      #267 pauses: 1451; share of the book paused: 0.085; return given up by pausing, % a year: 4.03
+      #268 months: 112 | no extra trading: the picks kept are held at CHIMERA's own cost
+      #269 months: 112 | no extra trading: the picks kept are held at CHIMERA's own cost
+      #281 a relative of batch 1's #32, on Bitcoin
+      #288 mirror of batch 3's #122
+      #290 most picked: BNB TRX BTC ETH XRP LTC ADA SHIB
+      #291 most picked: TRX WLD GALA NEAR XRP DOGE LTC FIL
+      #292 most picked: BTC BNB ETH SOL LTC AVAX LINK AAVE
+      #293 most picked: BNB BTC TRX XRP ETH LTC DOGE SOL
+      #294 most picked: BTC ETH XRP BNB SOL MATIC DOGE ADA
+      #295 most picked: AVAX DOGE FIL ADA WLD SHIB ENA RUNE
+      #296 weeks: 281
+      #297 most picked: TRX BNB XRP DOT LTC ADA
+      #298 most picked: BTC ETH AVAX TRX DOT LINK
+      #299 most picked: XLM OP APT NEAR HBAR KAVA
+      #300 most picked: LTC AAVE NEAR FIL LINK AVAX RUNE WLD
+
+  score: edge = Sharpe of (signal - comparison); dial = Sharpe(signal) - Sharpe(fixed size). own Sharpe = the signal's own.
+  luck p = share of 2000 broken versions scoring at least as well. KEEP = passes a 10% false-discovery cut across all 200 signals judged in batches 1-4, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active periods.
+  VERDICT, BATCH 4: KEEP #201, #211, #221, #287, #251, #297
+  INFO (not a verdict): earlier signals whose luck p still passes the cut across all 200: #1, #3, #38, #39, #55, #65, #67, #69, #102, #110, #112, #137, #139
+
+  NOTES ON THE KEEPS (written after the verdict; descriptions, not new verdicts)
+  #201 same-month seasonality (industries)
+    score and extra return over all industries, by era: 1931-1959: +0.50 (+5.2%/yr); 1960-1989: +0.02 (+0.1%/yr); 1990-2009: +0.68 (+7.5%/yr); 2010-2026: -0.04 (-0.4%/yr)
+    picks 15.5% a year, all industries 12.3%; worst drop of the picks -70%
+    at 10 bp a side: score +0.23; since 2010 -0.14
+    at 20 bp a side: score +0.02; since 2010 -0.36
+    tradable? there are no funds for 49 industries; it would be baskets of stocks, re-picked every month (5 new industries most months).
+  #211 after three down days (S&P fund)
+    days held: 719 of 8506 (8%); average return on those days +26.2 bp, other days +2.7 bp
+    1993-2003: 238 days, +29.2 bp a day (all days +4.7 bp)
+    2004-2014: 229 days, +24.8 bp a day (all days +3.8 bp)
+    2015-2026: 252 days, +24.7 bp a day (all days +5.6 bp)
+    the held day splits into overnight +15.0 bp and open-to-close +11.4 bp.
+    bought at the NEXT OPEN instead of the third down close (no need to trade on the close you are measuring): score +0.30, halves +0.37 / +0.21, own Sharpe +0.30, luck p 0.0105
+    held alone, after costs: +5.3% a year in the market 8% of days; worst drop -18%; positive in 32 of 34 years (negative: 2015 -8.1%, 2019 -1.2%); worst days 1997-10-27 -7.3%, 1998-08-31 -7.1%, 2008-10-09 -7.0%
+    by number of falls in a row (INFO, not tuned: the rule tested is 3): 1: 3848 days, +8 bp (since 2015 +8); 2: 1694 days, +14 bp (since 2015 +15); 3: 719 days, +26 bp (since 2015 +25); 4: 274 days, +43 bp (since 2015 +40); 5: 93 days, +66 bp (since 2015 +62)
+    the same rule on other funds (INFO): QQQ +44 bp (+51 / +33 by half; other days +2); IWM +21 bp (+21 / +21 by half; other days +3); DIA +17 bp (+20 / +15 by half; other days +3); EFA +15 bp (+29 / +2 by half; other days +2); EEM +18 bp (+26 / +10 by half; other days +4); TLT +12 bp (+12 / +12 by half; other days +1); GLD +1 bp (+9 / -8 by half; other days +5)
+    before 1993 (US market index, 1926-1992; index prices were stale, so INFO only): -5 bp after three falls against +5 bp on other days. The bounce is a feature of the last 30 years, not of the 60 before.
+    VIX the night before: 22.6 on held days against 19.5 on all days; held days with VIX below its 1-year median +16 bp (224 days), above +31 bp (495 days)
+    correlation with CHIMERA's picker: +0.23 daily, -0.00 monthly
+  #221 small caps in January (Ken French smallest fifth)
+    1926-1959: small caps in January +6.5% a month, other months +0.6%; largest fifth in January +1.1%
+    1960-1989: small caps in January +6.6% a month, other months +0.5%; largest fifth in January +1.7%
+    1990-2009: small caps in January +2.7% a month, other months +0.8%; largest fifth in January +0.2%
+    2010-2026: small caps in January +1.3% a month, other months +1.0%; largest fifth in January +1.2%
+    tradable check, small-cap fund (IWM) 2001-2026: January +0.5% a month, other months +0.9%; IWM beat the S&P fund in 13 of 26 Januaries (average gap +0.1%)
+  #287 liquidation bounce (Bitcoin, hourly)
+    3%-in-an-hour falls and the strategy's return, by year: 2017: 99 falls, +151%; 2018: 107 falls, -3%; 2019: 43 falls, -2%; 2020: 41 falls, +28%; 2021: 58 falls, +52%; 2022: 33 falls, +6%; 2023: 7 falls, +7%; 2024: 15 falls, -3%; 2025: 9 falls, -2%; 2026: 4 falls, -0%
+    entered ONE HOUR LATER (hours 2-4 after the fall; the first hour needs a fill at the bottom of a cascade): score +0.40, halves +0.57 / +0.05, own Sharpe +0.43, luck p 0.0060
+    2022-2026 only: 68 falls, score +0.16, own Sharpe +0.18, luck p 0.1419
+  #251 last week's losers (20 large stocks, re-picked every 5 days)
+    score and extra return over the universe, by era: 2016-2018: -0.34 (-4.4%/yr); 2019-2021: +0.57 (+19.1%/yr); 2022-2023: +0.60 (+20.3%/yr); 2024-2026: +0.49 (+11.2%/yr)
+    picks 25.2% a year against 14.1% for the universe; beta 1.60; after removing beta +2.7% a year (Sharpe +0.11); worst drop -63%
+    at 10 bp a side: score +0.24, picks 20.5% a year
+    at 20 bp a side: score -0.11, picks 11.1% a year
+    bought ONE DAY LATER (the tested version buys at the same close that ends the losing week): score +0.24, halves +0.42 / +0.09, at double costs +0.06, luck p 0.0060
+    correlation of its extra return with CHIMERA's picker: +0.40; of its own return: +0.60
+  #297 least speculative (3 of 13 large coins with the least futures against spot volume)
+    score and extra return over the 13 coins, by year: 2021-2021: +2.32 (+121.6%/yr); 2022-2022: +1.57 (+43.6%/yr); 2023-2023: -1.44 (-40.0%/yr); 2024-2024: +0.27 (+12.2%/yr); 2025-2025: +0.82 (+22.5%/yr); 2026-2026: +1.15 (+28.8%/yr)
+    correlation of its extra return with #140 (uncrowded coins: lowest funding): +0.21 daily, +0.17 weekly
+    picks 83% a year, the 13 coins 52%, Bitcoin 29%; against Bitcoin: Sharpe of the gap +1.06; worst drop of the picks -69%
+  INFO: batch 3's weekday signals under the calendar luck test (rotation inside each week); verdicts are not changed
+    #130 Monday Bitcoin: score +0.33, halves +0.37 / +0.27, at double costs +0.13, luck p 0.0355 (was 0.1069 under the old test)
+    #147 weekend Bitcoin: score -0.38, halves -0.48 / -0.25, at double costs -0.58, luck p 0.7671 (was 0.7586 under the old test)

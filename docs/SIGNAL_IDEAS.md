@@ -306,6 +306,28 @@ Sources for batch 3:
 - Named without a link (not looked up tonight): Lakonishok, Shleifer, Thaler, Vishny 1991; Savor and Wilson 2016; Baker and Wurgler 2006; Ikenberry, Rankine, Stice 1996; Adrian, Boyarchenko, Giannone 2019; Fisher and Statman 2003; Lo and MacKinlay 1990; Boehmer, Jones, Zhang 2008; Liu and Tsyvinski 2021.
 
 
+## RESULTS, batch 4 (run 2026-11-17, `scripts/signal_bench4.py`, log `logs/signal_bench4.txt`)
+All 100 judged (rules frozen in commit b36dc09). 200 signals have now been judged on one scorecard;
+17 passed the rule. Six in this batch, but only the first two survive a second look:
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 211 | After three down days: hold the S&P fund for one day | KEEP: +26 bp on those days against +3 bp; 32 of 34 years positive; same size in each third of 1993-2026; +5.3% a year for being invested 8% of days | Buys at the close of the third down day; a known trader's rule; did not exist before the 1990s; worst drop 18% |
+| 297 | Least speculative coins: the 3 of 13 with the least futures against spot volume | KEEP: +83% a year against +52% for the 13 and +29% for Bitcoin; 5 of 6 years | Worst drop 69%; 13 coins, one exchange. Third confirmation of "avoid the coins speculators are in" |
+| 201 | Same-month seasonality in industries | KEEP by the rule | Nothing in 1960-89 or since 2010; gone at 20 bp; no funds to trade it with |
+| 221 | Small caps in January | KEEP by the rule | Dead since the 1990s; the small-cap fund's January is below its other months since 2001 |
+| 287 | Liquidation bounce in Bitcoin | KEEP by the rule | All from 2017 and 2020-21; nothing since 2022; needs a fill at the bottom of a cascade |
+| 251 | Last week's losers | KEEP by the rule | Not an edge: the picks are jumpy stocks (beta 1.6); +2.7% a year once that is removed |
+| 202 | Five-year loser industries | Beat luck, failed the second half | |
+| 216, 292, 278, 240, 207, 266, 212, 206, 248, 213, 276, 290, 299 | Sunny days, high-priced coins, alt-season switch, steep curve, January bounce, graduation, winter half, co-skewness, Fed-day beta, pre-election year, holder growth, low-beta coins, stablecoins arriving | Luck p 0.01-0.05, not kept | |
+| the other 80 | | No | |
+
+The fake-price run of this batch kept one signal of 100 from pure noise (checked: a false alarm of the
+size the rule allows, not a leak). That is why each KEEP above was taken apart before being believed.
+By family: sky, weather and calendar lore 0 of 8; fear gauges 0 of 12; company events 0 of 9; add-ons
+inside CHIMERA's picks 0 of 3; Binance positioning 0 of 5; size dials 0 of 13 (1 of 33 in all).
+Two weekday signals from batch 3 (#130, #147) were re-checked with the calendar luck test: still no.
+
 ## BATCH 4 (added 2026-11-17): 100 more (201-300), none a repeat, all testable from free data
 Blake, about 01:30 ET: "research and create another 100 signal ideas completely different then write a
 script to test them; after this we are done creating signals tonight and will document them".

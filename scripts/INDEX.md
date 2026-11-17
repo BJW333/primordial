@@ -305,3 +305,5 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 - `signal_bench2_notes.py` -- after-the-verdict descriptions of batch 2's four KEEPs (which funds, which years); info only.
 - `signal_bench3.py` -- batch 3 of the scorecard: 50 new signals (101-150) on free data; rules in its docstring. Result 2026-11-17: 4 KEEP by the rule, each with a caveat (`logs/signal_bench3.txt`).
 - `signal_bench3_notes.py` -- after-the-verdict descriptions of batch 3's four KEEPs; info only.
+- `signal_bench4.py` -- batch 4 of the scorecard: 100 new signals (201-300) on free data; rules in its docstring; adds a luck test for calendar rules (`timing_unit`) and a fast picker (`fpicker`). Result 2026-11-17: 6 KEEP by the rule; one worth a follow-up (#211 S&P after three down days), one joins the quiet-coin family (#297), four do not hold up (`logs/signal_bench4.txt`).
+- `signal_bench4_notes.py` -- after-the-verdict look at batch 4's six KEEPs (by era, a day late, beta removed, other funds) and a re-check of batch 3's weekday signals; info only.
