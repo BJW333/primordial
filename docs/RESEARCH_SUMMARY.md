@@ -83,27 +83,30 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 200 signals judged the same way
-`docs/SIGNAL_IDEAS.md` lists 223 ideas; 200 were testable on free data and were judged by
-`scripts/signal_bench.py` (22), `signal_bench2.py` (28), `signal_bench3.py` (50) and `signal_bench4.py`
-(100). Seventeen passed the rule; none is a strategy yet. After a second look at each, what is left:
-- Bond funds rise into month-end (Treasury and corporate funds, pension rebalancing). Small, tradable
-  in size, weak over the last year.
-- US stock indexes bounce the day after a run of falls (#211, batch 4): +26 bp after three down days
-  against +3 bp on other days, 32 of 34 years, same size in each third of 1993-2026, bigger after
-  longer runs, also on the Nasdaq, small caps and long bonds. +5.3% a year for being invested 8% of
-  days. Needs buying at the close; known to traders; absent before the 1990s. The best follow-up.
-- "Avoid the coins speculators are in": new listings, young coins, coins with high funding and coins
-  with heavy futures trading lag old, quiet ones (#67, #137, #140, #297). Long-only, deep drops.
-- The overnight-up / daytime-down pattern (stocks, funds). Real, fading, hard to trade.
-- Crypto funding carry and late-evening hours. Carry has been switched off since 2025.
-- One size dial (financial conditions) passed but rests on revised data and is unverified.
-Passed the rule but did not hold up: industry seasonality (nothing since 2010), small caps in January
-(dead since the 1990s), Bitcoin liquidation bounce (nothing since 2022), last week's losers (market
-exposure, not an edge).
-Rumour-mill ideas: 3 of about 74. Macro and cross-market lead-lag: 0 of about 17. Size dials: 1 of 33.
-Sky, weather and calendar lore: 0 of 8. Fear gauges: 0 of 12. Company events from filings: 0 of 9.
-Batch 4's fake-price run kept one signal of 100 from noise: expect about one false pass per batch.
+## Signal scorecard (2026-11-16 / 17): 250 signals judged the same way
+`docs/SIGNAL_CATALOG.md` lists every signal and its verdict; `docs/SIGNAL_IDEAS.md` has the ideas, sources
+and results by batch. 273 ideas; 250 were testable on free data and were judged by `scripts/signal_bench.py`
+(22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100) and `signal_bench5.py` (50).
+Thirty passed the rule; none is a strategy yet. They are few findings seen many ways. What is left after a
+second look at each:
+- US stock funds bounce the day after a weak day (#211 and ten relatives in batch 5). Cleanest form: the
+  weak close (#302), +0.19% next day against +0.01%, in every third of 2000-2026, about two-thirds of it
+  left when bought at the next open. Also in sector, foreign and property funds; not in bonds,
+  commodities, currencies or coins. It is stock exposure on weak days: correlated with CHIMERA.
+- Bond funds rise into month-end (#3, #55, #102). Small, tradable in size, weak over the last year.
+- "Avoid the coins speculators are in": new listings, young coins, high funding, heavy futures trading
+  (#67, #137, #140, #297). Long-only, deep drops.
+- A trend filter on Bitcoin and Ether (#342, #341): same return as holding with about half the worst
+  drop; rests on two bear markets avoided.
+- The overnight-up / daytime-down pattern (#1, #69). Real, fading, hard to trade.
+- Crypto funding carry and late-evening hours (#65, #39). Carry has been switched off since 2025.
+- Two size dials (#112 financial conditions, unverified; #334 volatility, small and harmful on CHIMERA).
+Passed the rule but did not hold up: industry seasonality, small caps in January, Bitcoin liquidation
+bounce, last week's losers, the overbought exit.
+Tallies: trend indicators on funds 0 of 9; bar patterns 0 of 8; size dials 2 of 34; rumour-mill ideas
+outside the dip family 3 of about 74; macro and cross-market lead-lag 0 of about 17; sky, weather and
+calendar lore 0 of 8; fear gauges 0 of 12; company events from filings 0 of 9.
+Batch 4's fake-price run kept one signal of 100 from noise: expect about one false pass per large batch.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.

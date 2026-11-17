@@ -2247,3 +2247,79 @@ Not licensed: other streak lengths, holding periods or funds for #211 (the 1-5 l
 funds in the notes are INFO); treating #211 as a strategy before a pre-registered test with
 market-on-close orders on QuantConnect; treating #297 / #140 / #137 as strategies before a test on
 another exchange's coins; promoting any non-KEEP.
+
+
+## SIGNAL BENCH, BATCH 5 (50 chart signals, 301-350) -- 13 KEEP by the rule, three findings: the dip bounce in stock funds (10 signals, the same finding as #211), a coin trend filter (2), a volatility dial (1) 2026-11-17
+scripts/signal_bench5.py, frozen at commit 6b96b35 before any real-data run (fake-price run kept nothing;
+--check shows no signal uses later data: logs/signal_bench5_noise.txt). Log: logs/signal_bench5.txt (with
+after-the-verdict notes from scripts/signal_bench5_notes.py). Ideas and sources: docs/SIGNAL_IDEAS.md,
+"BATCH 5". Not hand-signed (Blake, 10:38 and 11:00 ET: "50 more signals: ranges, indicators, prediction,
+directional prediction; do research, then test them"). The list was fixed in a plan by another chat whose
+script was lost when the computer link dropped; this script is written from that plan, settings textbook.
+Groups: IDX = SPY QQQ IWM DIA (2000-2026); X = 24 funds (2007-2026); COIN = Bitcoin and Ether
+(2017-2026). A signal runs on every member; results are averaged. Pass rule as before, false-discovery
+cut across all 250 signals of batches 1-5. Rules are traded at the close they are seen at; every pass was
+re-run bought at the next open in the notes.
+
+KEEP by the rule (score; halves; luck p), with what the notes found:
+ONE FINDING, TEN SIGNALS: US stock funds bounce the day after a weak day (the finding of batch 4's #211).
+- #302 weak close (close in the bottom fifth of the day's range; index funds; next day): +0.78;
+  +1.03 / +0.46; p 0.0005. THE STRONGEST FORM. On 20% of days; +0.19% next day against +0.01% on the
+  rest; by third +1.12 / +0.58 / +0.54. With #211's days taken out it still scores +0.43. Bought at
+  the next open: +0.67, +0.98 / +0.28, p 0.001.
+- #301 RSI(2) under 10: +0.67; +0.68 / +0.68; p 0.0005. Mostly #211's days (+0.12 without them;
+  edge correlation with #211 +0.79). Next open: +0.38, p 0.010.
+- #350 three of five dip signs: +0.70; +0.82 / +0.56; p 0.0005. +0.35% next day on 6% of days. Next
+  open: +0.45, second half +0.07.
+- #330 bottom quarter of the 20-day range: +0.48; +0.54 / +0.41; p 0.004. Next open: +0.43, p 0.007.
+- #303 under the lower band: +0.42; +0.33 / +0.52; p 0.0065. Next open: +0.26, p 0.06.
+- #312 weak close on 24 funds: +0.75; +0.98 / +0.45; p 0.0005. IT IS THE STOCK FUNDS: sectors, foreign
+  stocks and property +0.94 (EEM, VNQ, XLF, XLK largest); bond funds +0.19 (nothing at the next
+  open); gold, silver, oil, commodities -0.19; currencies -0.19. Next open, all 24: +0.47, p 0.001.
+- #345 pattern table, #346 logistic model, #349 look-alike days (models trained on earlier data only):
+  +0.49, +0.55, +0.33; p 0.001, 0.001, 0.0045. They learned the same thing: the logistic model's
+  largest weights are a low close position and a low 5-day return. Edge correlation with the weak
+  close +0.56, +0.63, +0.39. Weaker than the plain rules once bought at the next open (+0.23, +0.32,
+  +0.19) and nearly gone at double costs for two of them. No extra.
+- #309 overbought exit (out the day after RSI(2) above 95): +0.41; +0.38 / +0.44; p 0.007. DOES NOT
+  HOLD UP: nothing in the middle third (-0.12), fails bought at the next open (+0.16, p 0.15).
+  INFO (defined after the results, so not a test): holding the four index funds only on days after ANY
+  of the five dip signs (301, 302, 303, 330, 350): in the market 32% of days, +9.4% a year after
+  costs, Sharpe 0.68, worst drop -23%, positive in 25 of 27 years (2025 +15.5%, 2026 +15.4%); holding
+  the funds all the time +10.5%, Sharpe 0.51. Bought at the next open: +8.2%, Sharpe 0.60. Correlation
+  with CHIMERA's picker +0.51 daily, +0.45 monthly: it is stock exposure taken on weak days, so it
+  would add to CHIMERA's drops, not offset them.
+A COIN TREND FILTER:
+- #342 Bitcoin and Ether while above the Ichimoku cloud: +0.92; +1.15 / +0.61; p 0.001. Same return
+  as holding (+54% a year) with Sharpe 1.23 against 0.76 and worst drop -48% against -88%. It sat out
+  2018 (-23% against -77%) and 2022 (-28% against -65%) and gave up part of 2020-21 and 2023-24. A day
+  late: +0.85, p 0.002. 2022-26 alone: +0.59, p 0.03. Works on each coin.
+- #341 Bitcoin and Ether while above the 20-day average: +0.69; +1.00 / +0.25; p 0.0055. Same idea,
+  weaker: 2022-26 alone +0.24 (p 0.23).
+  CAVEAT: the gain is two bear markets avoided, so the real sample is two or three cycles; and it is a
+  relative of the 200-day switch the ledger closed. A pass here does not re-open that.
+A VOLATILITY DIAL:
+- #334 range-forecast dial (half size in the index funds when tomorrow's forecast range is in the top
+  fifth of the past year): +0.13 (Sharpe 0.76 against 0.64); +0.12 / +0.13; p 0.0015. The second dial
+  of 34 to pass. A dial from plain 20-day volatility gives the same 0.76, so the range model adds
+  nothing; worst drop -45% against -50%; ON CHIMERA'S PICKER IT HURTS (0.78 against 0.82).
+
+Not kept, luck p under 0.05: supertrend on coins (0.02; second half +0.15), down 3% in three days
+(0.024), RSI(2) under 10 on coins (0.028), logistic model on 24 funds (0.035; nothing in the second
+half), MACD on coins (0.043).
+Failed outright: every trend indicator on the 24 funds (MACD, parabolic SAR, supertrend, cloud, Aroon,
+CCI, Donchian, Keltner, golden cross: 0 of 9, all scores zero or negative); every bar pattern (narrow
+day, inside day, squeeze, outside day, wide up day, gap above the high, monthly breakout, top of the
+range: 0 of 8); dip rules on Bitcoin and Ether 0 of 4; the range forecast as a buy signal 0 of 2; the
+dip rule on bonds, commodities and currencies.
+
+Read: (1) 250 signals judged, 30 passed the rule. This batch's 13 are three findings, and the big one
+was already known from #211. Counting relatives inflates the number of passes; count findings. (2) What
+the chart signals say: US stock funds (indexes, sectors, foreign, property) bounce after a weak day, the
+weak close is the cleanest way to see it, and about two-thirds of it survives waiting for the next
+open. Trend indicators do nothing on funds. On Bitcoin and Ether a trend filter does not add return but
+halves the worst drop. (3) The dip bounce is stock exposure on weak days: correlated with CHIMERA, not a
+diversifier. (4) Still nothing at 17% a year with a 10% worst drop on its own.
+Not licensed: the "any of five" combination or any other mix of dip signs without a pre-registered test
+(market-on-close and next-open versions, on QuantConnect); other settings, lookbacks or funds for any
+indicator; treating #342 as a strategy or as re-opening the 200-day switch; using #334 on CHIMERA.

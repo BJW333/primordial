@@ -1,0 +1,160 @@
+
+  SIGNAL BENCH, BATCH 5 -- real data: 50 signals judged
+    # signal                           grp  from       to         kind   score 1st half 2nd half 2x cost own Sharpe  luck p  verdict
+  301 RSI(2) under 10                  IDX  2000-06-01 2026-11-13 edge   +0.67    +0.68    +0.68   +0.63      +0.74  0.0005  KEEP
+  302 weak close                       IDX  2000-06-01 2026-11-13 edge   +0.78    +1.03    +0.46   +0.68      +0.87  0.0005  KEEP
+  312 weak close, 24 funds             X    2007-05-01 2026-11-13 edge   +0.75    +0.98    +0.45   +0.55      +0.89  0.0005  KEEP
+  350 three of five dip signs          IDX  2000-06-26 2026-11-13 edge   +0.70    +0.82    +0.56   +0.67      +0.75  0.0005  KEEP
+  342 above the cloud, coins           COIN 2017-11-03 2026-10-31 edge   +0.92    +1.15    +0.61   +0.90      +1.23  0.0010  KEEP
+  345 pattern table                    IDX  2004-01-05 2026-11-13 edge   +0.49    +0.52    +0.46   +0.32      +0.76  0.0010  KEEP
+  346 logistic model, index funds      IDX  2002-01-03 2026-11-13 edge   +0.55    +0.67    +0.41   +0.45      +0.73  0.0010  KEEP
+  334 range-forecast dial              IDX  2005-01-04 2026-11-13 dial   +0.13    +0.12    +0.13   +0.12      +0.76  0.0015  KEEP
+  330 bottom of the 20-day range       IDX  2000-06-26 2026-11-13 edge   +0.48    +0.54    +0.41   +0.45      +0.56  0.0040  KEEP
+  349 look-alike days                  IDX  2005-01-04 2026-11-13 edge   +0.33    +0.36    +0.30   +0.17      +0.65  0.0045  KEEP
+  341 above the 20-day average, coins  COIN 2017-09-06 2026-10-31 edge   +0.69    +1.00    +0.25   +0.63      +1.13  0.0055  KEEP
+  303 under the lower band             IDX  2000-06-26 2026-11-13 edge   +0.42    +0.33    +0.52   +0.40      +0.48  0.0065  KEEP
+  309 overbought exit                  IDX  2000-06-01 2026-11-13 edge   +0.41    +0.38    +0.44   +0.34      +0.55  0.0070  KEEP
+  340 supertrend, coins                COIN 2017-08-28 2026-10-31 edge   +0.64    +0.99    +0.15   +0.63      +1.08  0.0195  no
+  305 down 3% in three days            IDX  2000-06-02 2026-11-13 edge   +0.34    +0.49    +0.15   +0.32      +0.39  0.0240  no
+  336 RSI(2) under 10, coins           COIN 2017-08-20 2026-10-31 edge   +0.53    +0.73    +0.30   +0.44      +0.70  0.0280  no
+  347 logistic model, 24 funds         X    2008-04-11 2026-11-13 edge   +0.26    +0.42    +0.00   +0.13      +0.47  0.0345  no
+  339 MACD, coins                      COIN 2017-09-20 2026-10-31 edge   +0.46    +0.63    +0.23   +0.42      +0.97  0.0430  no
+  304 10-day closing low               IDX  2000-06-16 2026-11-13 edge   +0.23    +0.30    +0.16   +0.21      +0.42  0.0715  no
+  311 RSI(2) under 10, 24 funds        X    2007-05-01 2026-11-13 edge   +0.24    +0.29    +0.18   +0.16      +0.39  0.0720  no
+  343 three down days, coins           COIN 2017-08-21 2026-10-31 edge   +0.39    +0.82    -0.07   +0.29      +0.60  0.0780  no
+  314 three down days, 24 funds        X    2007-05-01 2026-11-13 edge   +0.19    +0.19    +0.21   +0.10      +0.37  0.0945  no
+  310 RSI(14) swing                    IDX  2000-06-19 2026-11-13 edge   +0.21    +0.19    +0.23   +0.21      +0.27  0.1179  no
+  348 logistic model, coins            COIN 2021-01-02 2026-10-31 edge   +0.20    +0.23    +0.17   -0.04      +0.47  0.1339  no
+  306 washout day                      IDX  2000-06-29 2026-11-13 edge   +0.17    +0.29    +0.10   +0.16      +0.25  0.1469  no
+  344 narrowest day of 7, coins        COIN 2017-10-06 2026-10-31 edge   +0.18    +0.29    +0.01   +0.03      +0.42  0.1739  no
+  335 wide day expected, coins         COIN 2020-09-10 2026-10-31 edge   +0.22    +0.72    -0.44   +0.09      +0.66  0.1884  no
+  307 stochastic turning up            IDX  2000-06-27 2026-11-13 edge   +0.14    +0.12    +0.16   +0.13      +0.27  0.1939  no
+  313 band swing, 24 funds             X    2007-05-09 2026-11-13 edge   +0.18    +0.12    +0.25   +0.17      +0.35  0.2384  no
+  337 weak close, coins                COIN 2017-08-18 2026-10-31 edge   -0.04    -0.10    +0.05   -0.20      +0.23  0.3103  no
+  333 wide day expected                IDX  2005-01-04 2026-11-13 edge   +0.05    +0.01    +0.10   +0.02      +0.37  0.3423  no
+  316 parabolic SAR                    X    2007-05-24 2026-11-13 edge   -0.05    -0.27    +0.22   -0.09      +0.60  0.4948  no
+  315 MACD                             X    2007-05-30 2026-11-13 edge   -0.05    -0.21    +0.15   -0.09      +0.52  0.5217  no
+  323 golden cross                     X    2008-01-25 2026-11-13 edge   -0.04    +0.08    -0.27   -0.04      +0.70  0.5527  no
+  319 Aroon                            X    2007-05-17 2026-11-13 edge   -0.09    -0.00    -0.19   -0.11      +0.58  0.5692  no
+  317 supertrend                       X    2007-05-01 2026-11-13 edge   -0.08    -0.03    -0.16   -0.10      +0.63  0.5752  no
+  318 above the cloud                  X    2007-08-01 2026-11-13 edge   -0.11    -0.02    -0.24   -0.14      +0.66  0.5977  no
+  308 first up day after 3 down        IDX  2000-06-07 2026-11-13 edge   -0.10    -0.10    -0.10   -0.14      +0.11  0.6132  no
+  321 Donchian 55 / 20                 X    2007-06-29 2026-11-13 edge   -0.11    -0.05    -0.18   -0.12      +0.58  0.6137  no
+  332 monthly breakout                 X    2007-06-01 2026-11-13 edge   -0.11    -0.02    -0.22   -0.12      +0.49  0.6292  no
+  327 outside day up                   IDX  2000-06-02 2026-11-13 edge   -0.12    -0.01    -0.29   -0.16      +0.15  0.6572  no
+  322 Keltner breakout                 X    2007-05-09 2026-11-13 edge   -0.21    -0.25    -0.16   -0.23      +0.38  0.7701  no
+  329 top of the 20-day range          X    2007-05-09 2026-11-13 edge   -0.27    -0.37    -0.15   -0.34      +0.37  0.7776  no
+  320 CCI above 100                    X    2007-05-09 2026-11-13 edge   -0.31    -0.39    -0.21   -0.39      +0.27  0.8126  no
+  326 squeeze, then breakout           X    2007-11-27 2026-11-13 edge   -0.24    -0.30    -0.16   -0.26      +0.28  0.8381  no
+  338 band swing, coins                COIN 2017-09-06 2026-10-31 edge   -0.32    -0.44    -0.16   -0.34      +0.11  0.8386  no
+  324 narrowest day of 7, uptrend      IDX  2000-08-08 2026-11-13 edge   -0.30    -0.39    -0.19   -0.42      +0.02  0.8481  no
+  328 wide up day                      X    2007-05-14 2026-11-13 edge   -0.34    +0.10    -0.70   -0.39      -0.09  0.8721  no
+  331 open above yesterday's high      IDX  2000-06-01 2026-11-13 edge   -0.42    -0.46    -0.38   -0.62      -0.34  0.8746  no
+  325 inside day, then breakout        X    2007-05-01 2026-11-13 edge   -0.45    -0.71    -0.08   -0.53      -0.06  0.9475  no
+      #301 share of days in: 0.1; score with #211's days taken out: 0.12
+      #302 share of days in: 0.2; score with #211's days taken out: 0.43
+      #303 share of days in: 0.05; score with #211's days taken out: 0.2
+      #304 share of days in: 0.38; score with #211's days taken out: -0.21
+      #305 share of days in: 0.07; score with #211's days taken out: -0.01
+      #306 share of days in: 0.06; score with #211's days taken out: -0.08
+      #307 share of days in: 0.15; score with #211's days taken out: -0.08
+      #308 share of days in: 0.15; score with #211's days taken out: -0.1
+      #309 share of days in: 0.9; score with #211's days taken out: 0.41
+      #310 share of days in: 0.08; score with #211's days taken out: 0.01
+      #311 share of days in: 0.11
+      #312 share of days in: 0.2
+      #313 share of days in: 0.22
+      #314 share of days in: 0.1
+      #315 share of days in: 0.51
+      #316 share of days in: 0.55
+      #317 share of days in: 0.57
+      #318 share of days in: 0.56
+      #319 share of days in: 0.43
+      #320 share of days in: 0.26
+      #321 share of days in: 0.4
+      #322 share of days in: 0.29
+      #323 share of days in: 0.66
+      #324 share of days in: 0.11
+      #325 share of days in: 0.08
+      #326 share of days in: 0.15
+      #327 share of days in: 0.13
+      #328 share of days in: 0.11
+      #329 share of days in: 0.37
+      #330 share of days in: 0.18
+      #331 share of days in: 0.22
+      #332 share of days in: 0.34
+      #333 share of days in: 0.47
+      #334 share of days in: 0.9
+      #335 share of days in: 0.45
+      #336 share of days in: 0.11
+      #337 share of days in: 0.13
+      #338 share of days in: 0.25
+      #339 share of days in: 0.52
+      #340 share of days in: 0.49
+      #341 share of days in: 0.51
+      #342 share of days in: 0.45
+      #343 share of days in: 0.1
+      #344 share of days in: 0.08
+      #345 share of days in: 0.44
+      #346 share of days in: 0.29
+      #347 share of days in: 0.12
+      #348 share of days in: 0.34
+      #349 share of days in: 0.48
+      #350 share of days in: 0.06; score with #211's days taken out: 0.29
+
+  score: edge = Sharpe of (signal - the same funds at the signal's average size); dial = Sharpe(signal) - Sharpe(fixed size).
+  luck p = share of 2000 broken versions scoring at least as well. KEEP = passes a 10% false-discovery cut across all 250 signals judged in batches 1-5, score > 0 in both halves and at double costs, own return positive at double costs, 100+ active days.
+  VERDICT, BATCH 5: KEEP #301, #302, #312, #350, #342, #345, #346, #334, #330, #349, #341, #303, #309
+  INFO (not a verdict): earlier signals whose luck p still passes the cut across all 250: #1, #3, #38, #39, #55, #65, #67, #69, #102, #110, #112, #137, #139, #140, #201, #202, #211, #216, #221, #251, #287, #292, #297
+
+  NOTES ON THE KEEPS (written after the verdict; descriptions, not new verdicts)
+  THE DIP FAMILY IN US INDEX FUNDS (#301, 302, 303, 330, 350, 309 and the three models 345, 346, 349)
+    #211 S&P rule #211 on the 4 index funds: on 9% of days; next-day return on those days +0.26% against +0.02% on the rest; by third +0.80 (2000-2009) / +0.60 (2009-2018) / +0.85 (2018-2026)
+        bought at the NEXT OPEN: score +0.47, halves +0.71 / +0.16, double costs +0.43, own Sharpe +0.57, luck p 0.0060
+    #301 RSI(2) under 10: on 10% of days; next-day return on those days +0.24% against +0.02% on the rest; by third +0.93 (2000-2009) / +0.17 (2009-2018) / +0.78 (2018-2026)
+        bought at the NEXT OPEN: score +0.38, halves +0.54 / +0.19, double costs +0.34, own Sharpe +0.48, luck p 0.0100
+    #302 weak close: on 20% of days; next-day return on those days +0.19% against +0.01% on the rest; by third +1.12 (2000-2009) / +0.58 (2009-2018) / +0.54 (2018-2026)
+        bought at the NEXT OPEN: score +0.67, halves +0.98 / +0.28, double costs +0.57, own Sharpe +0.76, luck p 0.0010
+    #303 under the lower band: on 5% of days; next-day return on those days +0.26% against +0.03% on the rest; by third +0.35 (2000-2009) / +0.28 (2009-2018) / +0.60 (2018-2026)
+        bought at the NEXT OPEN: score +0.26, halves +0.32 / +0.19, double costs +0.24, own Sharpe +0.32, luck p 0.0609
+    #330 bottom of the 20-day range: on 18% of days; next-day return on those days +0.15% against +0.02% on the rest; by third +0.56 (2000-2009) / +0.54 (2009-2018) / +0.38 (2018-2026)
+        bought at the NEXT OPEN: score +0.43, halves +0.46 / +0.39, double costs +0.40, own Sharpe +0.51, luck p 0.0070
+    #350 three of five dip signs: on 6% of days; next-day return on those days +0.35% against +0.02% on the rest; by third +0.95 (2000-2009) / +0.37 (2009-2018) / +0.67 (2018-2026)
+        bought at the NEXT OPEN: score +0.45, halves +0.76 / +0.07, double costs +0.43, own Sharpe +0.51, luck p 0.0050
+    #309 overbought exit: on 10% of days; next-day return on those days -0.02% against +0.05% on the rest; by third +0.52 (2000-2009) / -0.12 (2009-2018) / +0.71 (2018-2026)
+        bought at the NEXT OPEN: score +0.16, halves +0.09 / +0.24, double costs +0.09, own Sharpe +0.51, luck p 0.1499
+    #345 pattern table: on 44% of days; next-day return on those days +0.09% against +0.02% on the rest; by third +0.73 (2004-2011) / -0.02 (2011-2019) / +0.62 (2019-2026)
+        bought at the NEXT OPEN: score +0.23, halves +0.41 / +0.08, double costs +0.06, own Sharpe +0.59, luck p 0.0270
+    #346 logistic model, index funds: on 29% of days; next-day return on those days +0.12% against +0.02% on the rest; by third +0.67 (2002-2010) / +0.34 (2010-2018) / +0.60 (2018-2026)
+        bought at the NEXT OPEN: score +0.32, halves +0.50 / +0.13, double costs +0.22, own Sharpe +0.55, luck p 0.0140
+    #349 look-alike days: on 48% of days; next-day return on those days +0.08% against +0.02% on the rest; by third +0.58 (2005-2012) / -0.23 (2012-2019) / +0.42 (2019-2026)
+        bought at the NEXT OPEN: score +0.19, halves +0.32 / +0.03, double costs +0.01, own Sharpe +0.56, luck p 0.0410
+    how alike they are (correlation of each one's daily edge with #211's and with the weak close #302):
+        #301: +0.79 / +0.41; #302: +0.28 / +1.00; #303: +0.55 / +0.35; #330: +0.47 / +0.34; #350: +0.76 / +0.48; #309: +0.19 / +0.19; #345: +0.29 / +0.56; #346: +0.39 / +0.63; #349: +0.34 / +0.39
+    what the logistic model (#346) learned, weights per one standard deviation (minus = buy when low): close position -0.067; 5-day return -0.054; distance from 200-day +0.038; RSI(2) +0.037; range against normal +0.017; 20-day return +0.004; volatility against 1-year -0.001; 1-day return +0.001
+    ANY of the five dip signs (301, 302, 303, 330, 350), INFO only: in 32% of days; +9.4% a year after costs, own Sharpe +0.68, worst drop -23%; holding the four funds all the time +10.5% a year, Sharpe +0.51; bought at the next open +8.2% a year, Sharpe +0.60
+        correlation with CHIMERA's picker: +0.51 daily, +0.45 monthly
+        by year: positive in 25 of 27; worst 2001 -7.8%, best 2003 +25.9%; last five: 2022 +7.8%, 2023 +11.8%, 2024 +3.9%, 2025 +15.5%, 2026 +15.4%
+  #312 WEAK CLOSE ON 24 FUNDS
+    stock funds (EFA EEM VNQ and 9 sectors): after a weak close +0.192% next day against +0.006%; score +0.94, by third +1.59 (2007-2013) / +0.19 (2013-2020) / +0.68 (2020-2026); bought at the next open +0.71
+    bond funds (TLT IEF LQD HYG TIP): after a weak close +0.039% next day against +0.009%; score +0.19, by third +0.27 (2007-2013) / -0.22 (2013-2020) / +0.44 (2020-2026); bought at the next open -0.05
+    gold, silver, oil, commodities (GLD SLV USO DBC DBA): after a weak close +0.015% next day against +0.026%; score -0.19, by third -0.55 (2007-2013) / -0.13 (2013-2020) / +0.18 (2020-2026); bought at the next open -0.35
+    currencies (UUP FXE): after a weak close +0.010% next day against +0.002%; score -0.19, by third -0.14 (2007-2013) / -0.22 (2013-2020) / -0.24 (2020-2026); bought at the next open -0.34
+    all 24, bought at the NEXT OPEN: score +0.47, halves +0.73 / +0.13, double costs +0.27, luck p 0.0010
+    gap by fund (% next day after a weak close minus other days): EEM +0.34, VNQ +0.33, XLF +0.27, XLK +0.26, EFA +0.19, XLE +0.17, XLP +0.14, XLI +0.13, XLY +0.12, XLU +0.11, XLB +0.10, XLV +0.06, TLT +0.04, LQD +0.04, DBA +0.04, HYG +0.03, UUP +0.03, GLD +0.02, TIP +0.02, IEF +0.02, USO -0.01, FXE -0.01, DBC -0.06, SLV -0.06
+  #334 RANGE-FORECAST DIAL (half size in the index funds when tomorrow's forecast range is in the top fifth of the past year)
+    Sharpe 0.76 with the dial against 0.64 at a fixed size; by third +0.16 (2005-2012) / +0.09 (2012-2019) / +0.08 (2019-2026); worst drop -45% against -50%; at half size 20% of days
+    acted on a day late: Sharpe 0.71
+    the same dial (from the S&P fund) on CHIMERA's picker: Sharpe 0.78 against 0.82
+    for comparison, the same dial built from plain 20-day volatility (INFO; batch 2's volatility dials failed): Sharpe 0.76 against 0.64
+  COIN TREND: #342 above the cloud and #341 above the 20-day average (Bitcoin and Ether)
+    #342 above the cloud, coins: +54% a year, Sharpe 1.23, worst drop -48%; holding both all the time +54%, Sharpe 0.76, worst drop -88%; in 45% of days
+        by year (compounded), signal / holding: 2017: +123% / +136%; 2018: -23% / -77%; 2019: +74% / +42%; 2020: +205% / +395%; 2021: +154% / +199%; 2022: -28% / -65%; 2023: +69% / +123%; 2024: +41% / +83%; 2025: +20% / -6%; 2026: +15% / -17%
+        Bitcoin alone: score +0.92, Sharpe 1.20 against 0.74 holding
+        Ether alone: score +0.71, Sharpe 0.99 against 0.70 holding
+        acted on a day late: score +0.85, halves +1.23 / +0.33, luck p 0.0020. 2022-2026 only: score +0.59, own Sharpe +0.74, luck p 0.0300
+    #341 above the 20-day average, coins: +51% a year, Sharpe 1.13, worst drop -50%; holding both all the time +56%, Sharpe 0.78, worst drop -88%; in 51% of days
+        by year (compounded), signal / holding: 2017: +139% / +188%; 2018: -13% / -77%; 2019: +71% / +42%; 2020: +292% / +395%; 2021: +104% / +199%; 2022: -32% / -65%; 2023: +34% / +123%; 2024: +55% / +83%; 2025: -5% / -6%; 2026: +14% / -17%
+        Bitcoin alone: score +0.49, Sharpe 1.00 against 0.81 holding
+        Ether alone: score +0.68, Sharpe 0.98 against 0.69 holding
+        acted on a day late: score +0.62, halves +0.89 / +0.23, luck p 0.0160. 2022-2026 only: score +0.24, own Sharpe +0.42, luck p 0.2328

@@ -464,6 +464,28 @@ Sources for batch 4 (looked up tonight):
 - Named without a link (from memory, not looked up tonight): every other paper named in the table.
 
 
+## RESULTS, batch 5 (run 2026-11-17, `scripts/signal_bench5.py`, log `logs/signal_bench5.txt`)
+All 50 judged (rules frozen in commit 6b96b35; fake-price run kept nothing; no signal uses later data).
+250 signals have now been judged on one scorecard; 30 passed the rule. Thirteen in this batch, which are
+three findings:
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 302 | Weak close in US index funds: close in the bottom fifth of the day's range, hold the next day | KEEP: +0.19% next day against +0.01%; every third of 2000-2026; +0.67 bought at the next open | The same finding as #211, in its strongest form |
+| 301, 350, 330, 303 | RSI(2) under 10; three of five dip signs; bottom of the 20-day range; under the lower band | KEEP | The same finding; the first two are mostly #211's own days |
+| 312 | Weak close on 24 funds | KEEP | It is the stock funds (sectors, foreign, property). Nothing in bonds, commodities, currencies |
+| 345, 346, 349 | Pattern table, logistic model, look-alike days | KEEP | They learned the dip bounce and are weaker than the plain rule; no extra |
+| 309 | Overbought exit | KEEP by the rule | Does not hold up bought at the next open |
+| 342, 341 | Bitcoin and Ether while above the cloud / above the 20-day average | KEEP: same return as holding, worst drop -48% against -88% | Two bear markets avoided is the whole gain; a relative of the closed 200-day switch |
+| 334 | Range-forecast dial | KEEP: Sharpe 0.76 against 0.64 | No better than a plain volatility dial; hurts on CHIMERA's picker |
+| 340, 305, 336, 347, 339 | Supertrend on coins, down 3% in three days, RSI(2) on coins, logistic model on 24 funds, MACD on coins | Luck p 0.02-0.05, not kept | |
+| the other 32 | | No | |
+
+Trend indicators on the 24 funds: 0 of 9. Bar patterns: 0 of 8. Dip rules on coins: 0 of 4.
+Holding the four index funds only after any of the five dip signs (INFO, defined after the results): in
+the market 32% of days for +9.4% a year, Sharpe 0.68, worst drop -23%, 25 of 27 years positive; but its
+monthly correlation with CHIMERA is +0.45, so it is not a diversifier.
+
 ## BATCH 5 (added 2026-11-17): 50 chart signals (301-350): dips, trend indicators, ranges, direction models
 Blake, 10:38 and 11:00 ET: "50 more signals: ranges, indicators, prediction, directional prediction; do
 research, then test them". The list, groups and pass rule were fixed in a plan before any run (project

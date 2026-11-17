@@ -1,0 +1,129 @@
+"""
+signal_catalog.py -- writes docs/SIGNAL_CATALOG.md: every signal created in Primordial's signal scorecard
+(batches 1-5), its numbers and its verdict, from the per-signal result files in out/signal_bench*/.
+The verdicts are the ones each batch recorded at the time; the second-look notes are from the ledger.
+
+  python3.10 scripts/signal_catalog.py
+"""
+import json
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(HERE, "archive"))
+import signal_bench as sb  # noqa: E402
+
+ROOT = sb.ROOT
+BATCH = [("1", "signal_bench", "5e28332"), ("2", "signal_bench2", "ea91c5a"), ("3", "signal_bench3", "176a2cf"),
+         ("4", "signal_bench4", "b36dc09"), ("5", "signal_bench5", "6b96b35")]
+KEEP = {1, 39, 3, 55, 65, 69, 67, 112, 137, 102, 140, 201, 211, 221, 287, 251, 297, 301, 302, 312, 350, 342, 345, 346, 334, 330, 349, 341, 303, 309}
+LEG = {38: "first half negative", 110: "negative at double costs", 139: "second half negative", 202: "second half negative"}
+WORK = {  # finding -> [(id, what it is, numbers, catch)]
+    "A. US stock funds bounce the day after a weak day": [
+        (302, "Index funds (SPY, QQQ, IWM, DIA) the day after a close in the bottom fifth of the day's range", "+0.19% next day against +0.01%; every third of 2000-2026; still +0.67 bought at the next open", "The cleanest form of the finding"),
+        (211, "S&P fund for one day after three down days in a row", "+0.26% against +0.03%; 32 of 34 years; +5.3% a year for being invested 8% of days; worst drop 18%", "Buys at the close; known trader's rule; absent before the 1990s"),
+        (301, "Index funds the day after RSI(2) is under 10", "+0.24% against +0.02%", "Mostly #211's own days"),
+        (350, "Index funds the day after three of five dip signs agree", "+0.35% on 6% of days", "Second half weak when bought at the next open"),
+        (330, "Index funds the day after a close in the bottom quarter of the 20-day range", "+0.15% against +0.02%; holds bought at the next open", ""),
+        (303, "Index funds the day after a close under the lower Bollinger band", "+0.26% on 5% of days", "Weaker bought at the next open"),
+        (312, "Weak close on 24 funds", "Stock funds (sectors, foreign, property): score +0.94", "Nothing in bonds, commodities or currencies"),
+    ],
+    "B. Bond funds rise into month-end": [
+        (3, "Pension rebalancing: bonds do better into month-end when stocks beat bonds during the month", "Small, steady in both halves of 2002-2026", "Small"),
+        (55, "Long Treasury fund (TLT) on the last 4 trading days of the month", "+3.8% a year, Sharpe 0.65, 19 of 25 years", "Negative in 10 of the 13 month-ends to October 2026"),
+        (102, "Corporate-bond fund (LQD) on the last 4 trading days", "+2.8% a year, Sharpe 0.70", "Same bet as #55 (correlation 0.70)"),
+    ],
+    "C. Avoid the coins speculators are crowded into": [
+        (67, "Coins in their first month on Binance lag", "New coins trail seasoned ones by about 11% a month", "An avoid rule, not a trade"),
+        (137, "The 10 longest-listed of the 30 most-traded coins", "+31% a year against -7% for the 30", "No better than Bitcoin alone; worst drop 83%"),
+        (140, "The 3 of 13 large coins with the lowest futures funding", "Sharpe 1.07 against Bitcoin's 0.55", "Mostly 2021 and 2024; worst drop 87%"),
+        (297, "The 3 of 13 large coins with the least futures against spot volume", "+83% a year against +52% for the 13; 5 of 6 years", "Worst drop 69%; one exchange"),
+    ],
+    "D. A trend filter on Bitcoin and Ether": [
+        (342, "Hold Bitcoin and Ether only while above the Ichimoku cloud", "Same +54% a year as holding; Sharpe 1.23 against 0.76; worst drop -48% against -88%", "The gain is two bear markets avoided; relative of the closed 200-day switch"),
+        (341, "Hold them only while above the 20-day average", "Sharpe 1.13 against 0.78; worst drop -50%", "Same idea, weaker since 2022"),
+    ],
+}
+NOT_NOW = {39: "Crypto late-evening hours: only improves the timing of trades made anyway; tested without costs",
+           65: "Bitcoin funding carry with a switch: off since early 2025",
+           1: "Overnight-persistence stock picker: the picks are tiny speculative stocks",
+           69: "Overnight persistence across 48 funds: fading; costs eat it",
+           112: "Financial-conditions size dial: unverified, the index is rewritten each week with later data",
+           334: "Range-forecast dial: no better than a plain volatility dial; hurts on CHIMERA's picker",
+           345: "Pattern table: learned the dip bounce (finding A); weaker than the plain rule",
+           346: "Logistic model on index funds: learned the dip bounce; weaker than the plain rule",
+           349: "Look-alike days: learned the dip bounce; nearly gone at double costs"}
+NOT_REAL = {201: "Same-month seasonality in 49 industries: nothing in 1960-89 or since 2010",
+            221: "Small caps in January: dead since the 1990s",
+            287: "Bitcoin bounce after a 3% hourly fall: nothing since 2022",
+            251: "Last week's 20 worst large stocks: market exposure, +2.7% a year once removed",
+            309: "Overbought exit: fails bought at the next open; nothing in 2009-2018"}
+
+
+def main():
+    rows, tested = {}, 0
+    for b, d, _ in BATCH:
+        p = os.path.join(ROOT, "out", d)
+        rows[b] = [json.load(open(os.path.join(p, f))) for f in sorted(os.listdir(p)) if f.endswith(".json")]
+        rows[b] = sorted([r for r in rows[b] if "missing" not in r], key=lambda r: r["id"])
+        tested += len(rows[b])
+    name = {r["id"]: r["name"] for b in rows for r in rows[b]}
+    unt = {i: v for i, v in sb.NOT_RUN.items() if i not in name}
+    work = sum(len(v) for v in WORK.values())
+    assert work + len(NOT_NOW) + len(NOT_REAL) == len(KEEP), (work, len(NOT_NOW), len(NOT_REAL))
+    o = ["# Signal catalog: every signal created in Primordial", "",
+         "Written by `scripts/signal_catalog.py` from the result files in `out/signal_bench*/`. Re-run it after any new batch.",
+         "Ideas, sources and the reasoning behind each signal: `docs/SIGNAL_IDEAS.md`. Full write-up of each batch: `MECHANISM_MAP.md`.", "",
+         "## Count", "| | Signals |", "|---|---|",
+         f"| Ideas written down | {tested + len(unt)} |", f"| Tested on the scorecard | {tested} |", f"| Passed the test rule | {len(KEEP)} |",
+         f"| Work today after a second look | {work} ({len(WORK)} separate findings) |",
+         f"| Passed and real, but not usable now or nothing extra | {len(NOT_NOW)} |", f"| Passed the rule, not real | {len(NOT_REAL)} |",
+         f"| Beat luck but failed one leg of the rule | {len(LEG)} |", f"| Written down, not testable on free data | {len(unt)} |", "",
+         "The scorecard: each signal's return is compared with holding the same thing at a fixed size. To pass it must beat 2,000 broken",
+         "versions of itself (same positions moved in time, or random picks) at a 10% false-discovery cut across every signal tested so far,",
+         "be positive in both halves of its history and at double trading costs, earn a positive return of its own, and have 100+ active",
+         "periods. Rules are frozen in a commit before the real run. A pass is a candidate, not a strategy: none has had its own",
+         "pre-registered strategy test yet, and nothing reaches 17% a year with a 10% worst drop on its own.", "",
+         f"## 1. Work today ({work} signals, {len(WORK)} findings)"]
+    for k, v in WORK.items():
+        o += ["", f"**{k}**", "| # | Signal | Numbers | Catch |", "|---|---|---|---|"] + [f"| {i} | {a} | {b} | {c} |" for i, a, b, c in v]
+    o += ["", "Finding A is stock exposure taken on weak days: its monthly correlation with CHIMERA is about +0.45, so it is not a diversifier.",
+          "", f"## 2. Passed and real, but not usable now or nothing extra ({len(NOT_NOW)})", "| # | Signal and why not |", "|---|---|"]
+    o += [f"| {i} | {v} |" for i, v in NOT_NOW.items()]
+    o += ["", f"## 3. Passed the rule, not real on a second look ({len(NOT_REAL)})", "| # | Signal and why not |", "|---|---|"]
+    o += [f"| {i} | {v} |" for i, v in NOT_REAL.items()]
+    o += ["", f"## 4. Beat luck but failed one leg of the rule ({len(LEG)})", "| # | Signal | Failed on |", "|---|---|---|"]
+    o += [f"| {i} | {name[i]} | {v} |" for i, v in LEG.items()]
+    o += ["", "## 5. Every tested signal, with its numbers",
+          "Score: for most signals, the Sharpe of (signal minus the comparison); for size dials, Sharpe with the dial minus Sharpe at a fixed size.",
+          "Luck: the share of broken versions that scored at least as well (lower is better). Verdict: as recorded when the batch was run."]
+    for b, d, fr in BATCH:
+        o += ["", f"### Batch {b} ({len(rows[b])} signals; `scripts/{d}.py`, log `logs/{d}.txt`, rules frozen at {fr})",
+              "| # | Signal | Kind | From | To | Score | 1st half | 2nd half | 2x costs | Own Sharpe | Luck | Verdict |", "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for r in rows[b]:
+            i = r["id"]
+            v = ("PASS" + (": works today" if any(i == x[0] for w in WORK.values() for x in w) else ": not usable now" if i in NOT_NOW else ": not real")
+                 if i in KEEP else "beat luck, failed a leg" if i in LEG else "close" if r["p"] < 0.05 else "no")
+            o.append(f"| {i} | {r['name']} | {r['kind']} | {r['start'][:4]} | {r['end'][:4]} | {r['T']:+.2f} | {r['T_h1']:+.2f} | {r['T_h2']:+.2f} | {r['T_2x']:+.2f} |"
+                     f" {r['own_sh']:+.2f} | {r['p']:.4f} | {v} |")
+    o += ["", f"## 6. Written down, not testable on free data ({len(unt)})", "| # | Signal | What it needs |", "|---|---|---|"]
+    o += [f"| {i} | {v[0]} | {v[1]} |" for i, v in sorted(unt.items())]
+    o += ["", "## 7. What the tests say",
+          "- The passes are few findings seen many ways: batch 5's 13 passes are 3 findings, one of them already known.",
+          "- What works is forced or paid flow (month-end bond buying), a crowd habit in stock funds (the bounce after weak days), avoiding",
+          "  whatever is new, hot or crowded in coins, and stepping out of coins in downtrends.",
+          "- Trend indicators on funds: 0 of 9. Bar patterns: 0 of 8. Size dials: 2 of 34. Macro and cross-market lead-lag: 0 of about 17.",
+          "  Sky, weather and calendar lore: 0 of 8. Fear gauges: 0 of 12. Company events from filings: 0 of 9.",
+          "- A fake-price run kept 1 signal of 100 from pure noise: expect about one false pass per large batch, so every pass is taken apart.",
+          "", "## 8. Open follow-ups (none started)",
+          "1. Finding A on QuantConnect: the weak close (#302) and three down days (#211), at-the-close and next-open orders, rules fixed in advance.",
+          "2. One \"quiet coins\" test (#137, #140, #297) on another exchange's coins; with and without the trend filter (#342) as a separate, pre-registered question.",
+          "3. Bond month-end (#55, #102) on 1990-2002 Treasury yields and other countries' bond funds.",
+          "4. #112 on as-published data (needs a free FRED API key).", ""]
+    open(os.path.join(ROOT, "docs", "SIGNAL_CATALOG.md"), "w").write("\n".join(o))
+    print(f"  docs/SIGNAL_CATALOG.md written: {tested} tested, {len(KEEP)} passed, {work} work today in {len(WORK)} findings, {len(unt)} untested")
+
+
+if __name__ == "__main__":
+    main()
