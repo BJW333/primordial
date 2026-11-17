@@ -897,3 +897,76 @@ the open-gap family and a 15-minute crypto family.
 Sources for batch 7: no new papers looked up; the rules are standard intraday constructions (session
 average price, time-of-day windows, overnight against daytime, volume against the same half hour's
 norm, taker-buy share). Earlier sources for the dip bounce and the coin trend are under batches 5 and 6.
+
+
+## BATCH 8 (added 2026-11-17): 50 signals that are not in a textbook (601-650)
+Blake, 12:43 ET: "find 50 more and do research; be really creative, create something new, and test them".
+Exact rules: header of `scripts/signal_bench8.py`, frozen before the run. After 500 signals more textbook
+rules only re-find the same four findings, so this batch asks new questions: can a rule check itself;
+what makes the dip bounce bigger; do the findings add up when combined; and five data sources not used
+before (Cboe implied correlation and dispersion indexes, the hump in the yield curve, the Bitcoin order
+book since 2023, daily fund volume). Odds: the conditional dips (611-640) will mostly pass as relatives of
+the known bounce, so what matters is each pair against its other half; everything else about 5%.
+Tried and not available: liquidation data (not in Binance's archive), exact ex-dividend days (the file on
+disk has months only), GDELT news tone (the service refused repeated requests).
+
+| # | Signal | Family | The idea / source |
+|---|---|---|---|
+| 601 | Self-checking dip, 24 funds | self-checking | Signal momentum (Ehsani and Linnainmaa 2022, for factors); here a rule polices itself fund by fund |
+| 602 | Self-checking trend, 24 funds | self-checking | The same for the trend rule, which failed on these funds as a whole |
+| 603 | Dip or trend, 24 funds | self-checking | Let each fund choose its own rule |
+| 604 | Self-checking dip, 8 coins | self-checking | The dip rule failed on coins; does it pay where it has been paying? |
+| 605 | Self-checking trend, 8 coins | self-checking | The trend rule worked on coins; does the self-check add? |
+| 606 | Dip or trend, 8 coins | self-checking | Let each coin choose |
+| 607 | Self-checking bounce, 100 years | self-checking | The bounce did not exist before the 1990s: would a self-check have known? |
+| 608 | Best dip sign of the year | self-checking | Which dip sign to use: let the last year decide |
+| 609 | Dip rule in a choppy market | self-checking | The dip bounce IS negative day-to-day correlation; trade it only while that holds (my own) |
+| 610 | Trend rule in a trending market | self-checking | The mirror for trend (my own) |
+| 611 | Weak close with panic | bigger bounce? | Is the bounce a fear premium? Batch 4: paid more when VIX was high |
+| 612 | Weak close without fear | bigger bounce? | The other half |
+| 613 | Weak close, bonds up | bigger bounce? | Flight to safety |
+| 614 | Weak close, bonds down | bigger bounce? | Forced selling of everything |
+| 615 | Broad weak day (6+ sectors) | bigger bounce? | Batch 6: the bounce belongs to the market, not the laggard |
+| 616 | Narrow weak close (3 or fewer sectors) | bigger bounce? | The other half |
+| 617 | Weak close above the 200-day average | bigger bounce? | Batch 6 hint: dips paid more in downtrends |
+| 618 | Weak close under the 200-day average | bigger bounce? | The other half |
+| 619 | Weak close in a rough month | bigger bounce? | Volatility as the driver |
+| 620 | Weak close in a calm month | bigger bounce? | The other half |
+| 621 | Bond month-end with the pension trigger | combined findings | #3 said when, #55 said where: put them together |
+| 622 | Uncrowded coins with the trend gate | combined findings | Finding C with finding D's gate; listed as an open follow-up |
+| 623 | Least speculative coins with the trend gate | combined findings | The same on #297's picks |
+| 624 | Coin crash bounce in an uptrend | combined findings | Finding E split by finding D |
+| 625 | Coin crash bounce in a downtrend | combined findings | The other half |
+| 626 | Weak close -> overnight when fear is high | combined findings | Batch 7: the bounce is half overnight; batch 4: paid more when feared |
+| 627 | Weak close in the last 4 days of a month | bigger bounce? | Month-end rebalancing sells what rose |
+| 628 | Weak close in the first 4 days of a month | bigger bounce? | New-month inflows |
+| 629 | Implied correlation high | new data, cross-market | Driessen, Maenhout, Vilkov 2009: correlation risk is priced; Cboe publishes the index |
+| 630 | Dispersion priced high | new data, cross-market | Cboe dispersion index (2014-); my own use |
+| 631 | Hump in the yield curve | new data, cross-market | Curvature of the yield curve forecasts bond returns (Cochrane and Piazzesi 2005, simplified) |
+| 632 | CHIMERA: drop the 5 highest-beta picks | inside CHIMERA | Momentum picks crash together when they are the high-beta ones |
+| 633 | Stocks up with VIX up: out | new data, cross-market | Trader's warning sign (R); Macroption has counted how rare it is |
+| 634 | Stocks down with VIX down | new data, cross-market | The mirror (R) |
+| 635 | 9-day fear above 1-month fear | new data, cross-market | Very near-term fear above one-month fear (R) |
+| 636 | Dip score | bigger bounce? | One graded reading instead of three yes/no rules (my own) |
+| 637 | Weak close on heavy volume | bigger bounce? | Capitulation volume (R) |
+| 638 | CHIMERA: drop the 5 most correlated picks | inside CHIMERA | Crowded picks: drop the ones that all move together (my own) |
+| 639 | Bids outweigh offers (1%) | new data, cross-market | Order-book imbalance moves prices at short horizons; does a day's average say anything about tomorrow? (my own) |
+| 640 | Weak close on light volume | bigger bounce? | Quiet selling (my own) |
+| 641 | Near-term correlation fear | new data, cross-market | Curve inversion, in correlation instead of volatility (my own) |
+| 642 | Deep bids outweigh offers (5%) | new data, cross-market | The same deeper in the book |
+| 643 | US weak close -> foreign funds overnight | new data, cross-market | Foreign markets are closed at the US close: the gap carries the US mood (my own, from batch 6's #385) |
+| 644 | US strong close -> foreign funds overnight | new data, cross-market | The mirror |
+| 645 | Leveraged-fund flow | new data, cross-market | Leveraged funds must buy at the close after a big up day (Cheng and Madhavan 2009) |
+| 646 | Weak S&P day: sectors that fell most | new data, cross-market | Which sectors to hold for the bounce |
+| 647 | Weak S&P day: sectors that fell least | new data, cross-market | The other half |
+| 648 | Broad coin dip | new data, cross-market | A market-wide coin dip, since single-coin dips do not bounce |
+| 649 | Coin dip on a weak stock day | new data, cross-market | Stocks and coins sold together |
+| 650 | Coins while tech stocks trend | new data, cross-market | Risk appetite read from tech stocks (my own) |
+
+Sources for batch 8 (looked up):
+- Factor momentum: https://econpapers.repec.org/RePEc:bla:jfinan:v:77:y:2022:i:3:p:1877-1919 ; https://quantpedia.com/a-deeper-look-into-factor-momentum/
+- Price of correlation risk: https://ideas.repec.org/a/bla/jfinan/v64y2009i3p1377-1406.html ; Cboe implied correlation paper: https://cdn.cboe.com/resources/indices/documents/Implied_Correlation-WhitePaper-v1.0.5.pdf
+- VIX and S&P moving the same way: https://macroption.com/vix-spx-same-direction
+- Order-book imbalance in crypto: https://towardsdatascience.com/price-impact-of-order-book-imbalance-in-cryptocurrency-markets-bf39695246f6 ; https://arxiv.org/pdf/2602.00776
+- Dividend month premium (the ex-day idea that could not be tested): https://econpapers.repec.org/RePEc:eee:jfinec:v:109:y:2013:i:3:p:640-660
+- Named without a link: Cochrane and Piazzesi 2005; Cheng and Madhavan 2009.
