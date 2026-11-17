@@ -5,6 +5,7 @@ Start here. One line per idea: what it was, whether it worked, and where the det
 - Every script and what it does: `scripts/INDEX.md`. Rules and pass bar are at the top of each script.
 - Raw output of each run: `logs/` and `logs/archive/`. Signed rule sheets: `prereg/`.
 - Last updated 2026-11-16. Add a line here whenever a test closes.
+- Next candidates: `docs/SIGNAL_IDEAS.md` (50 untested signal ideas, ranked, with sources).
 - Checked 2026-11-16: 88 stored results were re-run from the cached data; none changed verdict
   (`docs/AUDIT_2026-11-16.md` section 8).
 
