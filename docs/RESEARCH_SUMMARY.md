@@ -83,12 +83,12 @@ Did nothing or hurt (each tried at least once, most several times)
 Pattern: the add-ons that helped change HOW MUCH is held according to risk. The ones that try to
 choose WHEN to get in or out almost never helped. What sizing buys is a smaller drop, not more return.
 
-## Signal scorecard (2026-11-16 / 17): 400 signals judged the same way
+## Signal scorecard (2026-11-16 / 17): 500 signals judged the same way
 `docs/SIGNAL_CATALOG.md` lists every signal and its verdict; `docs/SIGNAL_IDEAS.md` has the ideas, sources
-and results by batch. 423 ideas; 400 were testable on free data and were judged by `scripts/signal_bench.py`
-(22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100), `signal_bench5.py` (50)
-and `signal_bench6.py` (150). Seventy-six passed the rule; none is a strategy yet. They are four findings
-seen many ways (batches 5 and 6 added 59 passes and no new finding):
+and results by batch. 523 ideas; 500 were testable on free data and were judged by `scripts/signal_bench.py`
+(22), `signal_bench2.py` (28), `signal_bench3.py` (50), `signal_bench4.py` (100), `signal_bench5.py` (50),
+`signal_bench6.py` (150) and `signal_bench7.py` (100, intraday). Eighty passed the rule; none is a strategy
+yet. They are four findings seen many ways, plus one thin fifth (batches 5-7 added 63 passes):
 - Stocks bounce the day after the market has a weak day (#211, #302, #374 and about 40 relatives). In US
   index funds, sector funds, the largest single stocks, and foreign stock funds. Cleanest form: the weak
   close. About two-thirds of it is left when bought at the next open, except in foreign funds, where it is
@@ -110,8 +110,18 @@ Tallies: trend rules outside coins 0 of 39; bar patterns 0 real of 50; size dial
 cross-market lead-lag 0 of about 17; sky, weather and calendar lore 0 of 8; fear gauges 0 of 12; company
 events from filings 0 of 9. Batch 4's fake-price run kept one signal of 100 from noise: expect about one
 false pass per large batch.
-The dip, trend and bar-pattern family is mapped. More signals of that kind would add passes, not findings;
-the next step is a pre-registered strategy test of the dip bounce and of the coin trend filter.
+- Thin fifth: large coins bounce in the 6 hours after a 6% fall in 6 hours (#596). One pass, most of it
+  in 2021, and it needs fills in a falling market.
+Intraday (batch 7, 30-minute bars of index funds and hourly bars of coins, for a strategy trading about
+10 times a week): the dip bounce is earned about 40% the night after a weak close and about half in the
+next session from 10:30 on, none in the first hour. Late-day weakness is bought back overnight (#541,
+#539): about 6 trades a week over four funds at about +0.08% a trade after costs. Weakness during the
+session continues into the close. Nothing that trades inside the session survives costs: momentum,
+same-session dips, time-of-day windows, volume, range, fund against fund, session lead-lag in coins,
+fast coin trends.
+The dip, trend, bar-pattern and intraday families are mapped. More signals of these kinds would add
+passes, not findings; the next step is pre-registered strategy tests: the dip bounce with closing- and
+opening-auction orders on QuantConnect, and the coin trend filter.
 
 ## Add-ons: every change bolted onto an idea to improve it, and what it did (compiled 2026-11-16)
 Detail for each is in `MECHANISM_MAP.md` under the script named. "Helped" means on the test as run.

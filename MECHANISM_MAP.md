@@ -2404,3 +2404,99 @@ any mix of dip signs or of trend rules without its own pre-registered test; othe
 #385's at-the-close numbers as achievable without testing real closing-auction fills on QuantConnect;
 re-opening the 200-day switch; any further signal batches on dips, trends or patterns (this family is
 mapped: a seventh batch would add passes, not findings).
+
+
+## SIGNAL BENCH, BATCH 7 (100 intraday signals, 501-600: 30-minute bars of 4 index funds, hourly bars of coins) -- 4 KEEP by the rule: late-day weakness in index funds is bought back overnight (#541, #539), a coin crash bounce (#596), a slow hourly coin trend (#568); nothing else intraday survives costs 2026-11-17
+scripts/signal_bench7.py, frozen at commit d8665f8 before any real-data run (fake-price run kept
+nothing; --check scrambles all data after a random moment and no position before it moves, for all 100:
+logs/signal_bench7_noise.txt). Log: logs/signal_bench7.txt (with after-the-verdict notes from
+scripts/signal_bench7_notes.py). Ideas: docs/SIGNAL_IDEAS.md, "BATCH 7". Not hand-signed (Blake, 12:14
+ET: "100 more signals for a total of 500 that can be used as indicators in a strategy that is higher
+frequency, say 10 trades a week; test those").
+Data: 30-minute bars of SPY, QQQ, IWM, DIA from Alpaca, 2016-02 to 2026-11 (a day = the overnight gap
+plus 13 bars; 1 bp a side); hourly Binance bars of Bitcoin and Ether 2017-10 to 2026-10 (5 bp) and of 8
+large coins 2020-10 to 2026-10 (10 bp). Keys were passed on the command line and are in no file.
+LUCK TEST FOR INTRADAY RULES (fixed before the run): a broken version is the same positions moved by
+whole days, so it keeps the rule's hours and tests only the condition; pure time-of-day rules are
+rotated inside the day. Pass rule as before, false-discovery cut across all 500 signals of batches 1-7,
+100+ trades per member.
+
+KEEP by the rule (score; halves; luck p; trades a week over the group; net return per trade):
+- #541 index fund held overnight after an UP day that closed under its day's average price: +1.13;
+  +1.54 / +0.68; p 0.0005; 2.5 a week; +0.088%. 57% of trades gain; alone +2.8% a year, Sharpe 1.18,
+  worst drop -4%, 10 of 11 years.
+- #539 held overnight after the last half hour fell 0.3%+: +0.88; +1.13 / +0.60; p 0.014; 1.8 a week;
+  +0.188%. 59% gain; alone +4.3% a year, Sharpe 0.90, worst drop -7%, 9 of 11 years. Daily results
+  +0.72 correlated with weak close -> overnight.
+  SAME IDEA, NOT KEPT: weak close -> overnight (#502: +0.77, both halves, p 0.037; +0.089% a trade,
+  3.7 a week), three down days -> overnight (#505: +0.71, p 0.036), weak close -> overnight and
+  first hour (#507: +0.57, p 0.10). The luck test here is hard on overnight rules: it compares with
+  other nights, and every night earned: all nights in the four funds made +12.2% a year before
+  costs in 2016-2026 (a plain down day -> overnight scores +0.47 and is no better than other nights).
+  INFO (put together after the results, so not a test): any of #541, #539, #502 -> overnight: 6.2
+  trades a week over the four funds, 57% gain, +0.080% a trade after 1 bp a side, +6.3% a year,
+  Sharpe 1.01, worst drop -9%; +4.7% a year at 2 bp a side. By year: 2016 +2.2, 2017 +6.2, 2018
+  +1.0, 2019 +0.3, 2020 +30.3, 2021 +6.9, 2022 +1.3, 2023 +4.8, 2024 +10.7, 2025 -1.2, 2026 +5.0.
+  Half of it is 2020. Correlation with CHIMERA's picker +0.25 daily, +0.09 monthly. By fund: QQQ
+  +0.109% a trade, IWM +0.095%, SPY +0.075%, DIA +0.039%.
+- #596 any of 8 large coins for 6 hours after it falls 6%+ in 6 hours: +0.82; +0.95 / +0.71; p
+  0.0005; 5.3 a week; +0.74% after 10 bp a side. 1,683 trades, 61% gain, median +0.90%, worst -46%.
+  By year (summed): 2020 +5, 2021 +86, 2022 +14, 2023 +17, 2024 +28, 2025 -1, 2026 +6. Positive on 7
+  of 8 coins (SOL +1.23% a trade, BNB +0.91, DOGE +0.84, ADA +0.75, XRP +0.67, BTC +0.54, ETH +0.37,
+  LTC -0.04). The 10 best trades are 19% of the total. An hour late 71% is left, two hours late 40%;
+  at 30 bp a side 46% is left. CAVEATS: its two relatives did not hold up (#287 Bitcoin after a 3%
+  hour: nothing since 2022; #401 a coin the day after an 8% fall: mostly 2021); it buys into
+  falling markets, where real fills are worse than a bar's close.
+- #568 Bitcoin and Ether while the 20-hour average is above the 100-hour: +0.70; +1.11 / +0.07; p
+  0.0015; 2.2 a week; +0.92% a trade (34% of trades gain). +54% a year, Sharpe 1.19, worst drop -58%
+  against holding's +57%, 0.79, -87%. The coin trend filter (#342, #407) on a 4-day clock. WEAK
+  LATELY: 2025 -19% against -6% holding, 2026 -21% against -16%.
+
+WHERE THE DIP BOUNCE IS EARNED (the question 501-508 were built to answer). After a weak close in the
+index funds, daily bars 2016-2026: the night after +0.099% (other nights +0.036%); the next day's
+session +0.079% (other sessions -0.001%); the night after that +0.065% (others +0.044%). 2000-2015:
++0.074 (0.021), +0.118 (-0.034), +0.062 (0.024). On 30-minute bars the session's part is all after
+10:30 (+0.067% a trade net; beats luck, p 0.001, but gone at double costs) and the first hour is
+nothing (-0.022%). So: about 40% the night after, about half the next session from 10:30, none in the
+first hour. CLARIFICATION of the batch 5 and 6 notes: "bought at the next open" there meant bought at the
+next open and held to the open after (the session plus the following night); that is why about
+two-thirds was left. The claim stands; the wording was loose.
+
+WHAT FAILED (96 of 100), by kind:
+- Same-session dips in index funds: down 1% at noon, at 14:00, at 15:00 -> to the close (-0.56 to
+  -0.64), weak at 15:30 -> last half hour (-0.77), first hour down, gap down, a falling bar, three
+  falling bars, 30-minute RSI, lower band, under the day's average price, afternoon washout: all
+  negative. Weakness during the session CONTINUES into the close; the bounce starts after it.
+- Intraday strength: first hour up, above the average price, day's high late, three rising bars
+  (-1.49), gap up, up 1% at noon, a rising bar: all negative after costs.
+- Time of day: first half hour, 10-11, 12-13, last hour, last half hour: -0.78 to -1.57. There is no
+  half hour worth paying 2 bp a round trip for.
+- Volume, range and cross-fund rules (heavy first or last bar, 2x-volume bars, quiet morning, quiet or
+  wild first hour, narrow day, weakest or strongest fund at noon, bonds against stocks at noon): no.
+- Other overnight rules: up day -> overnight, last bar up -> overnight, strong close -> first hour,
+  above the average price on a down day, heavy last bar: no.
+- Coins: every hourly dip rule on Bitcoin and Ether (6-hour falls, RSI, lower band, 72-hour low,
+  capitulation hour, sellers in control); every fast trend rule (50-hour and 200-hour averages, 24-,
+  72-, 168-hour momentum, hourly MACD, 24-hour average price, Kaufman: scores -2.52 to +0.54, none
+  through both halves and double costs); bursts; the three sessions as time-of-day rules; session
+  lead-lag (US -> Asia, Asia -> Europe, Europe -> US); weekend -> Monday; trend and dip together;
+  the stronger of Bitcoin and Ether daily; on 8 coins the weakest (-1.62) and the two strongest
+  (-0.30) daily, the 200-hour average, the Bitcoin gate, buyers in control (-2.66).
+- Beat luck with a positive score but failed a leg: #504 weak close -> next day after 10:30 (costs),
+  #506 three down days -> next open to close (first half -0.13), #529 afternoon thrust (53 trades
+  each), #567 / #570 / #571 / #575 slow hourly coin trends (second half negative).
+
+Read: (1) 500 signals judged, 80 passed the rule. (2) For a strategy trading about 10 times a week,
+the intraday tests leave three usable indicators and they are not new edges: late-day weakness in index
+funds -> buy the close, sell the next open (about 6 trades a week over four funds, about +0.08% a trade
+after costs); after a weak close, also hold the next session from 10:30; and a coin that has just
+fallen 6% in 6 hours -> the next 6 hours (about 5 trades a week over eight coins). (3) Everything that
+trades inside the session loses to costs. At 1 bp a side for funds and 5-10 bp for coins the only
+intraday returns big enough to keep are the overnight gap and crash rebounds. (4) The overnight form
+of the dip bounce has the profile closest to the goal seen so far (as INFO: +6.3% a year, worst drop
+-9%, monthly correlation with CHIMERA +0.09) but half of it is 2020, it is 11 years, and it depends on
+closing- and opening-auction fills that a bar test cannot show.
+Not licensed: the "any of three" overnight combination or any sizing of it before a pre-registered test
+with auction orders on QuantConnect; other thresholds (0.3%, 6%, 6 hours, 20/100) or other funds and
+coins; calling #596 a strategy before a test with order-book fills; further intraday batches (the next
+step is strategy tests of what exists, not more signals).

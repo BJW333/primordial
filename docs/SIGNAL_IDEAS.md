@@ -752,6 +752,32 @@ Sources for batch 6:
 - Named without a link: Crabel (narrow-range days), Bulkowski (bar patterns), Kaufman (adaptive average), Hull (Hull average).
 
 
+## RESULTS, batch 7 (run 2026-11-17, `scripts/signal_bench7.py`, log `logs/signal_bench7.txt`)
+All 100 judged (rules frozen in commit d8665f8; fake-price run kept nothing; no signal uses later data).
+500 signals have now been judged; 80 passed the rule. Four in this batch:
+
+| # | Signal | Result | The catch |
+|---|---|---|---|
+| 541 | Index fund held overnight after an up day that closed under its day's average price | KEEP: +0.088% a trade after costs, 57% gain, 10 of 11 years, 2.5 trades a week over 4 funds | Small: +2.8% a year alone |
+| 539 | Index fund held overnight after the last half hour fell 0.3%+ | KEEP: +0.188% a trade, 59% gain, 1.8 trades a week | Much the same nights as the weak close |
+| 596 | Any of 8 large coins for 6 hours after it falls 6%+ in 6 hours | KEEP: +0.74% a trade after costs, 61% gain, 5.3 trades a week, 7 of 8 coins | Most of it in 2021; needs fills in a falling market; two relatives failed before |
+| 568 | Bitcoin and Ether while the 20-hour average is above the 100-hour | KEEP: Sharpe 1.19 against 0.79 holding | The known coin trend on a 4-day clock; losing in 2025 and 2026 |
+| 502, 505, 507 | Weak close / three down days -> overnight | Luck p 0.04-0.10, not kept | Same idea as 541 and 539 |
+| 504, 506, 529, 567, 570, 571, 575 | | Beat luck, failed a leg | |
+| the other 86 | | No | |
+
+What the intraday tests say:
+- The dip bounce after a weak close is earned about 40% the night after and about half in the next
+  session from 10:30 on; the first hour adds nothing.
+- Weakness during the session continues into the close (down 1% at noon, 14:00 or 15:00 -> to the close
+  all lose). The buying comes after the bell.
+- Nothing that trades inside the session survives costs: intraday momentum, same-session dips,
+  time-of-day windows, volume spikes, first-hour range, fund against fund, bonds against stocks.
+- On coins, fast trend rules, hourly dip rules, sessions and lead-lag between sessions all fail.
+- For about 10 trades a week the usable indicators are: late-day weakness in index funds -> buy the
+  close and sell the next open (about 6 trades a week; put together after the results it made +6.3% a
+  year with a 9% worst drop, half of it in 2020); and the coin crash bounce (about 5 a week).
+
 ## BATCH 7 (added 2026-11-17): 100 intraday signals (501-600) for a strategy trading about 10 times a week
 Blake, 12:14 ET: "100 more signals for a total of 500 that can be used as indicators in a strategy that is
 higher frequency, say 10 trades a week; test those". Exact rules: header of `scripts/signal_bench7.py`,

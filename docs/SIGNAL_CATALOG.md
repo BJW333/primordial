@@ -6,13 +6,13 @@ Ideas, sources and the reasoning behind each signal: `docs/SIGNAL_IDEAS.md`. Ful
 ## Count
 | | Signals |
 |---|---|
-| Ideas written down | 423 |
-| Tested on the scorecard | 400 |
-| Passed the test rule | 76 |
-| Work today after a second look | 60 (4 separate findings) |
+| Ideas written down | 523 |
+| Tested on the scorecard | 500 |
+| Passed the test rule | 80 |
+| Work today after a second look | 64 (5 separate findings) |
 | Passed and real, but not usable now or nothing extra | 10 |
 | Passed the rule, not real | 6 |
-| Beat luck but failed one leg of the rule | 9 |
+| Beat luck but failed one leg of the rule | 16 |
 | Written down, not testable on free data | 23 |
 
 The scorecard: each signal's return is compared with holding the same thing at a fixed size. To pass it must beat 2,000 broken
@@ -21,7 +21,7 @@ be positive in both halves of its history and at double trading costs, earn a po
 periods. Rules are frozen in a commit before the real run. A pass is a candidate, not a strategy: none has had its own
 pre-registered strategy test yet, and nothing reaches 17% a year with a 10% worst drop on its own.
 
-## 1. Work today (60 signals, 4 findings)
+## 1. Work today (64 signals, 5 findings)
 
 **A. US stock funds bounce the day after a weak day**
 | # | Signal | Numbers | Catch |
@@ -36,6 +36,8 @@ pre-registered strategy test yet, and nothing reaches 17% a year with a 10% wors
 | 374 | Index funds from a weak close until the first up close | Score +0.87, every third; +0.62 bought at the next open | The best-scoring form in batch 6 |
 | 377 | Weak close on 9 US sector funds, 1999-2026 | +0.14% next day against +0.02%; +0.65 bought at the next open | Second half weaker |
 | 385 | Weak close on 11 foreign stock funds, 2004-2026 | +0.22% next day against 0.00%; alone +9.6% a year, Sharpe 1.01, worst drop 16%, 20 of 23 years | Only +0.32 bought at the next open: most of it is the overnight gap, so it must be bought at the close |
+| 541 | INTRADAY: index funds held overnight after an up day that closed under its average price | +0.088% a trade after costs; 57% of trades gain; Sharpe 1.18 alone; 10 of 11 years; 2.5 trades a week over 4 funds | Small: +2.8% a year alone |
+| 539 | INTRADAY: index funds held overnight after the last half hour fell 0.3%+ | +0.188% a trade after costs; 59% gain; 9 of 11 years; 1.8 trades a week | Much the same nights as the weak close |
 | 392 | The 10 largest US stocks the day after three down days | +0.22% against +0.06%; +0.47 bought at the next open | 5 bp a side assumed; the weak close itself does not survive costs in single stocks |
 
 The same finding seen another way (27 more passes; score in brackets; * = holds only when bought at the close, not at the next open): #351 two down days (+0.58), #352 four down days (+0.48), #354 close below the 3-day low (+0.55), #357 fall of 1.5% (+0.40), #363 RSI(3) under 20 (+0.73), #364 RSI(5) under 25 (+0.71), #365 two-day RSI(2) under 35 (+0.60), #366 Williams %R under -90 (+0.74), #367 very weak close (+0.68), #368 weak close two days running (+0.64), #369 weak close on a wide down day (+0.62), #370 20-day closing low (+0.50), #372 RSI(2) dip, out above 5-day avg (+0.48), #373 RSI(2) dip, out above prior high (+0.56), #378 three down days, sectors (+0.43), #379 RSI(2) under 10, sectors (+0.43), #384 sector fell with the S&P (+0.26), #393 RSI(2) under 10, large stocks (+0.29), #394 fall of 3%, large stocks (+0.27), #395 under the lower band, large stocks (+0.43), #353 close below yesterday's low (+0.52)*, #355 gap down and fall (+0.38)*, #380 under the lower band, sectors (+0.38)*, #386 three down days, foreign funds (+0.44)*, #387 RSI(2) under 10, foreign funds (+0.60)*, #389 down 3% in three days, foreign (+0.39)*, #390 under the lower band, foreign (+0.41)*.
@@ -63,7 +65,12 @@ The same finding seen another way (27 more passes; score in brackets; * = holds 
 | 407 | Hold Bitcoin and Ether only while above the 50-day average | +62% a year against +56% holding; Sharpe 1.33 against 0.79; worst drop -55% against -88%; still passes a day late and on 2022-26 alone | The simplest form; trails holding in strong years |
 | 427 | Hold 8 large coins only while Bitcoin is above its cloud | +82% a year against +78%; Sharpe 1.58 against 1.03; worst drop -49% against -78% | 2020-2026 only: one bear market |
 
-The same finding seen another way (11 more passes; score in brackets): #408 above the 100-day average, BTC ETH (+0.70), #409 10-day above 30-day, BTC ETH (+0.82), #410 20-day above 50-day, BTC ETH (+0.68), #411 above 30 days ago, BTC ETH (+0.88), #413 20-day average rising, BTC ETH (+0.67), #418 above the cloud, not overheated (+0.73), #419 conversion above base line, BTC ETH (+0.79), #421 above the cloud, 8 coins (+1.08), #425 above the 50-day average, 8 coins (+1.01), #426 above 30 days ago, 8 coins (+1.03), #496 three up closes, BTC ETH (+0.63).
+The same finding seen another way (12 more passes; score in brackets): #408 above the 100-day average, BTC ETH (+0.70), #409 10-day above 30-day, BTC ETH (+0.82), #410 20-day above 50-day, BTC ETH (+0.68), #411 above 30 days ago, BTC ETH (+0.88), #413 20-day average rising, BTC ETH (+0.67), #418 above the cloud, not overheated (+0.73), #419 conversion above base line, BTC ETH (+0.79), #421 above the cloud, 8 coins (+1.08), #425 above the 50-day average, 8 coins (+1.01), #426 above 30 days ago, 8 coins (+1.03), #496 three up closes, BTC ETH (+0.63), #568 20-hour above 100-hour average (+0.70).
+
+**E. Large coins bounce in the hours after a fast fall**
+| # | Signal | Numbers | Catch |
+|---|---|---|---|
+| 596 | INTRADAY: any of 8 large coins for 6 hours after it falls 6%+ in 6 hours | +0.74% a trade after 10 bp a side; 61% gain; 5.3 trades a week; positive on 7 of 8 coins; 71% of it left entered an hour late | Thin: one pass, with two failed relatives (#287, #401); +86% of its summed return in 2021 against +14, +17, +28, -1, +6 since; needs fills in a falling market (46% left at 30 bp a side) |
 
 Finding A is stock exposure taken on weak days: its monthly correlation with CHIMERA is about +0.45, so it is not a diversifier.
 
@@ -91,7 +98,7 @@ Finding A is stock exposure taken on weak days: its monthly correlation with CHI
 | 309 | Overbought exit: fails bought at the next open; nothing in 2009-2018 |
 | 483 | Inside day on 24 funds: nothing in the middle third; gone bought at the next open |
 
-## 4. Beat luck but failed one leg of the rule (9)
+## 4. Beat luck but failed one leg of the rule (16)
 | # | Signal | Failed on |
 |---|---|---|
 | 38 | volatility cap on picks | first half negative |
@@ -103,6 +110,13 @@ Finding A is stock exposure taken on weak days: its monthly correlation with CHI
 | 403 | RSI(2) dip in an uptrend, coins | second half negative |
 | 417 | 20-day slope up, BTC ETH | second half negative |
 | 420 | above the 10-week average, BTC ETH | second half negative |
+| 504 | weak close -> next day after 10:30 | negative at double costs |
+| 506 | three down days -> next open to close | first half negative |
+| 529 | afternoon thrust -> to the close | too few trades |
+| 567 | above the 200-hour average | second half negative; negative at double costs |
+| 570 | above 72 hours ago | second half negative; negative at double costs |
+| 571 | above 168 hours ago | second half negative |
+| 575 | above the 50-day and 50-hour averages | second half negative; negative at double costs |
 
 ## 5. Every tested signal, with its numbers
 Score: for most signals, the Sharpe of (signal minus the comparison); for size dials, Sharpe with the dial minus Sharpe at a fixed size.
@@ -532,6 +546,110 @@ Luck: the share of broken versions that scored at least as well (lower is better
 | 499 | strong weekly close, BTC ETH | edge | 2017 | 2026 | +0.23 | +0.30 | +0.13 | +0.19 | +0.66 | 0.1974 | no |
 | 500 | inside week, index funds | edge | 2000 | 2026 | -0.03 | -0.21 | +0.17 | -0.05 | +0.13 | 0.5212 | no |
 
+### Batch 7 (100 signals; `scripts/signal_bench7.py`, log `logs/signal_bench7.txt`, rules frozen at d8665f8)
+| # | Signal | Kind | From | To | Score | 1st half | 2nd half | 2x costs | Own Sharpe | Luck | Verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 501 | weak at 15:30 -> last half hour | edge | 2016 | 2026 | -0.77 | -0.63 | -1.00 | -1.15 | -0.68 | 0.5142 | no |
+| 502 | weak close -> overnight | edge | 2016 | 2026 | +0.77 | +0.89 | +0.64 | +0.59 | +0.80 | 0.0365 | close |
+| 503 | weak close -> next first hour | edge | 2016 | 2026 | -0.44 | -0.46 | -0.43 | -0.72 | -0.31 | 0.5672 | no |
+| 504 | weak close -> next day after 10:30 | edge | 2016 | 2026 | +0.14 | +0.10 | +0.19 | -0.03 | +0.52 | 0.0010 | beat luck, failed a leg |
+| 505 | three down days -> overnight | edge | 2016 | 2026 | +0.71 | +0.58 | +0.82 | +0.58 | +0.73 | 0.0355 | close |
+| 506 | three down days -> next open to close | edge | 2016 | 2026 | +0.22 | -0.13 | +0.52 | +0.12 | +0.48 | 0.0100 | beat luck, failed a leg |
+| 507 | weak close -> overnight + first hour | edge | 2016 | 2026 | +0.57 | +0.66 | +0.47 | +0.42 | +0.65 | 0.0985 | no |
+| 508 | down day -> overnight | edge | 2016 | 2026 | +0.47 | +0.53 | +0.41 | +0.19 | +0.52 | 0.3278 | no |
+| 509 | down 1% at noon -> to the close | edge | 2016 | 2026 | -0.62 | -1.02 | -0.08 | -0.73 | -0.39 | 0.6177 | no |
+| 510 | down 1% at 14:00 -> to the close | edge | 2016 | 2026 | -0.56 | -0.72 | -0.35 | -0.72 | -0.41 | 0.5432 | no |
+| 511 | down 1% at 15:00 -> last hour | edge | 2016 | 2026 | -0.64 | -0.84 | -0.36 | -0.83 | -0.55 | 0.4948 | no |
+| 512 | first hour down 0.5% -> rest of day | edge | 2016 | 2026 | -0.51 | -0.49 | -0.53 | -0.64 | -0.16 | 0.3883 | no |
+| 513 | gap down, first bar down -> rest | edge | 2016 | 2026 | -0.50 | -0.82 | -0.22 | -0.60 | -0.23 | 0.5892 | no |
+| 514 | gap down, first bar up -> rest | edge | 2016 | 2026 | -0.01 | -0.37 | +0.39 | -0.09 | +0.21 | 0.0760 | no |
+| 515 | a bar falls 0.4% -> next 2 bars | edge | 2016 | 2026 | -0.93 | -0.91 | -0.98 | -1.31 | -0.67 | 0.3023 | no |
+| 516 | three falling bars -> next bar | edge | 2016 | 2026 | -1.13 | -0.82 | -1.47 | -2.01 | -0.76 | 0.2534 | no |
+| 517 | 30-minute RSI(6) under 15 -> next 2 bars | edge | 2016 | 2026 | -0.30 | -0.08 | -0.54 | -0.56 | -0.09 | 0.1884 | no |
+| 518 | under the 30-minute lower band -> next 2 | edge | 2016 | 2026 | -0.83 | -1.10 | -0.53 | -1.24 | -0.52 | 0.5517 | no |
+| 519 | 0.5% under average price at 14:00 | edge | 2016 | 2026 | -0.08 | +0.17 | -0.45 | -0.20 | +0.02 | 0.1414 | no |
+| 520 | day's low in the 15:00 bar -> to next open | edge | 2016 | 2026 | -0.39 | -0.71 | +0.03 | -0.51 | -0.33 | 0.9745 | no |
+| 521 | morning reversal -> noon to close | edge | 2016 | 2026 | -0.98 | -1.31 | -0.62 | -1.36 | -0.28 | 0.3768 | no |
+| 522 | afternoon washout -> to the close | edge | 2016 | 2026 | -0.13 | +0.14 | -0.64 | -0.22 | -0.05 | 0.3253 | no |
+| 523 | first hour up 0.5% -> rest of day | edge | 2016 | 2026 | -0.13 | -0.42 | +0.19 | -0.26 | +0.18 | 0.0410 | no |
+| 524 | 0.3% above average price at 14:00 | edge | 2016 | 2026 | -0.06 | -0.16 | +0.06 | -0.31 | +0.16 | 0.0135 | no |
+| 525 | day's high in the 15:00 bar -> last half hour | edge | 2016 | 2026 | -0.51 | -0.37 | -0.68 | -1.03 | -0.39 | 0.2234 | no |
+| 526 | three rising bars -> next bar | edge | 2016 | 2026 | -1.49 | -1.85 | -1.15 | -2.58 | -1.04 | 0.6027 | no |
+| 527 | gap up 0.5% -> first hour | edge | 2016 | 2026 | -0.15 | -0.08 | -0.23 | -0.43 | -0.02 | 0.1659 | no |
+| 528 | up 1% at noon -> to the close | edge | 2016 | 2026 | -0.10 | +0.10 | -0.35 | -0.27 | +0.21 | 0.0385 | no |
+| 529 | afternoon thrust -> to the close | edge | 2016 | 2026 | +0.42 | +0.68 | +0.22 | +0.35 | +0.48 | 0.0105 | beat luck, failed a leg |
+| 530 | a bar rises 0.4% -> next 2 bars | edge | 2016 | 2026 | -0.23 | -0.35 | -0.09 | -0.58 | -0.04 | 0.0005 | no |
+| 531 | first half hour | edge | 2016 | 2026 | -0.78 | -0.87 | -0.68 | -1.77 | -0.53 | 0.1839 | no |
+| 532 | 12:00-13:00 | edge | 2016 | 2026 | -1.48 | -1.15 | -1.83 | -2.55 | -1.01 | 0.9870 | no |
+| 533 | last hour | edge | 2016 | 2026 | -1.57 | -1.59 | -1.55 | -2.44 | -1.11 | 0.9925 | no |
+| 534 | last half hour | edge | 2016 | 2026 | -1.56 | -1.48 | -1.72 | -2.61 | -1.27 | 0.9530 | no |
+| 535 | 10:00-11:00 | edge | 2016 | 2026 | -1.55 | -1.55 | -1.55 | -2.40 | -1.10 | 0.9940 | no |
+| 536 | up day -> overnight | edge | 2016 | 2026 | +0.30 | +0.61 | -0.11 | -0.07 | +0.36 | 0.7226 | no |
+| 537 | strong close -> next first hour | edge | 2016 | 2026 | -0.66 | -0.70 | -0.62 | -1.09 | -0.45 | 0.7751 | no |
+| 538 | last bar up 0.3% -> overnight | edge | 2016 | 2026 | -0.38 | -0.66 | +0.18 | -0.44 | -0.37 | 0.9735 | no |
+| 539 | last bar down 0.3% -> overnight | edge | 2016 | 2026 | +0.88 | +1.13 | +0.60 | +0.79 | +0.90 | 0.0140 | PASS: works today |
+| 540 | above average price, down day -> overnight | edge | 2016 | 2026 | -0.09 | +0.06 | -0.26 | -0.26 | -0.05 | 0.8701 | no |
+| 541 | under average price, up day -> overnight | edge | 2016 | 2026 | +1.13 | +1.54 | +0.68 | +0.86 | +1.17 | 0.0005 | PASS: works today |
+| 542 | heavy first bar that falls -> rest | edge | 2016 | 2026 | -0.31 | -0.25 | -0.40 | -0.38 | -0.10 | 0.3393 | no |
+| 543 | heavy first bar that rises -> rest | edge | 2016 | 2026 | -0.16 | -0.76 | +0.30 | -0.23 | +0.04 | 0.2164 | no |
+| 544 | heavy last bar, down day -> overnight | edge | 2016 | 2026 | -0.00 | -0.00 | +0.00 | -0.08 | +0.02 | 0.7356 | no |
+| 545 | 2x-volume bar that falls -> next 2 | edge | 2016 | 2026 | -0.82 | -0.91 | -0.73 | -1.17 | -0.60 | 0.4658 | no |
+| 546 | 2x-volume bar that rises -> next 2 | edge | 2016 | 2026 | -0.66 | -0.95 | -0.40 | -0.99 | -0.47 | 0.2519 | no |
+| 547 | quiet morning -> noon to close | edge | 2016 | 2026 | -0.80 | -1.25 | -0.38 | -1.11 | -0.26 | 0.5342 | no |
+| 548 | quiet first hour -> rest of day | edge | 2016 | 2026 | -0.21 | -0.36 | -0.07 | -0.39 | +0.25 | 0.1819 | no |
+| 549 | wild first hour, upper half -> rest | edge | 2016 | 2026 | -0.18 | -0.45 | +0.28 | -0.25 | +0.00 | 0.2499 | no |
+| 550 | wild first hour, lower half -> rest | edge | 2016 | 2026 | -0.16 | +0.11 | -0.50 | -0.25 | +0.07 | 0.1979 | no |
+| 551 | after the narrowest day of 7 -> open to close | edge | 2016 | 2026 | -0.48 | -0.27 | -0.68 | -0.68 | +0.12 | 0.3188 | no |
+| 552 | weakest fund at noon -> to the close | edge | 2016 | 2026 | -1.33 | -1.66 | -0.98 | -1.79 | -0.47 | 0.6087 | no |
+| 553 | strongest fund at noon -> to the close | edge | 2016 | 2026 | -1.26 | -1.51 | -1.00 | -1.73 | -0.39 | 0.2894 | no |
+| 554 | bonds up, fund down at noon -> to close | edge | 2016 | 2026 | -0.52 | -0.98 | +0.04 | -0.75 | -0.08 | 0.2049 | no |
+| 555 | bonds down, fund down at noon -> to close | edge | 2016 | 2026 | -0.89 | -0.90 | -0.89 | -1.12 | -0.46 | 0.7296 | no |
+| 556 | down 4% over 6 hours -> next 6 | edge | 2017 | 2026 | +0.09 | +0.25 | -0.32 | -0.08 | +0.18 | 0.0860 | no |
+| 557 | hourly RSI(14) under 25, out above 50 | edge | 2017 | 2026 | -0.55 | -0.41 | -0.86 | -0.67 | -0.32 | 0.8996 | no |
+| 558 | under the 20-hour lower band -> next 4 | edge | 2017 | 2026 | -0.90 | -0.69 | -1.32 | -1.62 | -0.55 | 0.6112 | no |
+| 559 | 24-hour return in bottom tenth -> next 12 | edge | 2017 | 2026 | +0.11 | +0.31 | -0.20 | -0.08 | +0.37 | 0.1189 | no |
+| 560 | 72-hour low -> next 6 | edge | 2017 | 2026 | -0.87 | -0.69 | -1.27 | -1.22 | -0.56 | 0.9005 | no |
+| 561 | 3% under the 24-hour average price -> next 6 | edge | 2017 | 2026 | -0.21 | -0.34 | +0.03 | -0.38 | -0.07 | 0.3673 | no |
+| 562 | three falling hours -> next hour | edge | 2017 | 2026 | -0.72 | +0.26 | -2.58 | -2.80 | -0.45 | 0.0005 | no |
+| 563 | capitulation hour -> next 4 | edge | 2017 | 2026 | +0.04 | +0.38 | -0.56 | -0.24 | +0.12 | 0.0510 | no |
+| 564 | sellers in control -> next 6 | edge | 2017 | 2026 | -1.20 | -0.83 | -1.81 | -1.98 | -0.52 | 0.8851 | no |
+| 565 | 1.5% down hour in an uptrend -> next 4 | edge | 2017 | 2026 | +0.06 | +0.44 | -1.10 | -0.30 | +0.16 | 0.0355 | close |
+| 566 | above the 50-hour average | edge | 2017 | 2026 | -0.45 | -0.14 | -0.99 | -1.37 | +0.30 | 0.0445 | no |
+| 567 | above the 200-hour average | edge | 2017 | 2026 | +0.25 | +0.69 | -0.44 | -0.16 | +0.84 | 0.0155 | beat luck, failed a leg |
+| 568 | 20-hour above 100-hour average | edge | 2017 | 2026 | +0.70 | +1.11 | +0.07 | +0.53 | +1.16 | 0.0015 | PASS: works today |
+| 569 | above 24 hours ago | edge | 2017 | 2026 | -0.88 | -0.21 | -2.04 | -2.12 | -0.03 | 0.1084 | no |
+| 570 | above 72 hours ago | edge | 2017 | 2026 | +0.29 | +0.63 | -0.25 | -0.37 | +0.86 | 0.0005 | beat luck, failed a leg |
+| 571 | above 168 hours ago | edge | 2017 | 2026 | +0.54 | +1.04 | -0.22 | +0.13 | +1.05 | 0.0060 | beat luck, failed a leg |
+| 572 | hourly MACD | edge | 2017 | 2026 | -0.18 | +0.18 | -0.78 | -1.13 | +0.46 | 0.0090 | no |
+| 573 | above the 24-hour average price | edge | 2017 | 2026 | -0.78 | -0.67 | -1.01 | -2.21 | +0.04 | 0.0185 | no |
+| 574 | Kaufman average rising, hourly | edge | 2017 | 2026 | -2.52 | -2.91 | -2.08 | -4.36 | -1.26 | 0.9630 | no |
+| 575 | above the 50-day and 50-hour averages | edge | 2017 | 2026 | +0.34 | +0.61 | -0.07 | -0.31 | +0.81 | 0.0065 | beat luck, failed a leg |
+| 576 | 2% up hour -> next 3 | edge | 2017 | 2026 | -0.25 | -0.25 | -0.33 | -0.68 | -0.15 | 0.0375 | no |
+| 577 | up 3% over 6 hours -> next 6 | edge | 2017 | 2026 | +0.03 | +0.02 | +0.04 | -0.33 | +0.22 | 0.0535 | no |
+| 578 | buyers in control -> next 6 | edge | 2017 | 2026 | -0.46 | -0.21 | -0.98 | -1.19 | +0.05 | 0.1634 | no |
+| 579 | 3x-volume up hour -> next 3 | edge | 2017 | 2026 | -0.07 | -0.09 | -0.05 | -0.59 | +0.05 | 0.0240 | no |
+| 580 | 24-hour return in top tenth -> next 12 | edge | 2017 | 2026 | -0.04 | +0.21 | -0.45 | -0.29 | +0.32 | 0.2374 | no |
+| 581 | US hours only | edge | 2017 | 2026 | -1.04 | -0.52 | -1.87 | -2.03 | -0.41 | 0.2704 | no |
+| 582 | Asian hours only | edge | 2017 | 2026 | -1.62 | -1.69 | -1.65 | -2.69 | -0.90 | 0.8976 | no |
+| 583 | European hours only | edge | 2017 | 2026 | -1.29 | -1.32 | -1.38 | -2.53 | -0.79 | 0.4068 | no |
+| 584 | US session up -> next Asian session | edge | 2017 | 2026 | -0.63 | -0.38 | -1.14 | -1.41 | -0.21 | 0.0145 | no |
+| 585 | Asian session down -> European session | edge | 2017 | 2026 | -1.08 | -1.33 | -0.74 | -1.87 | -0.77 | 0.7851 | no |
+| 586 | European session up -> US session | edge | 2017 | 2026 | -0.52 | -0.43 | -0.67 | -1.20 | -0.15 | 0.2269 | no |
+| 587 | weekend up -> Monday | edge | 2017 | 2026 | +0.33 | +0.02 | +0.85 | +0.18 | +0.55 | 0.1954 | no |
+| 588 | weekend down -> Monday | edge | 2017 | 2026 | -0.06 | +0.16 | -0.35 | -0.18 | +0.12 | 0.7751 | no |
+| 589 | uptrend and hourly RSI under 30 -> next 24 | edge | 2017 | 2026 | -0.22 | -0.24 | -0.21 | -0.33 | +0.01 | 0.6092 | no |
+| 590 | downtrend and hourly RSI under 30 -> next 24 | edge | 2017 | 2026 | -0.41 | -0.28 | -0.65 | -0.53 | -0.11 | 0.8096 | no |
+| 591 | uptrend and down 3% in 24 hours -> next 24 | edge | 2017 | 2026 | +0.27 | +0.44 | -0.04 | +0.16 | +0.50 | 0.0855 | no |
+| 592 | stronger of Bitcoin and Ether, daily | edge | 2017 | 2026 | -0.02 | +0.63 | -1.13 | -0.74 | +0.72 | 0.0180 | no |
+| 593 | weakest of 8 coins, daily | edge | 2020 | 2026 | -1.62 | -0.98 | -3.35 | -2.51 | -0.22 | 0.9160 | no |
+| 594 | two strongest of 8 coins, daily | edge | 2020 | 2026 | -0.30 | -0.24 | -0.44 | -1.40 | +0.70 | 0.0065 | no |
+| 595 | above the 200-hour average, 8 coins | edge | 2020 | 2026 | -0.18 | +0.34 | -0.87 | -1.15 | +0.75 | 0.0215 | no |
+| 596 | down 6% over 6 hours -> next 6, 8 coins | edge | 2020 | 2026 | +0.82 | +0.95 | +0.71 | +0.57 | +0.89 | 0.0005 | PASS: works today |
+| 597 | coins while Bitcoin is above its 200-hour | edge | 2020 | 2026 | -0.26 | -0.29 | -0.23 | -1.04 | +0.66 | 0.0880 | no |
+| 598 | buyers in control -> next 6, 8 coins | edge | 2020 | 2026 | -2.66 | -1.90 | -3.68 | -4.99 | -1.44 | 0.8396 | no |
+| 599 | above 168 hours ago, 8 coins | edge | 2020 | 2026 | -0.10 | +0.28 | -0.61 | -1.08 | +0.81 | 0.0090 | no |
+| 600 | hourly RSI swing, 8 coins | edge | 2020 | 2026 | +0.10 | +0.47 | -0.39 | -0.16 | +0.36 | 0.1319 | no |
+
 ## 6. Written down, not testable on free data (23)
 | # | Signal | What it needs |
 |---|---|---|
@@ -567,13 +685,17 @@ Luck: the share of broken versions that scored at least as well (lower is better
   roughly half the worst drop. The same rules do nothing on stock, bond or commodity funds or on large stocks (0 of 39).
 - What works is forced or paid flow (month-end bond buying), a crowd habit in stock funds (the bounce after weak days), avoiding
   whatever is new, hot or crowded in coins, and stepping out of coins in downtrends.
+- Intraday (batch 7): the dip bounce is earned the night after and in the next session from 10:30 on; weakness late in the day is
+  bought back overnight. Nothing else intraday survives costs: momentum, same-session dips, time-of-day windows, volume, range,
+  session lead-lag and fast trend rules are all negative. Intraday weakness tends to continue into the close.
 - Trend rules outside coins: 0 of 39. Bar patterns: 0 real of 50. Size dials: 2 of 34. Macro and cross-market lead-lag: 0 of about 17.
   Sky, weather and calendar lore: 0 of 8. Fear gauges: 0 of 12. Company events from filings: 0 of 9.
 - A fake-price run kept 1 signal of 100 from pure noise: expect about one false pass per large batch, so every pass is taken apart.
 
 ## 8. Open follow-ups (none started)
 1. Finding A on QuantConnect: the weak close (#302, #374) and three down days (#211) on index, sector and foreign stock funds, at-the-close
-   and next-open orders, rules fixed in advance.
+   and next-open orders, rules fixed in advance. For a strategy trading about 10 times a week: buy index funds at the close after late-day
+   weakness (#502, #539, #541) and sell at the next open, tested with real closing- and opening-auction fills.
 2. One "quiet coins" test (#137, #140, #297) on another exchange's coins; with and without the trend filter (#407 or #427) as a separate, pre-registered question.
 3. Bond month-end (#55, #102) on 1990-2002 Treasury yields and other countries' bond funds.
 4. #112 on as-published data (needs a free FRED API key).
