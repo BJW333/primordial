@@ -4,7 +4,7 @@ Start here. One line per idea: what it was, whether it worked, and where the det
 - Full numbers, rules and "what is not allowed next": `MECHANISM_MAP.md` (repo root), one entry per test.
 - Every script and what it does: `scripts/INDEX.md`. Rules and pass bar are at the top of each script.
 - Raw output of each run: `logs/` and `logs/archive/`. Signed rule sheets: `prereg/`.
-- Last updated 2026-11-16. Add a line here whenever a test closes.
+- Last updated 2026-11-25. Add a line here whenever a test closes.
 - Signal ideas: `docs/SIGNAL_IDEAS.md` (50 ideas with sources). Batch 1 (22 judged by `scripts/signal_bench.py`): 3 kept as candidates
   (overnight-persistence picker -- not usable as tested; late-evening Bitcoin timing; pension rebalancing), 19 no, 27 not testable yet.
 - Checked 2026-11-16: 88 stored results were re-run from the cached data; none changed verdict
@@ -52,6 +52,7 @@ to CHIMERA and the S&P, in markets that can take $10M+.
 | Small structural ideas | Closed-end fund discounts, low-volatility stocks, mine blasts on seismographs as an output gauge | Fund discounts close to the bar but short of it; the seismic catalogue does not track output |
 | News sentiment | Daily long / short on a vendor's sentiment scores | Zero before costs, -11% a year after |
 | Crypto | 15-minute rules, funding extremes, multi-horizon trend vote, dip timing and dip counts, pump fades, small-coin "before the jump" combinations, volume-spike rides, grids, time-of-day, crash rebounds, breakout ride on the 10 biggest coins | Dips bounce by about the cost of trading; nothing predicts the jump; the breakout ride made 18% a year over five years with a 36% drop and failed its held-back year |
+| Kalshi Bitcoin up / down contracts (15-minute and hourly), 2026-11-24 | 25 rule-based indicators judged against shuffled versions on 45 days of Kalshi prices; a scalper that buys at the ask and sells a minute later; the same on hourly contracts; a rough test of resting orders. Code and data in `~/Desktop/kalshi_scalper`, not in this repo | Three indicators pass and are one effect (the last minute's move carries on for one more minute, +0.3c to +0.5c). In and out costs about 3.8c, so the scalper loses about 3c a trade on both. Resting orders (free on this market) land between -0.8c and +0.9c a contract depending on the place in the line; that version was shelved without a tick-data test. Closed 2026-11-25 (Blake's decision) |
 
 ## Add-ons: what improved an idea, and what did not (compiled 2026-11-16 from the ledger)
 None of these is a strategy. They are changes laid on top of one. "Helped" means it improved the

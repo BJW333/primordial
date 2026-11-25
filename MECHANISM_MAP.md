@@ -2943,3 +2943,92 @@ CAVEATS THAT STAND (not errors; limits of what a bar test can show)
 
 THE LIST AFTER THE AUDIT: 650 judged, 131 pass the rule, 105 hold up on a second look (6 findings), 20
 real but not usable or nothing extra, 6 not real. docs/SIGNAL_CATALOG.md has every one with its numbers.
+
+## KALSHI BTC SCALPER (15-minute and hourly up/down contracts) -- CLOSED by Blake 2026-11-25, 12:22 ET: buy-at-the-ask scalper DEAD; resting-order version shelved unresolved (tested 2026-11-24, off-ledger screen, no PRIMORDIAL trials)
+
+Code and data are NOT in this repo: ~/Desktop/kalshi_scalper (research/permtest.py,
+research/hourly_test.py, research/resting_order_test.py; full tables in
+research/RESULTS.md; downloaded data in research/cache). Nothing was frozen or
+pre-registered: Blake asked in chat (2026-11-24) to turn his old Kalshi
+15-minute bots into a scalper ("buy in, ride a small gain, sell") and to use a
+shuffle test to decide which of the old indicators to keep. No real orders were
+placed. This is the first data on the "Kalshi crypto contracts as a maker" item
+listed as proposed-not-tested on 2026-11-16.
+Data: Kalshi public 1-minute bid/ask for 4,192 settled KXBTC15M markets,
+2026-10-10 -> 2026-11-24 (45 days); Coinbase 1-minute BTC / ETH / SOL. Entries
+only with the contract between 15c and 85c, 3c or less between bid and ask, and
+not in the last two minutes.
+Fees (Kalshi API, read 2026-11-24): crossing the spread costs 0.07 x price x
+(1 - price) a contract (1.75c at 50c); an order that rests and is filled later
+is free on this series. In at the ask and out at the bid: about 3.8c a contract.
+Test: 25 rule-based indicators (17 from the old bots, 8 new from outside
+reading). For each: when it says up or down at the end of a minute, how far the
+contract's price moves that way over the next 1 and 3 minutes and to the close.
+Luck tests, 3,000 runs each, the worse p reported: (a) every market gets the
+readings of another market of the same day and minute; (b) all of a market's
+calls reversed on a coin flip. A pass must hold in the first 30 days and repeat
+in the last 15.
+PASSED (1-minute move in cents per signal, first 30 days / last 15):
+  contract's own last-minute move, followed    +0.30 (p 0.004) / +0.37 (p 0.016)
+  Bitcoin moved, contract not caught up         +0.23 (p 0.013) / +0.35 (p 0.008)
+  Bitcoin direction over the last 60 seconds    +0.26 (p 0.034) / +0.45 (p 0.003)
+All three are one effect: the last minute's move carries on for about one more
+minute. By 3 minutes none holds in both halves. Nothing predicts the close.
+NOT PROVEN: 5-minute Bitcoin momentum (+0.21 p 0.013 / +0.20 p 0.16), ETH/SOL
+leading Bitcoin (5-minute and 1-minute), fair value with measured volatility,
+Bitcoin direction on a volume spike, previous window and Bitcoin direction
+agreeing.
+FAILED: order-flow score and its four parts, RSI, MACD, Bollinger, 15-minute
+momentum, following the previous window, buying the side already ahead,
+following an unusually big Bitcoin move, and "spike fade" (bet against a move
+away from the 5-minute average: -0.23 / -0.28, the wrong way in both halves).
+The old bots gave spike fade the biggest weight (0.40): their combined vote
+scored -0.10c a signal with it and +0.06c without. The old LSTM was noise and
+could never vote up (it needed an output above 0.65; its highest in 45 days was
+0.643); removed. Sentiment, Deribit put/call and order-book rules: no history,
+not tested.
+SCALPER (buy at the ask, sell at the bid a minute later, fee both ways): every
+indicator nets between -3.1c and -4.3c a contract. With the two contract
+signals agreeing by 2c or more the move is +0.5c to +1.0c and the net -2.9c to
+-3.4c. Replay of the built bot on Blake's one 30-minute tick recording
+(2026-06-18): 7 trades, -15c; too few to mean anything.
+HOURLY (KXBTCD, 1,025 markets, the strike nearest Bitcoin each hour, same 45
+days): the same three pass (+0.16 to +0.41, p <= 0.001) and net -3.6c to -3.9c.
+Fair value with measured volatility, held 10 minutes: +0.53 (p 0.001) / +0.68
+(p 0.007), net about -3.1c. Nothing predicts the hourly close. Same fee and
+smaller moves per minute: slightly worse than 15-minute.
+RESTING ORDERS, rough (one order a minute at the bid in the signal's direction,
+cancelled free after a minute, no fee, valued one minute later). Minute bars
+cannot show the place in the line at that price, so both ends were run:
+                                        filled only when price     filled on any trade
+                                        trades through             at the price
+  no signal, both sides                 -1.34c                     +0.37c
+  with the two signals agreeing (2c+)   -0.81c (-0.82 / -0.80)     +0.87c (+0.92 / +0.79)
+  against them                          -1.71c                     -0.13c
+Held to the close with the signals: -0.84c (95% range -1.67 to -0.05) /
++0.93c (+0.15 to +1.82). The signals add about 0.5c a fill at both ends. About
+12% of orders are touched and not traded through; they are the big winners,
+and with the signals a fill on roughly 45% of them is break-even. Outside
+evidence: a bot seller's write-up (botforkalshi.com, 6,298 windows,
+June-August 2026) reports nothing profitable after fees, and live resting
+orders losing about 5.8c a contract (no signal, a different rule; a vendor's
+own figures, not checked).
+Read: (1) the same lesson as every fast test here: the effect is real and a
+fraction of the cost. (2) A longer contract does not help: the fee depends on
+the contract's price, not on how long it runs. (3) The resting-order question
+sits between a small loss and a small gain and cannot be settled on minute bars.
+Limits: one 45-day stretch in which Bitcoin fell from about $83k to $60k (range
+$55k-$85k); minute bars; 25 indicators on one sample (one or two would pass by
+luck, hence the two-halves rule); the Coinbase price was used where Kalshi
+settles on the CF Benchmarks index; the hourly and resting-order screens were
+run once, after the 15-minute results were known.
+Status: CLOSED 2026-11-25 (Blake, 12:22 ET, "yes" when asked whether to close
+the whole idea). The scalper is dead on both series. The resting-order version
+was shelved WITHOUT the tick-data test, so it is unresolved, not disproven: the
+best case is under 1c a contract at small size against professional
+market-makers, and it does not fit the goal of markets that can take $10M+.
+Reopening it needs about 24 hours of tick data first (data/recorder.py in that
+folder records it; never run).
+Not licensed: more indicators on the same 45 days; tuning targets and stops on
+the 30-minute recording; any version that pays the ask, on any timeframe;
+reading the "any trade at the price" column as a result.
