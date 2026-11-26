@@ -4,7 +4,7 @@ Start here. One line per idea: what it was, whether it worked, and where the det
 - Full numbers, rules and "what is not allowed next": `MECHANISM_MAP.md` (repo root), one entry per test.
 - Every script and what it does: `scripts/INDEX.md`. Rules and pass bar are at the top of each script.
 - Raw output of each run: `logs/` and `logs/archive/`. Signed rule sheets: `prereg/`.
-- Last updated 2026-11-25 (long-term portfolio added; STRUCTFLIP added). Add a line here whenever a test closes.
+- Last updated 2026-11-25 (long-term portfolio added; STRUCTFLIP added; Kalshi perps and QuadEnsemble added). Add a line here whenever a test closes.
 - Signal ideas: `docs/SIGNAL_IDEAS.md` (50 ideas with sources). Batch 1 (22 judged by `scripts/signal_bench.py`): 3 kept as candidates
   (overnight-persistence picker -- not usable as tested; late-evening Bitcoin timing; pension rebalancing), 19 no, 27 not testable yet.
 - Checked 2026-11-16: 88 stored results were re-run from the cached data; none changed verdict
@@ -35,6 +35,8 @@ to CHIMERA and the S&P, in markets that can take $10M+.
 | Spinoffs bought 20 days after listing | Passed as frozen, weak on clean data | Not pursued |
 | Long-term portfolio: S&P 500 + gold, levered ~1.45x, stock half sized by CHIMERA's REGIME rule (2026-11-25) | 2005-2026: 15.2% a year, worst drop 31% (S&P 500: 10.5%, 55%); luck test p 0.012; simple 45% SPY + 55% GDE version 14.3%, worst drop 44% | Survivor as a long-term holding, not a CHIMERA companion; `docs/PORTFOLIO_SPY_GOLD.md` |
 | STRUCTFLIP: Blake's SMC fib engine, repaired (2026-11-25). Trend flips on 4-hour bars in SPY QQQ AAPL GLD SLV BTC ETH, no profit targets, risk dial, plus a one-day dip sleeve | Original ran with no working stops: 25.8% a year, worst drop 30%. Final file on QuantConnect 2015-2026: 30.0% a year, worst drop 17.4%; 2021-2026 19.5% / 17.1% (Python test 22.6% / 17.5%). About 80 changes and 110 extra assets tested; skill is in BTC and ETH, the rest is exposure plus the dip bounce | Candidate, fitted to 2021-2026; QuantConnect backtest done, not yet paper traded; `docs/STRUCTFLIP.md` |
+| Kalshi perpetual futures as a trading bot (2026-11-24 / 25): 8 catalog signals, 7 chart setups, 8 positioning setups | Nothing fast survives the spread; market making loses before fees; chart setups are no better than random entries. Three slow ideas hold: coin crash bounce (passed on unseen 2018-2020 at half size), S&P bounce after weak days, fading the crowd's long/short ratio (about 7% a year at a 10% worst drop on 2024-26). None meets the goal alone | Forward paper test running since 2026-11-24 / 25, first reads 2027-05; `docs/KALSHI_PERP_BOTS.md`, `scripts/kperp/forward.py` |
+| QuadEnsemble / TETRAD: four published leveraged-fund strategies at 25% each (2026-11-25) | Timing is real (luck test p < 0.0005; 94% a year on 2013-19) but it is one bet: 221% a year with a 70% worst drop and a 40% worst day. The drawdown can only be sized down. Original had a share-count fault on QuantConnect. Repaired file at 35% size with two dials: 27.7% a year, worst drop 9.3% in the Python test | In progress: v2 file not yet run on QuantConnect; `docs/QUAD_ENSEMBLE.md` |
 
 ## Everything else, by family (all failed unless marked)
 | Family | What was tried | Why it failed |

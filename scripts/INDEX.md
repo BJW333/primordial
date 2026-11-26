@@ -332,3 +332,13 @@ own README. Write-up `docs/PORTFOLIO_SPY_GOLD.md`.
 `scripts/structflip/` -- Python replication of Blake's QuantConnect SMC fib engine and every test behind the final file
 (code faults, about 80 changes, asset groups, commodities, QuantConnect result reader); own README. They are the chat-workspace
 scripts as run (paths point at the chat sandbox). Write-up `docs/STRUCTFLIP.md`. QuantConnect file `qc/structflip_v4.py`.
+
+## Kalshi perps forward paper test (2026-11-24 / 25)
+
+`scripts/kperp/forward.py` -- frozen forward paper test of three bots on Kalshi perps (crash bounce, S&P bounce, crowd fade);
+replays recorded quotes, standalone. Own README. Write-up `docs/KALSHI_PERP_BOTS.md`. The backtests behind it (rounds 1-5) are
+not in the repo (four zips sent in chat).
+
+## QuadEnsemble / TETRAD (2026-11-25)
+
+No scripts in the repo yet: the QuantConnect files and test scripts are in the chat that did the work. Write-up `docs/QUAD_ENSEMBLE.md`.

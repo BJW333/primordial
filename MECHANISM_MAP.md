@@ -3094,3 +3094,113 @@ Corrections recorded in the write-up: the "9 other coins" result of round 1 was 
 Not licensed: re-tuning swing / fib zone / stop / dial target / sleeve weight on 2021-26; miners on by default before a
 long-history run; adding any asset group for its return; quoting 30%/yr as the expectation; calling 2015-20 out-of-sample for coins.
 Open: QuantConnect runs with AllowEquityShorts=true and with the miners option; paper trading (mechanics in months, return in a year+).
+
+## KALSHI PERPS, round 1: catalog signals as an active bot -- 0 of 8 PASS 2026-11-24 (off-repo screen, prereg by hash)
+
+Write-up for all five Kalshi-perp entries: docs/KALSHI_PERP_BOTS.md. Code and logs of rounds 1-5 are NOT in this repo (sent to
+Blake in chat as kperp_tests.zip, kperp_round2.zip, kperp_round3.zip, kperp_round4.zip). Entries copied 2026-11-25 from the chat
+write-ups; numbers not re-run for the copy.
+Public Kalshi perps API (1m bid/ask candles from 2026-06-03, 14-day trade tape, 38 min of live books),
+Coinbase/Binance reference, fees from the 2026-10-19 CFTC filing (crypto 4/2 bp taker/maker at entry, 2/0 at
+$10M 30-day volume; index 0.24/0.12 bp; 98%/100% rebated to 2026-12-31). Rules in kperp/PREREG.md, frozen by
+sha256 d025b583, NOT committed before the run (deviation, recorded).
+
+| cell | result |
+|---|---|
+| dip count N=4, 30m, BTC perp OOS | gross -0.1 bp vs -0.9 any-time, p 0.125; net -4.6 at 2 bp. 1-2 bp effect. DEAD |
+| crash bounce #596, 8 perps | 42 trades, +163 bp net, p 0.0005; fails 100-trade leg. Binance 2021-26 +77 bp (2025 +3). 7 fresh coins +39 bp, p 0.02. OPEN for a forward test |
+| trend gate #568 | no timing gain (p 0.59 / 0.39). DEAD as a gate or a lean |
+| premium lean | +1.0 bp gross, p 0.0085; -3.7 net. Real, under costs |
+| late evening #39 | +2.8 bp in the unseen year (t 0.9); -2.1 on Kalshi quotes. DEAD |
+| Binance lead | quotes already there; -0.5..+0.3 bp on BTC and -1.0..-1.4 on ETH at real bid/ask. DEAD |
+| S&P weak close on US500 perp | +9.6 bp net, both halves, p 0.117 on 2021-26 (0.0005 on 2000-26). 3 down days +35 bp, p 0.0005. Perp cost ~2.5 bp RT. OPEN |
+| market making | resting orders lose before fees (BTC -0.06 bp/fill, -0.53 bp/$ at 10s); sim -0.95 bp/$, 0 of 14 days. DEAD |
+
+Lesson: at 0.3-0.8 bp spreads the fast effects that are real are worth 2 bp or less. Near-zero fees do not make
+them tradeable; they make the market tight enough to price them in.
+
+## KALSHI PERPS, round 2: crash bounce #596 on unseen years + sizing -- EFFECT PASSES, STRATEGY SHORT OF GOAL 2026-11-24 (off-repo, prereg by hash)
+
+PREREG2.md sha256 6b58f583, not committed before the run (deviation, recorded).
+| cell | result |
+|---|---|
+| H1 Binance 2018-2020, original 8 coins, 10 bp a side | 882 trades, +23.2 bp, halves +15 / +31, +3 at 20 bp, luck p 0.0055. PASS |
+| weak spots | t 1.1; ETH -45 bp; March 2020 -76 bp (88 trades); an hour late -18 bp; liquid four +11 bp |
+| H2 size for a 10% worst drop (hourly marks, 15 coins) | none: 1/40 gives +8.7%/yr at -12.8% (2021-26), +4.3% at -9.5% (2018-20). FAIL |
+| H3 S&P bounce bot (3 down days or weak close, US500 perp, seen years) | +8.7%/yr, -22% worst drop 2000-26; 2018 -15% |
+| H4 both on one account | 2021-26 +20%/yr, -14%; 2018-26 +16%/yr, -22%; monthly correlation of the two -0.23 |
+| H5 forward paper test | frozen 2026-11-24 22:30 UTC, scripts/kperp/forward.py replays Kalshi quotes; first read at 50 trades or 2027-05-24 |
+
+Correction: round one's 18% worst drop counted closed trades only; hourly marks give 30% (8 coins at 1/8).
+
+## KALSHI PERPS, round 3: chart-structure setups (sweeps, BOS, FVG, order block, day break, retest) on BTC/ETH/SOL -- 0 of 7 PASS 2026-11-24
+
+Binance 1m 2021-01..2026-11, long+short, stop / 2R target / 24h, Kalshi perp costs (2 bp a side + spread).
+PREREG3.md sha256 79e6586b, not committed before the run (deviation, recorded). Script p9_setups.py (in kperp_round3.zip, not in repo).
+| setup | trades/day | gross bp (random) | net | 2021-23 / 2024-26 | luck p |
+|---|---|---|---|---|---|
+| sweep of prior-day high/low, fade | 2.3 | +3.7 (+0.6) | -2.4 | +1.8 / -6.7 | 0.066 |
+| sweep of Asia range, fade | 2.9 | +3.5 (+0.7) | -2.5 | +0.8 / -5.9 | 0.063 |
+| break of structure | 6.7 | +2.4 (+1.0) | -3.7 | -7.2 / -0.2 | 0.34 |
+| fair-value gap | 18.4 | +0.7 (+0.5) | -5.4 | -5.1 / -5.6 | 0.40 |
+| order block | 14.3 | -1.0 (+0.5) | -7.1 | -7.0 / -7.1 | 0.86 |
+| prior-day break to day end | 2.3 | -1.2 (+0.1) | -7.3 | -6.1 / -8.6 | 0.59 |
+| break and retest | 2.0 | -4.2 (+0.9) | -10.2 | -10.9 / -9.6 | 0.94 |
+Lesson: bracket geometry sets the win rate (1 in 3 at 2R); the setups move it by a point or two. Engine lesson:
+"one trade at a time" with resting orders must cancel causally; the random-walk control caught a +4 bp look-ahead.
+
+## KALSHI PERPS, round 4: positioning setups (OI flush, build, absorb, crowd, big accounts, funding, trapped sweep) -- 1 of 8 PASS 2026-11-24
+
+Binance futures 5m metrics, BTC ETH SOL, 2021-01..2026-11, trailing-percentile thresholds, fixed-time exits,
+2 bp a side + Kalshi spread. PREREG4.md sha256 169d847b (+ addendum), not committed before the run (deviation).
+| setup | trades/day | net bp | halves | luck p | verdict |
+|---|---|---|---|---|---|
+| FLUSH 1h (price dump + OI collapse) | 0.97 | -1.2 (price-only twin +5.8) | +8 / -9 | 0.13 | FAIL |
+| FLUSH 4h | 0.29 | +9.9 (twin -11.9) | +25 / -4 | 0.12 | FAIL |
+| BUILD | 0.71 | -5.0 | -12 / -1 | 0.46 | FAIL |
+| ABSORB | 4.07 | -7.9 | -6 / -9 | 0.84 | FAIL |
+| CROWD fade (global long/short account ratio, 30d 5% extremes, 24h) | 0.76 | +42.9 | +60 / +30 | 0.0005 | PASS |
+| BIG_ACCOUNTS | 0.66 | +6.1 | +21 / -2 | 0.18 | FAIL |
+| FUNDING extreme | 2.52 | -6.3 | -4 / -9 | 0.37 | FAIL |
+| TRAPPED_SWEEP | 0.79 | -11.0 (sweeps without OI rise +4.8, p 0.001) | -18 / -6 | 0.87 | FAIL |
+CROWD on six fresh coins (XRP DOGE ADA LTC BNB LINK): 3,130 trades, +15.3 bp net, p 0.0005, PASS; 3 of 6 positive.
+Account at 1/3 per coin: +42%/yr, -36% worst drop, 2025 -12%. No unseen years. OPEN for a forward test.
+(This CROWD is not the CROWD of the floor-touch and crowd_combo_search entries above; it is Binance's long/short account ratio.)
+
+## KALSHI PERPS, round 5: crowd fade chosen on 2021-23, judged on 2024-26 + forward paper test -- EDGE HALVES, 7%/yr AT A 10% WORST DROP; FORWARD TEST RUNNING 2026-11-25
+
+Script p11_walkforward.py (chat workspace, not in repo). 2024-26 had already been seen, so not blind; it removes the pick-the-winner bias only.
+Ranked on 2021-23 only (t of net per trade): CROWD 3.49, FLUSH_BIG 1.03, BIG_ACCOUNTS 1.08, FLUSH 0.86, the other four negative. Picked: CROWD.
+| cell | result |
+|---|---|
+| CROWD on 2024-01..2026-11 | 907 trades, +29.5 bp net (2021-23: +59.6), t 2.52, luck p 0.0035; 2024 +45, 2025 -6, 2026 +54 |
+| sized on 2021-23 for a 10% worst drop (8% of the account a trade), entered right away | 2024-26: +7.1%/yr, worst drop 9.7% |
+| entered 03:00 UTC next day (Binance's public daily file; what a US bot can do), 13% a trade | 2024-26: +7.9%/yr, worst drop 18.7% |
+Forward paper test, scripts/kperp/forward.py (replays Kalshi's recorded quotes; same ledger whenever run):
+crash bounce + S&P bounce frozen 2026-11-24 22:30 UTC (PREREG2), first read at 50 crash-bounce trades or 2027-05-24;
+crowd fade frozen 2026-11-25 07:00 UTC (PREREG5 sha256 ac53cd69), first read at 100 trades or 2027-05-25.
+Continue only if mean net > 0 and worst marked drop <= 10% (S&P bot: mean net > 0). Run 2026-11-26 00:30 UTC: no trades yet.
+Not licensed: editing the forward rules (a change is a new registration); quoting the three-bot combination (+34%/yr, -18%, seen years,
+after the fact) as a forecast; sizing any of the three above the size its own worst drop allows.
+
+## QUADENSEMBLE / TETRAD (four published leveraged-fund strategies at 25% each: T11, T10, S3, S2) -- TIMING REAL, DRAWDOWN ONLY SIZED DOWN; v2 file not yet run on QuantConnect 2026-11-25 (off-ledger, no PRIMORDIAL trials, IN PROGRESS)
+
+Write-up: docs/QUAD_ENSEMBLE.md. The QuantConnect files (v1, quad_ensemble_v2.py) and the test scripts are NOT in this repo (they are in
+the chat that did the work, still open when this entry was written). Plan PREREG_QUAD.md written in chat before the improvement runs,
+after stage 1 had been seen (so the changes are post-hoc ideas); not committed first (deviation, recorded).
+Python replication (not LEAN), Yahoo daily adjusted prices, 2020-01..2026-11-24, 5 bp a side; outside window 2013-2019.
+| cell | result |
+|---|---|
+| as intended | 221%/yr, worst drop -70% (March 2020), worst day -40%, Sharpe 2.16; years 406, 230, 319, 232, 366, 102, 42 |
+| luck test (positions moved in time, 2,000) | Sharpe 2.31 vs mean 0.43, best 1.23; p < 0.0005; 2024-26 p < 0.001; 2025-26 p 0.046 |
+| 2013-2019 (before the four were written) | 94% / -52%, Sharpe 1.62 (hold TQQQ 52% / -58%) |
+| code fault | default QC prices are adjusted for later reverse splits: UVXY "costs" $30,325 in 2020, share count rounds to 0 at $10k. As QC runs it 194% / -65% (2020 +146%, not +406%) |
+| fixed size (rest T-bills) | 50%: 90% / -42%; 25%: 41% / -23%; 10%: 17% / -9%. Sharpe 2.2 at every size: the yardstick |
+| 17 changes vs the same-return fixed size | PASS: REGIME size dial (113% / -38% vs -49%), drawdown throttle (180% / -40% vs -64%). FAIL: the other 15 |
+| trade at the same close | ideal 381% / -41%; decided at 15:30 and filled at the close 119% / -56% vs 149% / -37% next open (2024-26). DEAD |
+| v2 as shipped (size 0.35 x REGIME x throttle, rest BIL) | 27.7% / -9.3%, Sharpe 2.12, worst day -5.5%; 2013-19 15.8% / -12.7% |
+The four sleeves are one bet: all long 3x tech on 43% of days. REGIME x throttle's edge over plain smaller size is March 2020 (ties in
+2023-26 and 2013-19, worse ulcer index: it failed leg (a) of its own rule and was shipped for the worst-drop cut, and said so).
+Not licensed: re-tuning the two dials or size 0.35 (chosen after the results); reading 2020-24 returns as the expectation (fading: 102, 42);
+running it beside CHIMERA as if unrelated (correlation not tested, expected high).
+Open: first QuantConnect runs (size 1.0, dials off: expect ~226% / -70%; as shipped ~27.7% / -9.3%); then paper trading.
