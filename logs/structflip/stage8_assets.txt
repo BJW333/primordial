@@ -1,0 +1,41 @@
+loaded 110 symbols 3 s
+columns: yearly return % / worst drop %, Sharpe, Calmar. H1 = 2021-23, H2 = 2024-26 (stock tests stop at 2025-12)
+G  his 7 (v3 rules, long only, structure book)  17.9/-14.0 Sh 1.41 Cal 1.28 | H1  14.4/-14.0 Sh 1.19 Cal 1.03 | H2  21.3/-11.0 Sh 1.61 Cal 1.95 
+G  same, to 2025-12                           21.3/-14.0 Sh 1.64 Cal 1.52 | H1  14.4/-14.0 Sh 1.19 Cal 1.03 | H2  32.1/ -7.7 Sh 2.25 Cal 4.16 
+--- groups: alone, then added to his 7
+G1 20 old Coinbase coins ALONE                -0.3/-60.3 Sh 0.16 Cal -0.00 | H1   6.1/-52.8 Sh 0.34 Cal 0.11 | H2  -6.9/-60.3 Sh -0.07 Cal -0.11 | luck: actual 0.39 vs shifted 0.31, p 0.373
+   his 7 + G1                                 10.6/-51.6 Sh 0.47 Cal 0.20 | H1  11.7/-50.5 Sh 0.49 Cal 0.23 | H2   8.9/-51.6 Sh 0.42 Cal 0.17 | avg gross 0.63 max 2.90
+G2 5 large newer coins ALONE                  11.9/-28.2 Sh 0.66 Cal 0.42 | H1  20.7/-28.2 Sh 0.90 Cal 0.73 | H2   5.4/-26.4 Sh 0.40 Cal 0.20 | luck: actual 0.75 vs shifted -0.12, p 0.008
+   his 7 + G2                                 21.9/-25.3 Sh 1.04 Cal 0.87 | H1  24.4/-25.3 Sh 1.02 Cal 0.96 | H2  19.0/-17.2 Sh 1.08 Cal 1.10 | avg gross 0.54 max 2.01
+G3 bonds and dollar ALONE                      0.4/-14.9 Sh 0.11 Cal 0.03 | H1  -0.5/-14.9 Sh -0.07 Cal -0.04 | H2   1.2/-11.1 Sh 0.25 Cal 0.11 | luck: actual 0.30 vs shifted 0.36, p 0.571
+   his 7 + G3                                 17.0/-20.0 Sh 1.29 Cal 0.85 | H1  11.5/-20.0 Sh 0.96 Cal 0.58 | H2  22.7/-13.1 Sh 1.59 Cal 1.73 | avg gross 1.18 max 4.16
+G4 foreign stock funds ALONE                   1.2/-13.3 Sh 0.28 Cal 0.09 | H1  -1.9/-13.3 Sh -0.37 Cal -0.14 | H2   4.8/ -8.6 Sh 0.96 Cal 0.57 | luck: actual 0.37 vs shifted 0.39, p 0.541
+   his 7 + G4                                 17.6/-18.5 Sh 1.30 Cal 0.95 | H1  11.2/-18.5 Sh 0.92 Cal 0.61 | H2  24.4/ -9.3 Sh 1.65 Cal 2.64 | avg gross 0.68 max 1.71
+G5 US broad funds ALONE                       -1.0/-11.5 Sh -0.22 Cal -0.09 | H1  -2.7/-11.5 Sh -0.96 Cal -0.23 | H2   0.7/ -8.2 Sh 0.18 Cal 0.09 | luck: actual -0.23 vs shifted 0.60, p 1.000
+   his 7 + G5                                 16.8/-17.3 Sh 1.26 Cal 0.97 | H1  12.0/-17.3 Sh 0.96 Cal 0.69 | H2  21.8/-12.2 Sh 1.54 Cal 1.78 | avg gross 0.64 max 1.54
+G6 11 sector funds ALONE                      11.9/-12.4 Sh 1.21 Cal 0.96 | H1  10.3/-12.4 Sh 1.10 Cal 0.83 | H2  14.3/-12.1 Sh 1.37 Cal 1.18 | luck: actual 1.16 vs shifted 1.01, p 0.241
+   his 7 + G6                                 24.2/-15.9 Sh 1.48 Cal 1.52 | H1  17.9/-15.9 Sh 1.21 Cal 1.13 | H2  30.8/-13.5 Sh 1.72 Cal 2.29 | avg gross 1.08 max 2.33  BEATS G both halves
+G7 59 single stocks ALONE                     10.3/-31.4 Sh 0.61 Cal 0.33 | H1   8.4/-31.4 Sh 0.53 Cal 0.27 | H2  14.2/-25.6 Sh 0.77 Cal 0.55 | luck: actual 0.67 vs shifted 0.80, p 0.850
+   his 7 + G7                                 20.2/-31.5 Sh 0.81 Cal 0.64 | H1  13.6/-31.5 Sh 0.61 Cal 0.43 | H2  30.7/-26.6 Sh 1.08 Cal 1.15 | avg gross 1.53 max 2.41
+G8 everything (110 assets)                    35.8/-60.6 Sh 0.88 Cal 0.59 | H1  25.4/-60.6 Sh 0.72 Cal 0.42 | H2  51.5/-53.3 Sh 1.08 Cal 0.97 | avg gross 2.64 max 4.82
+his 7 + all 25 added coins                    13.7/-56.3 Sh 0.53 Cal 0.24 | H1  18.1/-56.3 Sh 0.62 Cal 0.32 | H2   8.4/-56.1 Sh 0.40 Cal 0.15 | avg gross 0.66 max 3.87
+years his 7 + all coins: {2021: 38, 2022: -19, 2023: 48, 2024: 83, 2025: -19, 2026: -13} | G: {2021: 12, 2022: -5, 2023: 40, 2024: 48, 2025: 18, 2026: 1}
+G7 stocks alone 2016-04..2020-12: CAGR    7.9%  Sh  0.52  DD  -40.3%  Cal  0.20 | luck actual 0.49 vs shifted 0.72, p 0.977 | years {2016: 35, 2017: 21, 2018: -23, 2019: 14, 2020: 2}
+--- picking / sizing inside a pool (vs G)
+ALL: S1 top half by 60-day volatility         22.0/-51.6 Sh 0.71 Cal 0.43 | H1  20.2/-51.6 Sh 0.67 Cal 0.39 | H2  23.4/-44.7 Sh 0.73 Cal 0.52 | avg gross 0.88 max 3.12
+ALL: S2 top half by 120-day trend efficiency  12.6/-48.3 Sh 0.55 Cal 0.26 | H1   3.9/-48.3 Sh 0.28 Cal 0.08 | H2  26.2/-33.2 Sh 0.93 Cal 0.79 | avg gross 1.51 max 3.33
+ALL: S3 self-check on own paper trades        27.1/-48.0 Sh 0.88 Cal 0.56 | H1  20.5/-48.0 Sh 0.76 Cal 0.43 | H2  36.6/-45.4 Sh 1.03 Cal 0.80 | avg gross 1.92 max 3.72
+ALL: S4 class risk budget                     12.9/-24.6 Sh 1.08 Cal 0.53 | H1   3.3/-24.6 Sh 0.36 Cal 0.14 | H2  28.8/ -7.1 Sh 1.94 Cal 4.05 | avg gross 0.95 max 2.54
+ALL: S5 cluster sizing                        18.6/-29.1 Sh 1.13 Cal 0.64 | H1  11.0/-29.1 Sh 0.74 Cal 0.38 | H2  30.6/-18.5 Sh 1.67 Cal 1.66 | avg gross 1.05 max 2.85
+ALL: S6 at most 10 open positions              9.4/-24.6 Sh 0.64 Cal 0.38 | H1   6.0/-24.6 Sh 0.44 Cal 0.24 | H2  14.8/-15.9 Sh 0.98 Cal 0.93 | avg gross 0.93 max 2.19
+ALL: S7 added coins need BTC > 50-day         49.9/-50.5 Sh 1.15 Cal 0.99 | H1  33.4/-50.5 Sh 0.92 Cal 0.66 | H2  76.6/-46.4 Sh 1.44 Cal 1.65 | avg gross 2.52 max 4.51
+ALL: S8 only the 6 most-traded added coins    30.7/-45.4 Sh 0.92 Cal 0.68 | H1  18.3/-45.4 Sh 0.65 Cal 0.40 | H2  51.1/-37.2 Sh 1.29 Cal 1.38 | avg gross 2.49 max 4.50
+COINS: S1 top half by 60-day volatility        8.2/-50.7 Sh 0.40 Cal 0.16 | H1  23.7/-50.7 Sh 0.74 Cal 0.47 | H2  -5.9/-48.0 Sh -0.12 Cal -0.12 | avg gross 0.25 max 1.84
+COINS: S2 top half by 120-day trend efficiency   4.5/-41.6 Sh 0.30 Cal 0.11 | H1   8.8/-29.5 Sh 0.45 Cal 0.30 | H2  -0.1/-41.6 Sh 0.11 Cal -0.00 | avg gross 0.48 max 2.33
+COINS: S3 self-check on own paper trades      14.8/-37.4 Sh 0.65 Cal 0.40 | H1  19.7/-37.4 Sh 0.76 Cal 0.53 | H2   9.3/-35.1 Sh 0.49 Cal 0.27 | avg gross 0.50 max 2.66
+COINS: S4 class risk budget                   13.0/-11.4 Sh 1.19 Cal 1.14 | H1   8.1/-10.8 Sh 0.94 Cal 0.76 | H2  18.0/-11.4 Sh 1.40 Cal 1.58 | avg gross 0.43 max 1.39
+COINS: S5 cluster sizing                      15.0/-22.0 Sh 0.97 Cal 0.68 | H1  12.3/-22.0 Sh 0.85 Cal 0.56 | H2  17.6/-18.1 Sh 1.07 Cal 0.97 | avg gross 0.42 max 1.26
+COINS: S6 at most 10 open positions            7.2/-43.4 Sh 0.39 Cal 0.17 | H1  20.8/-41.5 Sh 0.74 Cal 0.50 | H2  -5.5/-43.4 Sh -0.12 Cal -0.13 | avg gross 0.47 max 1.69
+COINS: S7 added coins need BTC > 50-day       40.8/-33.6 Sh 1.17 Cal 1.22 | H1  36.4/-33.6 Sh 1.14 Cal 1.08 | H2  44.4/-32.9 Sh 1.18 Cal 1.35 | avg gross 0.60 max 2.07
+COINS: S8 only the 6 most-traded added coins  17.6/-25.8 Sh 0.83 Cal 0.68 | H1  13.6/-25.8 Sh 0.62 Cal 0.53 | H2  21.6/-18.5 Sh 1.12 Cal 1.17 | avg gross 0.55 max 2.12
+done 151 s

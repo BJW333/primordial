@@ -1,0 +1,16 @@
+G  his 7                                      17.9/-14.0 Sh 1.41 Cal 1.28 | H1  14.4/-14.0 Sh 1.19 Cal 1.03 | H2  21.3/-11.0 Sh 1.61 Cal 1.95 | avg gross 0.51
+K1 all coins: BTC gate + class budget         15.0/ -9.8 Sh 1.43 Cal 1.53 | H1   9.1/ -9.0 Sh 1.16 Cal 1.01 | H2  21.3/ -9.8 Sh 1.65 Cal 2.17 | avg gross 0.43 max 1.40 | years [12, -5, 22, 41, 22, 2]
+K2 all coins: BTC gate + 6 most traded        28.6/-11.9 Sh 1.45 Cal 2.40 | H1  24.9/-11.9 Sh 1.30 Cal 2.10 | H2  31.7/-11.9 Sh 1.58 Cal 2.66 | avg gross 0.55 max 1.45 | years [20, -6, 73, 69, 31, 2]
+K3 all coins: gate + 6 most traded + budget   10.1/ -6.4 Sh 1.33 Cal 1.58 | H1   6.5/ -4.9 Sh 1.04 Cal 1.32 | H2  13.8/ -6.4 Sh 1.55 Cal 2.15 | avg gross 0.21 max 0.61 | years [5, -2, 17, 28, 12, 2]
+K4 all coins: BTC gate + cluster sizing       22.1/-18.7 Sh 1.40 Cal 1.18 | H1  19.3/-18.7 Sh 1.29 Cal 1.03 | H2  24.8/-13.1 Sh 1.50 Cal 1.90 | avg gross 0.41 max 1.12 | years [22, -3, 44, 57, 19, 2]
+K5 his 7 + 5 large coins, BTC gate            25.7/-13.3 Sh 1.54 Cal 1.94 | H1  26.2/-12.0 Sh 1.66 Cal 2.19 | H2  24.6/-13.3 Sh 1.41 Cal 1.85 | avg gross 0.53 max 1.38 | years [19, -5, 78, 66, 17, -1]
+K6 K5 + class budget                          17.3/ -9.8 Sh 1.56 Cal 1.75 | H1  14.2/ -9.1 Sh 1.59 Cal 1.56 | H2  20.1/ -9.8 Sh 1.56 Cal 2.04 | avg gross 0.43 max 1.23 | years [9, -5, 44, 44, 19, 0]
+K7 his 7 + sectors at half risk               21.1/-13.7 Sh 1.48 Cal 1.54 | H1  15.9/-13.7 Sh 1.20 Cal 1.16 | H2  26.5/-10.9 Sh 1.73 Cal 2.43 | avg gross 0.82 max 1.85 | years [20, -9, 42, 56, 19, 8]  BEATS G both halves
+K8 his 7, stock-fund trades at double risk    20.6/-13.4 Sh 1.46 Cal 1.54 | H1  17.6/-11.6 Sh 1.35 Cal 1.51 | H2  23.4/-13.4 Sh 1.55 Cal 1.75 | avg gross 0.67 max 1.72 | years [24, -7, 41, 53, 17, 3]
+K9 his 7 + sectors + 5 large coins, gate + budget  16.4/ -8.9 Sh 1.51 Cal 1.84 | H1  12.6/ -8.9 Sh 1.43 Cal 1.41 | H2  20.2/ -8.9 Sh 1.58 Cal 2.25 | avg gross 0.44 max 1.35 | years [5, -5, 43, 45, 17, 1]
+sector legs: average exposure 0.91; SMC sector book CAGR   11.9%  Sh  1.21  DD  -12.4%  Cal  0.96 | holding the 11 sectors at that same weight CAGR   13.5%  Sh  1.16  DD  -18.6%  Cal  0.73
+--- dip sleeve on more funds (alone; total weight 60%)
+  SPY+QQQ 30% each (current)             full  5.0%/yr Sh 0.80 dd  -9.2% | H1  2.2%/yr Sh 0.37 dd  -9.2% | H2  7.9%/yr Sh 1.23 dd  -3.8% | years {2021: 2.2, 2022: -2.1, 2023: 6.5, 2024: 7.4, 2025: 7.4, 2026: 8.2}
+  P1 SPY QQQ IWM DIA 15% each            full  4.2%/yr Sh 0.80 dd  -6.8% | H1  2.9%/yr Sh 0.58 dd  -6.8% | H2  5.6%/yr Sh 1.02 dd  -5.1% | years {2021: 4.4, 2022: 1.7, 2023: 2.6, 2024: 3.6, 2025: 5.7, 2026: 7.1}
+  P2 four index + 11 sectors, 4% each    full  3.8%/yr Sh 0.82 dd  -6.0% | H1  2.7%/yr Sh 0.61 dd  -6.0% | H2  5.0%/yr Sh 1.01 dd  -4.1% | years {2021: 2.8, 2022: 2.4, 2023: 2.8, 2024: 3.4, 2025: 6.0, 2026: 5.1}
+  P3 four index + EFA EEM, 10% each      full  3.9%/yr Sh 0.79 dd  -7.4% | H1  2.2%/yr Sh 0.49 dd  -7.4% | H2  5.7%/yr Sh 1.06 dd  -4.9% | years {2021: 4.3, 2022: 1.3, 2023: 1.0, 2024: 3.8, 2025: 4.4, 2026: 8.4}

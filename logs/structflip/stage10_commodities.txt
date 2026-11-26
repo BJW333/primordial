@@ -1,0 +1,55 @@
+daily jump CPER 0.5 2014-12-05
+daily starts late CPER 2011-11-15
+daily starts late WEAT 2011-09-19
+daily starts late SOYB 2011-09-19
+daily starts late PDBC 2014-11-07
+HOURLY, 2024-03-01 to 2026-11-25; H1 to 2025-06, H2 from 2025-07. yearly return % / worst drop %, Sharpe, Calmar (fund-only books annualized on 252 days)
+G  his 7 (v3 rules, long only)                16.4/-11.0 Sh 1.31 Cal 1.50 | H1  25.7/ -7.7 Sh 1.76 Cal 3.33 | H2   8.9/-11.0 Sh 0.85 Cal 0.82 
+   GLD+SLV inside G since 2024-03: 12 trades, closed P&L 29.2% of equity
+--- C1 platinum, palladium
+  alone                                        9.8/-19.5 Sh 0.67 Cal 0.50 | H1   5.3/ -9.0 Sh 0.74 Cal 0.59 | H2  13.9/-19.5 Sh 0.73 Cal 0.71 | luck p 0.129 (actual 0.82 vs shifted 0.21) | avg invested 0.23
+  holding them at that weight: 2.4/-15.9 Sh 0.33 | plain hold of the group: 5.4/-56.0 | trades 26, win 19%, avg R 1.90 | by fund % of equity {'PALL': -1.0, 'PPLT': 30.0}
+  his 7 + group, full risk                    21.7/-14.4 Sh 1.34 Cal 1.51 | H1  28.3/ -8.9 Sh 1.74 Cal 3.18 | H2  16.2/-14.4 Sh 1.01 Cal 1.12 | avg invested 0.69 max 1.39
+  his 7 + group, half risk on added           19.6/-12.3 Sh 1.38 Cal 1.59 | H1  27.0/ -8.1 Sh 1.76 Cal 3.32 | H2  13.4/-12.3 Sh 1.04 Cal 1.09 | avg invested 0.66 max 1.32
+  his 7 + group, one shared 1% metals/commodity budget  14.8/-12.1 Sh 1.18 Cal 1.23 | H1  17.4/-12.1 Sh 1.29 Cal 1.44 | H2  13.0/-10.2 Sh 1.10 Cal 1.27 | avg invested 0.61 max 1.25
+--- C2 energy
+  alone                                       -2.2/-17.9 Sh -0.19 Cal -0.12 | H1  -7.8/-14.9 Sh -0.93 Cal -0.52 | H2   3.4/ -7.5 Sh 0.39 Cal 0.46 | luck p 0.940 (actual -0.10 vs shifted 0.72) | avg invested 0.20
+  holding them at that weight: 4.2/-4.8 Sh 0.68 | plain hold of the group: 17.6/-21.6 | trades 54, win 15%, avg R -0.20 | by fund % of equity {'BNO': -5.6, 'UGA': -3.5, 'UNG': -4.0, 'USO': 7.3}
+  his 7 + group, full risk                    12.8/-11.0 Sh 0.98 Cal 1.16 | H1  18.2/-11.0 Sh 1.22 Cal 1.65 | H2   8.3/ -9.2 Sh 0.74 Cal 0.90 | avg invested 0.71 max 1.37
+  his 7 + group, half risk on added           14.9/ -9.4 Sh 1.17 Cal 1.59 | H1  22.2/ -9.4 Sh 1.51 Cal 2.38 | H2   8.9/ -8.7 Sh 0.84 Cal 1.02 | avg invested 0.67 max 1.28
+  his 7 + group, one shared 1% metals/commodity budget   9.5/-13.3 Sh 0.87 Cal 0.72 | H1  11.2/-13.3 Sh 0.92 Cal 0.85 | H2   8.6/ -9.0 Sh 0.89 Cal 0.96 | avg invested 0.59 max 1.16
+--- C3 industrial and farm
+  alone                                        4.5/-14.7 Sh 0.44 Cal 0.31 | H1   7.0/-11.0 Sh 0.66 Cal 0.64 | H2   2.3/-14.7 Sh 0.25 Cal 0.15 | luck p 0.284 (actual 0.57 vs shifted 0.36) | avg invested 0.63
+  holding them at that weight: 3.4/-9.6 Sh 0.46 | plain hold of the group: 5.1/-15.0 | trades 51, win 31%, avg R 0.36 | by fund % of equity {'CORN': -2.1, 'CPER': 12.9, 'DBA': -1.7, 'DBB': 3.0, 'SOYB': 0.9, 'WEAT': -1.3}
+  his 7 + group, full risk                    19.4/-13.6 Sh 1.24 Cal 1.43 | H1  29.9/-11.8 Sh 1.69 Cal 2.53 | H2  10.8/-13.6 Sh 0.80 Cal 0.80 | avg invested 0.99 max 1.82
+  his 7 + group, half risk on added           19.0/-10.1 Sh 1.35 Cal 1.88 | H1  28.4/ -9.5 Sh 1.76 Cal 2.98 | H2  11.3/-10.1 Sh 0.94 Cal 1.12 | avg invested 0.82 max 1.47
+  his 7 + group, one shared 1% metals/commodity budget  10.9/-12.9 Sh 0.96 Cal 0.85 | H1  12.9/-12.9 Sh 1.04 Cal 1.00 | H2   9.8/-10.1 Sh 0.95 Cal 0.97 | avg invested 0.66 max 1.29
+--- C4 broad baskets
+  alone                                       13.4/ -8.3 Sh 0.98 Cal 1.60 | H1   3.8/ -7.8 Sh 0.41 Cal 0.48 | H2  22.8/ -7.9 Sh 1.32 Cal 2.88 | luck p 0.200 (actual 1.13 vs shifted 0.84) | avg invested 0.55
+  holding them at that weight: 8.3/-9.7 Sh 0.85 | plain hold of the group: 14.9/-17.1 | trades 32, win 34%, avg R 1.94 | by fund % of equity {'DBC': 14.8, 'GSG': 10.0, 'PDBC': 14.4}
+  his 7 + group, full risk                    25.9/-11.7 Sh 1.53 Cal 2.22 | H1  29.9/ -8.3 Sh 1.77 Cal 3.60 | H2  22.4/-11.7 Sh 1.32 Cal 1.92 | avg invested 0.90 max 1.66  BEATS G both halves
+  his 7 + group, half risk on added           22.6/ -9.9 Sh 1.55 Cal 2.28 | H1  28.4/ -8.0 Sh 1.80 Cal 3.57 | H2  17.8/ -9.9 Sh 1.32 Cal 1.79 | avg invested 0.78 max 1.42  BEATS G both halves
+  his 7 + group, one shared 1% metals/commodity budget  15.2/-11.8 Sh 1.24 Cal 1.29 | H1  16.0/-11.8 Sh 1.23 Cal 1.36 | H2  15.1/ -7.4 Sh 1.31 Cal 2.06 | avg invested 0.69 max 1.31
+--- CA all 15 commodity funds
+  alone                                       17.2/-18.5 Sh 0.86 Cal 0.93 | H1   8.9/-18.5 Sh 0.54 Cal 0.48 | H2  25.2/-14.8 Sh 1.11 Cal 1.70 | luck p 0.226 (actual 1.08 vs shifted 0.83) | avg invested 1.12
+  holding them at that weight: 13.5/-16.8 Sh 0.83 | plain hold of the group: 12.1/-15.2 | trades 163, win 25%, avg R 0.73 | by fund % of equity {'BNO': -4.4, 'CORN': -1.1, 'CPER': 11.8, 'DBA': -2.1, 'DBB': 1.6, 'DBC': 14.4, 'GSG': 7.4, 'PALL': 2.7, 'PDBC': 14.5, 'PPLT': 10.2, 'SOYB': 0.9, 'UGA': -2.0, 'UNG': -4.1, 'USO': 2.8, 'WEAT': -0.7}
+  his 7 + group, full risk                    27.3/-17.1 Sh 1.21 Cal 1.60 | H1  26.0/-15.8 Sh 1.27 Cal 1.65 | H2  28.6/-17.1 Sh 1.17 Cal 1.67 | avg invested 1.33 max 2.43
+  his 7 + group, half risk on added           23.8/-13.2 Sh 1.35 Cal 1.80 | H1  27.5/-12.0 Sh 1.54 Cal 2.30 | H2  20.8/-13.2 Sh 1.19 Cal 1.57 | avg invested 1.03 max 1.91
+  his 7 + group, one shared 1% metals/commodity budget  10.5/-13.4 Sh 0.95 Cal 0.78 | H1   9.5/-13.4 Sh 0.81 Cal 0.71 | H2  12.1/ -7.1 Sh 1.19 Cal 1.71 | avg invested 0.64 max 1.17
+--- C5 miners and producers
+  alone                                       18.4/-16.1 Sh 1.13 Cal 1.14 | H1  25.8/-11.3 Sh 1.46 Cal 2.28 | H2  11.8/-16.1 Sh 0.81 Cal 0.73 | luck p 0.083 (actual 1.37 vs shifted 0.99) | avg invested 0.40
+  holding them at that weight: 13.4/-18.9 Sh 0.91 | plain hold of the group: 30.8/-43.5 | trades 48, win 38%, avg R 1.75 | by fund % of equity {'COPX': 7.3, 'GDX': 21.5, 'GDXJ': 9.0, 'SIL': 9.8, 'URA': 2.0, 'XME': 1.6}
+  his 7 + group, full risk                    29.6/-17.7 Sh 1.44 Cal 1.67 | H1  43.4/ -9.9 Sh 1.92 Cal 4.39 | H2  18.3/-17.7 Sh 0.99 Cal 1.03 | avg invested 0.76 max 1.40  BEATS G both halves
+  his 7 + group, half risk on added           24.9/-13.9 Sh 1.47 Cal 1.79 | H1  35.1/ -7.6 Sh 1.89 Cal 4.59 | H2  16.6/-13.9 Sh 1.08 Cal 1.19 | avg invested 0.70 max 1.36  BEATS G both halves
+  his 7 + group, one shared 1% metals/commodity budget  13.1/-11.5 Sh 1.09 Cal 1.13 | H1  15.3/-11.5 Sh 1.19 Cal 1.33 | H2  11.8/ -9.9 Sh 1.05 Cal 1.19 | avg invested 0.56 max 1.15
+
+DAILY bars, same rules, 2012-01 to 2026-11; H1 2012-2018, H2 2019-2026 (252-day Sharpe)
+  GLD + SLV (his metals) (2)                   1.1/-15.4 Sh 0.23 Cal 0.07 | H1  -1.1/ -9.7 Sh -0.46 Cal -0.12 | H2   3.0/-15.4 Sh 0.48 Cal 0.20 | luck p 0.520 | avg invested 0.14 | holding at that weight 0.9/-9.4 Sh 0.29 | trades 50
+  SPY QQQ AAPL (his stocks) (3)                3.9/ -7.2 Sh 0.94 Cal 0.54 | H1   4.5/ -7.2 Sh 1.06 Cal 0.62 | H2   3.4/ -6.9 Sh 0.84 Cal 0.49 | luck p 0.340 | avg invested 0.24 | holding at that weight 4.9/-8.0 Sh 1.00 | trades 64
+  C1 platinum, palladium (2)                   0.2/-10.1 Sh 0.10 Cal 0.02 | H1   0.7/ -5.5 Sh 0.28 Cal 0.13 | H2  -0.2/-10.1 Sh -0.04 Cal -0.02 | luck p 0.552 | avg invested 0.08 | holding at that weight 0.4/-6.1 Sh 0.17 | trades 63
+  C2 energy (4)                                0.2/-20.6 Sh 0.06 Cal 0.01 | H1  -1.7/-13.7 Sh -0.54 Cal -0.13 | H2   1.9/-18.2 Sh 0.31 Cal 0.11 | luck p 0.472 | avg invested 0.13 | holding at that weight 0.3/-20.5 Sh 0.08 | trades 135
+  C3 industrial and farm (6)                   0.8/-23.2 Sh 0.15 Cal 0.03 | H1  -2.3/-17.6 Sh -0.42 Cal -0.13 | H2   3.6/-14.0 Sh 0.49 Cal 0.26 | luck p 0.146 | avg invested 0.35 | holding at that weight 0.0/-24.0 Sh 0.03 | trades 196
+  C4 broad baskets (2)                         0.8/ -9.1 Sh 0.27 Cal 0.09 | H1  -0.7/ -5.2 Sh -0.40 Cal -0.14 | H2   2.2/ -7.9 Sh 0.56 Cal 0.28 | luck p 0.143 | avg invested 0.11 | holding at that weight 0.2/-11.8 Sh 0.13 | trades 60
+  CA all 15 commodity funds (14)               1.6/-38.3 Sh 0.19 Cal 0.04 | H1  -4.1/-27.5 Sh -0.46 Cal -0.15 | H2   6.8/-34.0 Sh 0.54 Cal 0.20 | luck p 0.143 | avg invested 0.66 | holding at that weight 0.7/-45.9 Sh 0.12 | trades 454
+  C5 miners and producers (6)                  2.3/-17.6 Sh 0.33 Cal 0.13 | H1   1.0/-12.7 Sh 0.19 Cal 0.08 | H2   3.5/-17.6 Sh 0.42 Cal 0.20 | luck p 0.280 | avg invested 0.19 | holding at that weight 1.6/-22.7 Sh 0.30 | trades 172
+  his 5 + CA (19)                              6.7/-29.8 Sh 0.52 Cal 0.22 | H1  -1.0/-23.6 Sh -0.04 Cal -0.04 | H2  13.9/-27.1 Sh 0.84 Cal 0.51 | luck p 0.192 | avg invested 1.03 | holding at that weight 4.5/-45.7 Sh 0.37 | trades 568

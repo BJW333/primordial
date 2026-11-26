@@ -1,0 +1,10 @@
+GUESS (shorts on, T-bills, dip 15:50)                CAGR   26.1%  Sh  1.74  DD  -15.0%  Cal  1.74 | H1 19.4/-15.0 H2 33.1/-10.6 | years [11, 5, 45, 55, 24, 21] | worst month -7.7% | gross max 1.95
+GUESS long only (T-bills, dip 15:50)                 CAGR   25.3%  Sh  1.60  DD  -21.1%  Cal  1.20 | H1 18.2/-21.1 H2 32.8/-10.2 | years [15, -6, 52, 60, 28, 12] | worst month -8.1% | gross max 1.94
+QC v3 default: long only, no T-bills, dip close read CAGR   22.6%  Sh  1.48  DD  -17.5%  Cal  1.29 | H1 18.1/-17.5 H2 27.2/-11.0 | years [15, -2, 45, 53, 24, 6] | worst month -8.0% | gross max 1.94
+QC v3 AllowEquityShorts=true, same                   CAGR   23.3%  Sh  1.61  DD  -13.0%  Cal  1.79 | H1 19.3/-11.2 H2 27.4/-13.0 | years [12, 10, 38, 47, 20, 15] | worst month -7.5% | gross max 1.95
+QC v3 long only, dip sleeve off                      CAGR   17.9%  Sh  1.41  DD  -14.0%  Cal  1.28 | H1 14.4/-14.0 H2 21.3/-11.0 | years [12, -5, 40, 48, 18, 1] | worst month -6.7% | gross max 1.34
+QC v3 long only, dip off, dial off                   CAGR   17.4%  Sh  1.40  DD  -16.5%  Cal  1.06 | H1 11.0/-10.6 H2 24.3/-16.5 | years [8, -4, 31, 49, 24, 2] | worst month -6.7% | gross max 1.40
+v2 default (stop only, long only)                    CAGR   17.3%  Sh  1.31  DD  -16.8%  Cal  1.03 | H1  8.8/-12.6 H2 26.3/-16.8 | years [8, -7, 29, 49, 25, 7] | worst month -7.3% | gross max 1.47
+N (v2 with stock shorts)                             CAGR   17.1%  Sh  1.32  DD  -17.5%  Cal  0.98 | H1  9.8/ -8.4 H2 24.8/-17.5 | years [5, -1, 26, 44, 19, 12] | worst month -6.1% | gross max 1.48
+original as QC runs it (zero coin fee)               CAGR   25.8%  Sh  1.43  DD  -29.7%  Cal  0.87 | H1 18.6/-19.0 H2 33.6/-29.7 | years [-2, 11, 54, 70, 19, 15] | worst month -12.3% | gross max 1.79
+original as QC runs it (real coin fee)               CAGR   22.4%  Sh  1.26  DD  -30.1%  Cal  0.74 | H1 15.4/-20.3 H2 29.9/-30.1 | years [-5, 9, 48, 66, 16, 12] | worst month -12.4% | gross max 1.79

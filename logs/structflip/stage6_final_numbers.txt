@@ -1,0 +1,11 @@
+dip sleeve in use on 22% of trading days, avg weight when on 0.52
+GUESS (T-bill interest net of sleeve cash) U  25.8/-14.9/ 1.72 Sh 1.73 | H1  19.1/-14.9/ 1.28 | H2  32.8/-10.6/ 3.09 | E   3.5/-21.2/ 0.17 | A  23.9/-24.6/ 0.97 | P  34.9/-12.7/ 2.76 | U+ E+ A+ P+  KEEP
+      years 2021-26 [11, 5, 45, 54, 23, 20] | worst month -7.7% | months up 75%
+GUESS long only                        U  25.0/-21.1/ 1.19 Sh 1.59 | H1  17.9/-21.1/ 0.85 | H2  32.5/-10.2/ 3.18 | E  21.4/-25.8/ 0.83 | A  23.9/-24.6/ 0.97 | P  34.9/-12.7/ 2.76 | U- E+ A+ P+
+      years 2021-26 [15, -6, 52, 60, 28, 11] | worst month -8.1% | months up 72%
+RULE                                   U  18.8/-17.3/ 1.09 Sh 1.43 | H1  11.2/ -8.2/ 1.37 | H2  26.8/-17.3/ 1.55 | E   1.2/-28.0/ 0.04 | A  19.5/-36.4/ 0.54 | P  33.4/-13.7/ 2.44 | U+ E+ A+ P+  KEEP
+      years 2021-26 [5, 1, 29, 46, 21, 14] | worst month -5.9% | months up 65%
+GUESS double costs: CAGR   23.8%  Sh  1.61  DD  -15.8%  Cal  1.51
+bootstrap GUESS worst drop: median -13%, 1-in-4 -15%, 1-in-20 -19%
+GUESS worst drop low 2022-07-15 peak 2021-09-06 | 2026 window low -10.6%
+time under water: longest stretch below a prior high: 489 days

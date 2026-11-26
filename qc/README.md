@@ -21,3 +21,5 @@ is the last version written in chat, not a download of what is deployed.
 | `tsy_cal_qc_v2.py` | TSY_CAL v2, corrected. Result: not confirmed; shelved 2026-11-16 |
 | `brain_sentiment_ls.py` | Brain sentiment long / short (failed) |
 | `futures_lab.py`, `futures_lab_data.py` | eight futures strategies on QuantConnect (all failed) and its data builder |
+| `structflip_v4.py` | STRUCTFLIP (2026-11-25): Blake's SMC fib engine with the order faults fixed, no profit targets, risk dial, coin rules, dip sleeve in IVV / QQQM, miners option off. QuantConnect project STRUCTFLIP; backtest 2015-2026: 30.0% a year, worst drop 17.4%. `docs/STRUCTFLIP.md` |
+| `smc_fib_original.py` | the engine as Blake brought it (comments translated). Stops and targets are mostly never placed in a backtest. Kept as the record; do not run |

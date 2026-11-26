@@ -1,0 +1,33 @@
+jump NVDA 0.35 2026-11-23
+window 2024-03-01 to 2026-11-25; H1 = to 2025-06, H2 = from 2025-07. columns: yearly return % / worst drop %, Sharpe, Calmar
+G  his 7 (v3 rules, long only)                16.4/-11.0 Sh 1.31 Cal 1.50 | H1  25.7/ -7.7 Sh 1.76 Cal 3.33 | H2   8.9/-11.0 Sh 0.85 Cal 0.82 | avg gross 0.61
+   AAPL inside G since 2024-03: 10 trades, closed P&L 4.9% of equity
+--- T1 six other Magnificent-7 stocks
+  alone (long only)                            7.4/-15.0 Sh 0.79 Cal 0.50 | H1   9.2/-15.0 Sh 0.90 Cal 0.62 | H2   6.6/ -9.6 Sh 0.76 Cal 0.69 | luck: actual 0.84 vs shifted 0.92, p 0.592 | avg exposure 0.45
+  holding the same stocks at that weight: 10.6/-13.8 Sh 1.01 | full buy-and-hold of the list: 22.4%/yr, drop -29.0%
+  alone, shorts on                             2.9/-16.4 Sh 0.37 Cal 0.17 | H1   0.1/-16.4 Sh 0.08 Cal 0.01 | H2   6.3/-10.5 Sh 0.71 Cal 0.60 
+  trades 49, win 39%, avg R 0.54; stocks with positive closed P&L: 3 of 6
+  by stock, closed P&L % of equity: {'AMZN': -2.6, 'GOOGL': 13.0, 'META': -0.8, 'MSFT': 2.4, 'NVDA': 9.3, 'TSLA': -0.4} | avg R {'AMZN': -0.35, 'GOOGL': 2.6, 'META': -0.06, 'MSFT': 0.37, 'NVDA': 1.08, 'TSLA': 0.1}
+  his 7 + list, full risk                     20.6/-16.3 Sh 1.29 Cal 1.26 | H1  29.7/-16.3 Sh 1.67 Cal 1.83 | H2  13.9/-13.2 Sh 0.98 Cal 1.05 | avg gross 0.78 max 1.49
+  his 7 + list, half risk on added            18.4/-12.5 Sh 1.31 Cal 1.47 | H1  26.0/-12.5 Sh 1.66 Cal 2.08 | H2  12.6/-12.4 Sh 1.01 Cal 1.02 | avg gross 0.70 max 1.41
+  his 7 + list, stock budget 1% shared        16.5/-10.9 Sh 1.35 Cal 1.51 | H1  27.7/ -5.3 Sh 1.94 Cal 5.19 | H2   7.4/-10.9 Sh 0.74 Cal 0.68 | avg gross 0.49 max 1.01
+  his 7 + list, full risk, shorts on          17.6/-14.4 Sh 1.15 Cal 1.22 | H1  16.5/-13.7 Sh 1.11 Cal 1.21 | H2  20.3/-14.4 Sh 1.29 Cal 1.40 | avg gross 1.00 max 1.43
+--- T2 19 other largest stocks
+  alone (long only)                           13.6/-15.6 Sh 1.11 Cal 0.87 | H1   8.5/-15.6 Sh 0.69 Cal 0.54 | H2  17.5/ -7.6 Sh 1.55 Cal 2.30 | luck: actual 1.12 vs shifted 1.27, p 0.683 | avg exposure 1.05
+  holding the same stocks at that weight: 19.8/-17.3 Sh 1.48 | full buy-and-hold of the list: 18.7%/yr, drop -16.5%
+  alone, shorts on                             1.3/-17.8 Sh 0.20 Cal 0.08 | H1   0.7/-17.8 Sh 0.15 Cal 0.04 | H2   2.6/-14.5 Sh 0.31 Cal 0.18 
+  trades 176, win 28%, avg R 0.31; stocks with positive closed P&L: 12 of 19
+  his 7 + list, full risk                     28.1/-18.9 Sh 1.45 Cal 1.49 | H1  32.4/-18.9 Sh 1.48 Cal 1.71 | H2  24.4/-12.6 Sh 1.46 Cal 1.94 | avg gross 1.28 max 1.84
+  his 7 + list, half risk on added            23.5/-14.3 Sh 1.48 Cal 1.64 | H1  28.7/-14.3 Sh 1.60 Cal 2.00 | H2  19.2/-12.3 Sh 1.39 Cal 1.57 | avg gross 0.99 max 1.56
+  his 7 + list, stock budget 1% shared        16.5/-10.3 Sh 1.40 Cal 1.60 | H1  27.5/ -6.2 Sh 1.95 Cal 4.47 | H2   7.5/-10.3 Sh 0.79 Cal 0.73 | avg gross 0.50 max 1.00
+  his 7 + list, full risk, shorts on          15.0/-14.3 Sh 0.90 Cal 1.05 | H1  17.9/-14.3 Sh 1.02 Cal 1.26 | H2  13.8/-14.1 Sh 0.87 Cal 0.98 | avg gross 1.73 max 2.35
+--- T3 28 other Dow stocks
+  alone (long only)                           16.7/-17.7 Sh 1.16 Cal 0.95 | H1  20.2/-17.7 Sh 1.21 Cal 1.14 | H2  12.5/ -7.6 Sh 1.05 Cal 1.65 | luck: actual 1.23 vs shifted 1.33, p 0.618 | avg exposure 1.28
+  holding the same stocks at that weight: 15.6/-19.5 Sh 1.11 | full buy-and-hold of the list: 12.3%/yr, drop -15.5%
+  alone, shorts on                             5.3/-18.9 Sh 0.50 Cal 0.28 | H1  19.8/ -9.4 Sh 1.44 Cal 2.10 | H2  -5.8/-16.6 Sh -0.44 Cal -0.35 
+  trades 290, win 25%, avg R 0.25; stocks with positive closed P&L: 18 of 28
+  his 7 + list, full risk                     25.9/-19.1 Sh 1.31 Cal 1.36 | H1  34.0/-19.1 Sh 1.51 Cal 1.78 | H2  18.1/ -8.0 Sh 1.05 Cal 2.27 | avg gross 1.50 max 2.52
+  his 7 + list, half risk on added            22.7/-14.5 Sh 1.40 Cal 1.56 | H1  29.9/-14.5 Sh 1.64 Cal 2.05 | H2  16.3/ -8.0 Sh 1.14 Cal 2.04 | avg gross 1.16 max 2.02
+  his 7 + list, stock budget 1% shared        16.0/ -9.6 Sh 1.37 Cal 1.67 | H1  27.1/ -6.1 Sh 1.95 Cal 4.48 | H2   6.9/ -9.6 Sh 0.73 Cal 0.72 | avg gross 0.49 max 0.99
+  his 7 + list, full risk, shorts on          13.7/-14.6 Sh 0.84 Cal 0.94 | H1  27.0/-10.3 Sh 1.42 Cal 2.63 | H2   4.1/-11.7 Sh 0.33 Cal 0.35 | avg gross 2.26 max 2.97
+G with shorts on (for the shorts-on lines)    17.5/-12.7 Sh 1.34 Cal 1.38 | H1  24.1/ -5.0 Sh 1.74 Cal 4.82 | H2  12.6/-12.7 Sh 1.02 Cal 0.99 

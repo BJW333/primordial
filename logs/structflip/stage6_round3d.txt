@@ -1,0 +1,16 @@
+N  BASELINE                            U  17.1/-17.5/ 0.98 Sh 1.32 | H1   9.8/ -8.4/ 1.17 | H2  24.8/-17.5/ 1.42 | E   1.1/-28.1/ 0.04 | A  16.8/-40.9/ 0.41 | P  39.8/-28.6/ 1.39 | 
+GUESS build                            U  26.1/-15.0/ 1.74 Sh 1.74 | H1  19.4/-15.0/ 1.30 | H2  33.1/-10.6/ 3.14 | E   3.6/-21.1/ 0.17 | A  24.4/-24.6/ 1.00 | P  34.9/-12.7/ 2.76 | 
+D1 yearly 30% lock on N                U  17.0/-17.5/ 0.97 Sh 1.34 | H1   9.8/ -8.4/ 1.17 | H2  24.5/-17.5/ 1.40 | E   1.1/-28.1/ 0.04 | A  14.9/-37.7/ 0.39 | P  35.8/-28.5/ 1.26 | U- E+ A- P-
+D1 yearly 30% lock on GUESS            U  26.3/-15.0/ 1.76 Sh 1.76 | H1  19.4/-15.0/ 1.30 | H2  33.6/ -9.9/ 3.41 | E   3.6/-21.1/ 0.17 | A  25.7/-24.6/ 1.05 | P  33.9/-11.5/ 2.94 | U- E+ A+ P+
+D2 coin gate BTC > 50-day on N         U  15.2/-16.3/ 0.94 Sh 1.31 | H1   7.2/ -7.7/ 0.95 | H2  23.7/-16.3/ 1.46 | E   1.1/-28.1/ 0.04 | A  25.0/-25.1/ 0.99 | P  34.4/-28.6/ 1.20 | U- A+ P-
+D2 coin gate BTC > 50-day on GUESS     U  22.2/-11.3/ 1.96 Sh 1.64 | H1  13.6/-11.3/ 1.20 | H2  31.5/-10.9/ 2.89 | E   3.6/-21.1/ 0.17 | A  33.2/-15.9/ 2.10 | P  28.3/-12.0/ 2.36 | U- A+ P-
+D8 shorts only in stress on N          U  17.5/-16.8/ 1.04 Sh 1.33 | H1   9.3/-10.7/ 0.87 | H2  26.3/-16.8/ 1.57 | E  13.5/-24.5/ 0.55 | A  16.8/-40.9/ 0.41 | P  39.8/-28.6/ 1.39 | U- E+
+D8 shorts only in stress on GUESS      U  26.2/-17.6/ 1.49 Sh 1.67 | H1  19.8/-17.6/ 1.13 | H2  32.8/-10.2/ 3.22 | E  20.3/-18.2/ 1.12 | A  24.4/-24.6/ 1.00 | P  34.9/-12.7/ 2.76 | U- E+
+D9 dip until first up close, on N      U  26.0/-17.0/ 1.53 Sh 1.64 | H1  17.5/-12.9/ 1.35 | H2  35.0/-17.0/ 2.06 | E   9.5/-24.7/ 0.38 | A  27.6/-33.0/ 0.84 | P  39.8/-28.6/ 1.39 | U- E+ A+ P+
+   (one-day dip sleeve on N)           U  22.9/-15.8/ 1.44 Sh 1.52 | H1  12.1/-15.8/ 0.76 | H2  34.7/-15.8/ 2.20 | E   6.4/-27.3/ 0.23 | A  23.4/-32.7/ 0.71 | P  39.8/-28.6/ 1.39 | 
+D9 on GUESS                            U  29.3/-11.9/ 2.46 Sh 1.87 | H1  25.2/-11.9/ 2.12 | H2  33.5/-11.8/ 2.83 | E   6.6/-19.3/ 0.34 | A  28.8/-23.6/ 1.22 | P  34.9/-12.7/ 2.76 | U- E+ A+ P+
+dip until-up alone:   7.6%/yr dd  -7.0% | H1   7.1%/yr dd  -7.0% | H2   8.2%/yr dd  -5.3% | days in 700
+luck test, his 5 stock/commodity legs, N: actual 1.04 | shifted median 0.38 | p 0.0415
+     SPY: actual 0.23 shifted 0.41 p 0.732     QQQ: actual 0.92 shifted 0.25 p 0.013     AAPL: actual 0.15 shifted 0.07 p 0.433     GLD: actual 0.56 shifted 0.15 p 0.186     SLV: actual 0.63 shifted 0.05 p 0.079
+luck test, his 5 stock/commodity legs, GUESS structure: actual 1.04 | shifted median 0.33 | p 0.0315
+     SPY: actual 0.16 shifted 0.30 p 0.686     QQQ: actual 0.85 shifted 0.12 p 0.012     AAPL: actual 0.15 shifted 0.00 p 0.370     GLD: actual 0.61 shifted 0.14 p 0.125     SLV: actual 0.67 shifted 0.06 p 0.070

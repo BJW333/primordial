@@ -1,0 +1,21 @@
+--- delivered QC config on his 7 tickers (2021-01 to 2026-11)
+stop only, long only (file default)            CAGR   17.3%  Sh  1.31  DD  -16.8%  Cal  1.03 | yearly [-7, 29, 49, 25, 7] | H1 CAGR    8.8%  Sh  0.93  DD  -12.6%  Cal  0.70 | H2 CAGR   26.3%  Sh  1.59  DD  -16.8%  Cal  1.57 lev 0.53/1.47
+stop only, long only (file default) + vol target CAGR   16.1%  Sh  1.39  DD  -16.7%  Cal  0.97 | yearly [-11, 33, 39, 22, 5] 
+stop only, long+short                          CAGR   18.7%  Sh  1.35  DD  -20.5%  Cal  0.91 | yearly [13, 30, 46, 18, 7] | H1 CAGR   14.1%  Sh  1.22  DD  -10.3%  Cal  1.37 | H2 CAGR   23.1%  Sh  1.46  DD  -20.5%  Cal  1.13 lev 0.74/1.43
+stop only, long+short + vol target             CAGR   18.4%  Sh  1.56  DD  -10.8%  Cal  1.70 | yearly [12, 34, 40, 15, 7] 
+brackets as written, long only                 CAGR    9.9%  Sh  1.15  DD  -12.1%  Cal  0.82 | yearly [-6, 20, 26, 12, 2] | H1 CAGR    6.4%  Sh  0.84  DD  -12.1%  Cal  0.53 | H2 CAGR   13.5%  Sh  1.42  DD   -9.1%  Cal  1.49 lev 0.39/1.07
+brackets as written, long only + vol target    CAGR   12.4%  Sh  1.15  DD  -16.3%  Cal  0.76 | yearly [-9, 27, 33, 14, 2] 
+--- 11-coin book (BTC ETH + 9), 2022-03 to 2026-05
+stop only, long+short, spot cost               CAGR   33.5%  Sh  1.03  DD  -46.2%  Cal  0.73 | yearly [111, 115, -14, -30] lev 0.65/1.62 n=1018
+stop only, long+short, spot cost + vol target 10% CAGR    8.9%  Sh  0.72  DD  -23.0%  Cal  0.39 | yearly [31, 24, -6, -15] 
+stop only, long+short, perp cost               CAGR   49.5%  Sh  1.38  DD  -35.5%  Cal  1.39 | yearly [138, 138, -4, -24] lev 0.65/1.61 n=1018
+stop only, long+short, perp cost + vol target 10% CAGR   15.5%  Sh  1.17  DD  -18.9%  Cal  0.82 | yearly [39, 30, 0, -12] 
+stop only, long only, spot cost                CAGR   20.9%  Sh  0.71  DD  -43.3%  Cal  0.48 | yearly [128, 86, -14, -24] lev 0.42/1.55 n=671
+stop only, long only, spot cost + vol target 10% CAGR    2.6%  Sh  0.25  DD  -18.0%  Cal  0.14 | yearly [24, 14, -5, -9] 
+stop only, long only + BTC>50d gate            CAGR   26.3%  Sh  0.97  DD  -28.6%  Cal  0.92 | yearly [75, 92, 2, -16] lev 0.25/1.22 n=408
+stop only, long only + BTC>50d gate + vol target 10% CAGR    8.2%  Sh  0.69  DD  -18.4%  Cal  0.45 | yearly [31, 17, 2, -9] 
+stop only, L+S, risk 0.25%                     CAGR   19.1%  Sh  1.05  DD  -27.0%  Cal  0.71 | yearly [55, 54, -7, -16] lev 0.34/0.80 n=1018
+stop only, L+S, risk 0.25% + vol target 10%    CAGR    9.4%  Sh  0.79  DD  -22.7%  Cal  0.41 | yearly [32, 24, -5, -16] 
+brackets as written, L+S                       CAGR   15.6%  Sh  0.75  DD  -39.1%  Cal  0.40 | yearly [49, 52, -11, -28] lev 0.53/1.62 n=1062
+brackets as written, L+S + vol target 10%      CAGR    6.3%  Sh  0.55  DD  -25.4%  Cal  0.25 | yearly [25, 24, -9, -16] 
+equal-weight hold of the 11 coins              CAGR   -5.9%  Sh  0.26  DD  -73.6%  Cal -0.08 | yearly [152, 87, -34, -29] 

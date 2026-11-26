@@ -1,0 +1,27 @@
+N  BASELINE                            U  17.1/-17.5/ 0.98 Sh 1.32 | H1   9.8/ -8.4/ 1.17 | H2  24.8/-17.5/ 1.42 | E   1.1/-28.1/ 0.04 | A  16.8/-40.9/ 0.41 | P  39.8/-28.6/ 1.39 | 
+      years 2021-26: [5, 5, -1, 26, 44, 19, 12] | worst month -6.1% | months up 65% | avg/max gross 0.68/1.48 | trades 311
+C1 give-back limit 6R                  U  15.8/-15.8/ 1.00 Sh 1.31 | H1  10.1/ -8.0/ 1.26 | H2  21.7/-15.8/ 1.38 | E   1.2/-27.3/ 0.04 | A  11.0/-40.3/ 0.27 | P  24.0/ -8.1/ 2.97 | U- E+ A- P+
+      years 2021-26: [5, 5, 0, 26, 32, 20, 13] | worst month -9.4% | months up 68% | avg/max gross 0.65/1.49 | trades 318
+      exits: {'choch': 201, 'stop': 111, 'giveback': 6} | give-back exits by symbol: {'ETHUSD': 1, 'GLD': 3, 'SLV': 1, 'SPY': 1}
+C1 passes rule: False | better in both his halves: False
+RULE params: {'trail_coin': True}
+GUESS params: {'trail_coin': True, 'zone_coin': False, 'risk_dial': 0.1}
+--- builds (each once)
+RULE build (B2 + T-bills)              U  18.8/-17.3/ 1.09 Sh 1.43 | H1  11.2/ -8.2/ 1.37 | H2  26.8/-17.3/ 1.55 | E   1.2/-28.0/ 0.04 | A  19.5/-36.4/ 0.54 | P  33.4/-13.7/ 2.44 | U+ E+ A+ P+  KEEP
+      years 2021-26: [5, 5, 1, 29, 46, 21, 14] | worst month -5.9% | months up 65% | avg/max gross 0.68/1.48 | trades 313
+GUESS build                            U  26.1/-15.0/ 1.74 Sh 1.74 | H1  19.4/-15.0/ 1.30 | H2  33.1/-10.6/ 3.14 | E   3.6/-21.1/ 0.17 | A  24.4/-24.6/ 1.00 | P  34.9/-12.7/ 2.76 | U+ E+ A+ P+  KEEP
+      years 2021-26: [11, 11, 5, 45, 55, 24, 21] | worst month -7.7% | months up 75% | avg/max gross 0.66/1.35 | trades 247
+  GUESS without dip sleeve             U  20.1/-12.4/ 1.63 Sh 1.55 | H1  16.9/-11.1/ 1.52 | H2  23.4/-12.4/ 1.89 | E  -1.6/-23.2/-0.07 | A  17.8/-27.6/ 0.64 | P  34.9/-12.7/ 2.76 | U+ E- A+ P+
+      years 2021-26: [9, 9, 7, 37, 44, 15, 11] | worst month -6.7% | months up 69% | avg/max gross 0.66/1.35 | trades 247
+  GUESS without risk dial              U  24.8/-15.3/ 1.62 Sh 1.70 | H1  15.8/-13.9/ 1.13 | H2  34.6/-15.3/ 2.26 | E   6.6/-27.2/ 0.24 | A  36.6/-21.2/ 1.73 | P  29.4/-10.4/ 2.83 | U- E+ A+ P+
+      years 2021-26: [8, 8, 2, 41, 57, 29, 18] | worst month -5.9% | months up 73% | avg/max gross 0.65/1.41 | trades 247
+  GUESS without give-back limit        U  26.1/-15.0/ 1.74 Sh 1.74 | H1  19.4/-15.0/ 1.30 | H2  33.1/-10.6/ 3.14 | E   3.6/-21.1/ 0.17 | A  24.4/-24.6/ 1.00 | P  34.9/-12.7/ 2.76 | U+ E+ A+ P+  KEEP
+      years 2021-26: [11, 11, 5, 45, 55, 24, 21] | worst month -7.7% | months up 75% | avg/max gross 0.66/1.35 | trades 247
+  GUESS, stocks long only              U  25.3/-21.1/ 1.20 Sh 1.60 | H1  18.2/-21.1/ 0.86 | H2  32.8/-10.2/ 3.22 | E  21.4/-25.8/ 0.83 | A  24.4/-24.6/ 1.00 | P  34.9/-12.7/ 2.76 | U- E+ A+ P+
+      years 2021-26: [15, 15, -6, 52, 60, 28, 12] | worst month -8.1% | months up 72% | avg/max gross 0.51/1.34 | trades 184
+ref: N + dip + overlay vol target (rd 2 style) U  18.6/-16.4/ 1.14 Sh 1.53 | H1  10.6/-16.4/ 0.65 | H2  27.2/ -9.4/ 2.89 | E   4.5/-14.5/ 0.31 | A   2.2/-17.7/ 0.12 | P  28.8/ -9.6/ 2.99 | U- E+ A- P+
+      years 2021-26: [13, 13, -7, 28, 45, 18, 18] | worst month -6.5% | months up 70% | avg/max gross 0.68/1.48 | trades 311
+--- swing-length spread (his 7): yearly return / worst drop / Calmar
+  N      sw6: 10.2/-21.1/0.48 | sw8: 15.6/-19.4/0.81 | sw10: 17.1/-17.5/0.98 | sw12: 18.8/-19.5/0.96 | sw14: 21.7/-19.0/1.14
+  RULE   sw6: 10.7/-20.4/0.53 | sw8: 17.1/-18.9/0.90 | sw10: 18.8/-17.3/1.09 | sw12: 20.1/-19.3/1.04 | sw14: 20.0/-18.6/1.07
+  GUESS  sw6: 14.2/-17.6/0.81 | sw8: 23.5/-16.6/1.42 | sw10: 26.1/-15.0/1.74 | sw12: 24.0/-17.3/1.38 | sw14: 28.6/-13.8/2.08

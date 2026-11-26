@@ -321,3 +321,14 @@ repo root (e.g. `python3.10 scripts/archive/gapstep.py`). Their logs are in `log
 - `signal_bench10_notes.py` -- after-the-verdict look at batch 10's KEEPs; info only.
 - `signal_audit.py` -- the audit of all 650 signals: result files, price files, look-ahead by rebuilding every signal with the data cut at 2024-06-28 (`--build full`, `--build cut`, `--compare`), main passes worked out again from raw files (`--recompute`, `--extra`), batches 1-2 re-judged with 2,000 broken versions (`--rejudge`), the pass rule applied once over everything (`--final`). Output `logs/signal_audit.txt`; re-judged results in `out/signal_audit/`.
 - `signal_catalog.py` -- writes `docs/SIGNAL_CATALOG.md`: every signal of batches 1-10 with its numbers and verdict (the audit's list), from `out/signal_bench*/`. Re-run after a new batch.
+
+## Long-term portfolio (2026-11-24 / 25)
+
+`scripts/portfolio/` -- basket backtester (`tranche_bt.py`) and every test behind the SPY + gold + REGIME portfolio;
+own README. Write-up `docs/PORTFOLIO_SPY_GOLD.md`.
+
+## STRUCTFLIP / SMC fib engine (2026-11-25)
+
+`scripts/structflip/` -- Python replication of Blake's QuantConnect SMC fib engine and every test behind the final file
+(code faults, about 80 changes, asset groups, commodities, QuantConnect result reader); own README. They are the chat-workspace
+scripts as run (paths point at the chat sandbox). Write-up `docs/STRUCTFLIP.md`. QuantConnect file `qc/structflip_v4.py`.

@@ -1,0 +1,10 @@
+G  his 7                                      17.9/-14.0 Sh 1.41 Cal 1.28 | H1  14.4/-14.0 Sh 1.19 Cal 1.03 | H2  21.3/-11.0 Sh 1.61 Cal 1.95 
+L1 top 6 by volume + BTC gate                 24.9/-11.8 Sh 1.36 Cal 2.12 | H1  26.2/-11.8 Sh 1.33 Cal 2.23 | H2  22.9/-11.1 Sh 1.38 Cal 2.05 | avg gross 0.53 max 1.45 | years [23, -6, 73, 53, 19, 1]
+      added-coin trades: 139 | closed P&L % of start equity by year {2021: 11.5, 2022: -1.3, 2023: 17.1, 2024: 43.8, 2025: 6.9, 2026: -7.3} | coins traded 25 | top contributors {'SUIUSD': -10.7, 'XLMUSD': -3.6, 'AVAXUSD': -2.7, 'LTCUSD': 6.1, 'DOGEUSD': 37.5, 'LINKUSD': 38.6}
+      luck test on the added-coin legs: actual 0.68 vs shifted 0.14, p 0.075
+      added coins alone: CAGR    8.5%  Sh  0.66  DD  -12.7%  Cal  0.66 | H1 CAGR   12.6%  Sh  0.83  DD  -12.7%  Cal  0.99 | H2 CAGR    4.0%  Sh  0.39  DD   -8.7%  Cal  0.46 | years [13, -2, 29, 7, 4, 2]
+L2 top 3 + BTC gate                           19.3/-15.2 Sh 1.28 Cal 1.27 | H1  18.8/-15.2 Sh 1.17 Cal 1.24 | H2  19.5/-11.1 Sh 1.39 Cal 1.75 | avg gross 0.51 max 1.30 | years [17, -5, 51, 47, 16, -1]
+L3 top 10 + BTC gate                          33.6/-12.8 Sh 1.50 Cal 2.62 | H1  41.8/-12.8 Sh 1.65 Cal 3.26 | H2  25.1/-11.4 Sh 1.30 Cal 2.21 | avg gross 0.54 max 1.89 | years [28, -7, 142, 63, 16, 2]
+   top 6, no BTC gate                         18.2/-25.8 Sh 0.88 Cal 0.70 | H1  15.5/-25.8 Sh 0.70 Cal 0.60 | H2  20.6/-15.4 Sh 1.18 Cal 1.34 | avg gross 0.53 max 1.94 | years [16, -6, 41, 42, 14, 7]
+   all 72 ever-top-10 coins, BTC gate         61.3/-42.5 Sh 1.21 Cal 1.44 | H1  43.4/-42.5 Sh 1.13 Cal 1.02 | H2  78.5/-39.1 Sh 1.27 Cal 2.01 | avg gross 0.70 max 2.85 | years [41, -10, 135, 200, 29, 47]
+who was in the top 6, share of days: {'SOLUSD': 89, 'DOGEUSD': 71, 'XRPUSD': 55, 'LINKUSD': 55, 'ADAUSD': 46, 'SHIBUSD': 44, 'SUIUSD': 30, 'LTCUSD': 27, 'AVAXUSD': 26, 'XLMUSD': 21, 'ZECUSD': 18, 'BONKUSD': 14, 'HBARUSD': 9, 'BCHUSD': 8}

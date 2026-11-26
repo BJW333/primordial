@@ -1,0 +1,23 @@
+--- miners alone: settings and luck test stability
+  swing 8                 15.8/-13.2 Sh 1.10 | H1  21.2 H2  11.2
+  swing 10 (as tested)    18.4/-16.1 Sh 1.13 | H1  25.8 H2  11.8
+  swing 12                15.9/-12.6 Sh 1.07 | H1  22.2 H2  10.3
+  swing 14                22.5/-17.2 Sh 1.22 | H1  19.5 H2  25.7
+  double costs (6 bp)     18.2/-16.2 Sh 1.13
+  luck test, 4000 shifts, seed 1: actual 1.37 vs shifted 0.99, p 0.095
+  luck test, 4000 shifts, seed 2: actual 1.37 vs shifted 0.99, p 0.080
+  luck test, 4000 shifts, seed 3: actual 1.37 vs shifted 0.99, p 0.085
+     GDX: actual 1.54 shifted 0.87 p 0.08     GDXJ: actual 0.93 shifted 0.94 p 0.53     SIL: actual 0.99 shifted 0.91 p 0.43     XME: actual 0.48 shifted 0.34 p 0.37     COPX: actual 0.92 shifted 0.58 p 0.27     URA: actual 0.57 shifted 0.23 p 0.20
+  weekly correlation of the miners book with: gold+silver legs 0.72, whole his-7 book 0.62
+--- full v3 file (trend trades + dip sleeve read at the close, long only), 2024-03 on
+v3 as is                                 CAGR   22.3%  Sh  1.46  DD  -11.0%  Cal  2.02 | H1 Sh 1.79 Cal 3.16 | H2 Sh 1.14 Cal 1.29 | avg invested 0.61 max 1.30
+       2024 (Mar-Dec): +34.1%, Sharpe 2.27, drop -8.5%, worst month 0.4% | 2025: +24.3%, Sharpe 1.62, drop -10.2%, worst month -1.3% | 2026 (to Nov 25): +6.4%, Sharpe 0.57, drop -11.0%, worst month -5.1%
+v3 + miners at half risk                 CAGR   31.2%  Sh  1.59  DD  -14.5%  Cal  2.15 | H1 Sh 1.91 Cal 3.79 | H2 Sh 1.29 Cal 1.53 | avg invested 0.70 max 1.36
+       2024 (Mar-Dec): +35.0%, Sharpe 2.07, drop -9.7%, worst month -1.3% | 2025: +51.1%, Sharpe 2.33, drop -11.1%, worst month -0.7% | 2026 (to Nov 25): +5.4%, Sharpe 0.42, drop -14.5%, worst month -8.8%
+       closed P&L % of equity by group: {'coins': np.float64(7.2), 'gold+silver': np.float64(32.7), 'stocks': np.float64(6.9), 'miners': np.float64(23.5)}
+v3 + miners at full risk                 CAGR   36.0%  Sh  1.56  DD  -17.1%  Cal  2.11 | H1 Sh 1.94 Cal 4.20 | H2 Sh 1.18 Cal 1.40 | avg invested 0.76 max 1.40
+       2024 (Mar-Dec): +36.5%, Sharpe 1.91, drop -10.9%, worst month -2.9% | 2025: +70.0%, Sharpe 2.49, drop -12.1%, worst month -0.4% | 2026 (to Nov 25): +2.4%, Sharpe 0.23, drop -17.1%, worst month -10.7%
+v3 shorts on                             CAGR   23.7%  Sh  1.62  DD  -13.0%  Cal  1.82 | H1 Sh 1.92 Cal 4.44 | H2 Sh 1.38 Cal 1.40 | avg invested 0.80 max 1.29
+       2024 (Mar-Dec): +32.8%, Sharpe 2.39, drop -5.7%, worst month -0.6% | 2025: +20.1%, Sharpe 1.50, drop -7.0%, worst month -1.9% | 2026 (to Nov 25): +14.7%, Sharpe 1.16, drop -13.0%, worst month -5.2%
+v3 shorts on + miners half risk (miners long and short) CAGR   32.9%  Sh  1.77  DD  -14.9%  Cal  2.20 | H1 Sh 2.00 Cal 4.99 | H2 Sh 1.59 Cal 1.83 | avg invested 0.92 max 1.49
+       2024 (Mar-Dec): +35.7%, Sharpe 2.18, drop -7.3%, worst month -2.2% | 2025: +41.8%, Sharpe 2.16, drop -8.1%, worst month -0.8% | 2026 (to Nov 25): +15.7%, Sharpe 1.06, drop -14.9%, worst month -8.5%

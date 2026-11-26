@@ -3032,3 +3032,65 @@ folder records it; never run).
 Not licensed: more indicators on the same 45 days; tuning targets and stops on
 the 30-minute recording; any version that pays the ask, on any timeframe;
 reading the "any trade at the price" column as a result.
+
+## LONG-TERM PORTFOLIO (S&P 500 + gold with leverage, REGIME-sized stock leg) -- SURVIVOR as a long-term holding, not a CHIMERA companion 2026-11-25 (off-ledger, no PRIMORDIAL trials)
+
+Write-up: docs/PORTFOLIO_SPY_GOLD.md. Scripts: scripts/portfolio/. Rule sheets: prereg/PORTFOLIO_V2_PREREG.md,
+prereg/BIGWINNERS_PREREG.md, prereg/DDCUT_PREREG.md (written before each run in chat, not committed first: violation).
+Asked by Blake 2026-11-24: a basket backtester, then the best-returning portfolio without hindsight.
+Data: Yahoo total-return prices; PIT S&P 500 members (fja05680/sp500); SEC EDGAR XBRL frames. Departed-name
+coverage 16-56%: every stock-level verdict below is VOID-grade pending Norgate.
+Closed:
+- Dividend / Aristocrat baskets: 11-12.5%/yr vs SPY 14.4% (2016-26).
+- Smooth climbers (R2 x CAGR / ulcer): honest 2021-26 -0.3%/yr vs SPY 10.5%; smoothness rank IC 0.08, sign-flipping.
+- 672k weight permutations: winners bond-heavy, 1-4%/yr out of sample.
+- PIT momentum sleeves 2000-26 (MOM, FIP, HI52, composite; vol and trend overlays): 0/16 pass train, best DSR 0.06;
+  holdout MOM +2.4%/yr excess t 0.37. Earlier 38%/yr Mom15 = inclusion bias + 15-name concentration.
+- Weekly vol targeting, 200d trend, 30% yearly lock on the levered book: fail the same-return judge.
+Open-weak: 2-year doubler model (logistic lift 2.2x, +12.5 pts, t 1.2; GBM overfit). Vol-driven -> survivorship-exposed.
+Survivor: 94.5% SPY + 49.5% gold, stock leg x1.43 calm / x1.0 normal / x0.5 stressed (CHIMERA's REGIME on SPY 21d vol
+vs last 60 month-ends + SPY 12m sign). 2005-01 -> 2026-11 daily: 15.2%/yr, Sharpe 0.80, MaxDD -31% (base 14.4% / 0.67 /
+-49%; SPY 10.5% / 0.53 / -55%). Holdout 2021-26 17.2% / -22%. Same-return fixed base: Sharpe 0.65, MaxDD -54%.
+Luck test p 0.012 (500 circular shifts; < 0.017 for 3 rules). Both-legs REGIME p 0.060 (fail).
+Simple version 45% SPY + 55% GDE: 14.3%/yr, Sharpe 0.77, MaxDD -44% monthly.
+Not licensed: re-tuning REGIME cutoffs / window / multipliers on 2005-26; stacking vol targeting on REGIME; any
+stock sleeve without Norgate; choosing leverage level by backtest. Open: managed futures third leg; small bitcoin slice.
+
+## STRUCTFLIP (SMC fib engine: structure-flip trend follower on 7 tickers + one-day dip sleeve) -- CANDIDATE, QuantConnect backtest run, not yet paper traded 2026-11-25 (off-ledger, no PRIMORDIAL trials)
+
+Write-up: docs/STRUCTFLIP.md (whole run, every table). Scripts: scripts/structflip/. Logs: logs/structflip/. Rule sheets:
+prereg/STRUCTFLIP_PREREG.md (rounds 1-6, each written in chat before its run, not committed first: violation).
+QuantConnect: qc/structflip_v4.py (final), qc/smc_fib_original.py (as received). QuantConnect project: STRUCTFLIP.
+Asked by Blake 2026-11-25: is his SMCFibEngine real, and can it be made steadier without losing the return.
+Method: Python replication (4-hour signals, hourly fills), 2021-01 -> 2026-11, his 7 tickers (SPY QQQ AAPL GLD SLV BTC ETH);
+outside sets: 19 other ETFs, 9 other coins, BTC/ETH 2016-2020; luck test = same positions shifted in time. Not LEAN.
+What the original did: stops and targets mostly never placed (entry fill handled before the ticket was assigned), flips stacked
+lots and cancelled stops, coins at zero fee. As run: 25.8%/yr, worst drop -29.7% (22.4% / -30.1% with real coin fees).
+All profit = the structure-flip trade, long side. Pullback-zone entries ~0. Shorts lose but hedge 2022.
+Tested, about 80 changes in 6 rounds (keep rule: better Calmar in both halves on his 7 AND not worse on each outside set):
+- Passed: T-bill interest on idle cash (interest, not skill); structure trail on coins (tiny on his 7, large on BTC/ETH 2016-20).
+- Near misses, combined into the final build: no profit targets; risk dial on new trades (10% / own 21-day vol, 0.5x-1.5x);
+  no zone entries on coins; dip sleeve (catalog finding A: SPY+QQQ 30% each for a day after a weak close, +2.6 to +6%/yr every year).
+- Failed: breakout / sweep / fair-value-gap entries, daily-structure agreement, strong breaks only, relative-strength gate,
+  pyramiding, swing and timeframe ensembles, position and weight caps, cluster sizing, constant-risk trim, profit ratchet,
+  6R give-back limit, 30% yearly lock, Bitcoin 50-day gate on BTC/ETH, shorts-only-in-stress, month-end sleeves (small),
+  coin crash-bounce at spot fees, swap to SPY x REGIME + gold, his dynamic risk engine and regime-score filter (round 1).
+- More assets: 20 old Coinbase coins (-0.3%/yr alone, p 0.37), bonds, foreign, DIA/IWM, 59 stocks 2016-25 (p 0.85 / 0.98),
+  Magnificent 7 / 20 largest / Dow (p 0.59-0.68, 2024-03 on), energy / farm / industrial / basket commodity funds: none pass.
+  11 sectors add long exposure, not timing (p 0.24). Six most-traded Coinbase coins with a Bitcoin gate: near miss
+  (24.9% / -11.8% vs 17.9% / -14.0%; Sharpe lower 2024-26). Miners (GDX GDXJ SIL XME COPX URA) pass narrowly on 2.7 years
+  (p 0.08; correlation 0.72 with the gold and silver legs): option in the file, OFF by default.
+Final file, Python 2021-26: 22.6%/yr, worst drop -17.5%, Sharpe 1.48 (stock shorts on: 23.3% / -13.0%).
+QuantConnect, v4 defaults, 2015-01 -> 2026-11: 30.0%/yr, worst drop -17.4%, Sharpe 1.29, $100k -> $2.28M, no errors, a stop behind
+every coin entry. 2021-26: 19.5% / -17.1% (matches the Python test). 2015-20: 41.4% / -16.7%, 71% of it BTC/ETH; gold and silver
+trades about zero 2015-2023; stock trades small until 2020. Years: +15 +32 +90 -7 +75 +70 +8 -4 +33 +54 +28 +5.
+Luck tests on the final structure: his 7 p 0.001; BTC/ETH 2016-20 p 0.004; his 5 stock/metal legs p 0.03 (QQQ 0.01, SPY 0.69);
+19 other ETFs p 0.96.
+Read: coin trend-following (catalog finding D) with working stops, plus the dip bounce (finding A), plus long exposure to QQQ,
+gold and silver. Fitted to 2021-26 by construction; BTC/ETH 2016-20 was a check set, not untouched. Forward guess given to
+Blake: 12-15%/yr, 10-12% drop in a normal year, 20-25% bad case.
+Corrections recorded in the write-up: the "9 other coins" result of round 1 was a hindsight list; stock-only Sharpe in rounds
+4-5 annualized on 365 days (about 20% high).
+Not licensed: re-tuning swing / fib zone / stop / dial target / sleeve weight on 2021-26; miners on by default before a
+long-history run; adding any asset group for its return; quoting 30%/yr as the expectation; calling 2015-20 out-of-sample for coins.
+Open: QuantConnect runs with AllowEquityShorts=true and with the miners option; paper trading (mechanics in months, return in a year+).

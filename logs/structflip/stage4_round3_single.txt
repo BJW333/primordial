@@ -1,0 +1,40 @@
+columns: yearly return % / worst drop % / Calmar   (U = his 7; H1 2021-23; H2 2024-26; E 19 other ETFs; A 9 other coins; P BTC+ETH 2016-2020)
+N  BASELINE                            U  17.1/-17.5/ 0.98 Sh 1.32 | H1   9.8/ -8.4/ 1.17 | H2  24.8/-17.5/ 1.42 | E   1.1/-28.1/ 0.04 | A  16.8/-40.9/ 0.41 | P  39.8/-28.6/ 1.39 | 
+--- entry / structure
+31 no zone entries                     U  15.6/-16.6/ 0.94 Sh 1.35 | H1  11.9/ -7.8/ 1.52 | H2  19.4/-16.6/ 1.17 | E   4.6/-24.0/ 0.19 | A  26.5/-32.5/ 0.81 | P  39.2/-16.8/ 2.33 | U- E+ A+ P+
+32 breakout entry                      U  17.5/-22.1/ 0.79 Sh 1.21 | H1   9.0/-12.2/ 0.74 | H2  26.7/-22.1/ 1.21 | E   2.8/-35.1/ 0.08 | A  18.4/-47.4/ 0.39 | P  40.1/-58.7/ 0.68 | U- E+ A- P-
+33 daily-structure agreement           U   9.6/-16.6/ 0.58 Sh 0.96 | H1   4.3/ -9.5/ 0.45 | H2  14.9/-16.6/ 0.90 | E  -7.1/-33.9/-0.21 | A   5.0/-19.2/ 0.26 | P  21.7/-20.8/ 1.04 | U- E- A- P-
+34 strong breaks only (1.5 ATR)        U  13.5/-23.9/ 0.56 Sh 0.97 | H1   5.6/-11.9/ 0.48 | H2  21.7/-23.9/ 0.91 | E   1.9/-35.0/ 0.06 | A  16.7/-43.3/ 0.39 | P  17.3/-22.5/ 0.77 | U- E+ A- P-
+35 sweep-and-reclaim entry             U  14.9/-19.3/ 0.77 Sh 1.10 | H1   9.0/ -9.3/ 0.97 | H2  20.9/-19.3/ 1.09 | E   3.5/-28.8/ 0.12 | A  13.6/-52.3/ 0.26 | P  19.9/-45.3/ 0.44 | U- E+ A- P-
+36 pyramid (2 adds) + structure trail  U  21.0/-21.2/ 0.99 Sh 1.32 | H1  11.4/-12.0/ 0.95 | H2  31.2/-21.2/ 1.47 | E   1.6/-34.2/ 0.05 | A  17.2/-45.1/ 0.38 | P  54.3/-16.3/ 3.33 | U- E+ A- P+
+37 structure trail only                U  16.4/-17.5/ 0.94 Sh 1.28 | H1   8.1/-10.8/ 0.75 | H2  25.3/-17.5/ 1.45 | E   2.5/-26.3/ 0.09 | A  16.4/-39.1/ 0.42 | P  33.3/-13.7/ 2.44 | U- E+ A+ P+
+51 relative strength gate              U   5.7/-15.2/ 0.38 Sh 0.64 | H1   1.4/-12.0/ 0.12 | H2  10.1/-15.2/ 0.67 | E  -2.1/-24.1/-0.09 | A   7.1/-24.1/ 0.30 | P  27.0/-20.3/ 1.33 | U- E- A- P-
+--- risk / portfolio
+38 swing ensemble 8/10/12              U  17.3/-18.4/ 0.94 Sh 1.35 | H1   8.6/-10.5/ 0.82 | H2  26.5/-18.4/ 1.44 | E   2.3/-25.9/ 0.09 | A  15.9/-38.7/ 0.41 | P  32.7/-34.1/ 0.96 | U- E+ A- P-
+39 timeframe ensemble 4h + daily       U  12.5/-16.6/ 0.75 Sh 1.25 | H1   7.0/ -6.8/ 1.03 | H2  18.3/-16.6/ 1.10 | E   1.1/-23.8/ 0.05 | A  12.8/-33.5/ 0.38 | P  19.8/-32.9/ 0.60 | U- E+ A- P-
+   (daily bars alone, for reference)   U   7.9/-16.6/ 0.47 Sh 0.89 | H1   4.2/ -9.3/ 0.45 | H2  11.7/-16.6/ 0.70 | E   0.6/-23.2/ 0.03 | A   7.4/-26.4/ 0.28 | P   1.7/-39.0/ 0.04 | 
+40 risk dial on new trades             U  17.6/-13.0/ 1.35 Sh 1.34 | H1  12.9/-10.6/ 1.22 | H2  22.3/-13.0/ 1.71 | E  -1.9/-24.0/-0.08 | A   7.8/-33.0/ 0.24 | P  39.3/-23.1/ 1.70 | U+ E- A- P+
+41 position cap 30%                    U  16.4/-17.5/ 0.94 Sh 1.30 | H1  10.0/ -8.1/ 1.24 | H2  23.0/-17.5/ 1.31 | E   1.6/-26.4/ 0.06 | A  16.8/-40.9/ 0.41 | P  39.8/-28.6/ 1.39 | U- E+ A+ P+
+42 cluster sizing                      U  12.9/-17.2/ 0.75 Sh 1.22 | H1   6.0/ -7.9/ 0.75 | H2  20.4/-17.2/ 1.18 | E   1.6/-16.5/ 0.09 | A   4.2/-14.6/ 0.29 | P  30.5/-22.8/ 1.34 | U- E+ A- P-
+43 idle cash in T-bills (interest)     U  18.6/-17.3/ 1.08 Sh 1.42 | H1  11.1/ -8.3/ 1.35 | H2  26.5/-17.3/ 1.54 | E   1.2/-28.0/ 0.04 | A  19.8/-38.3/ 0.52 | P  39.8/-28.6/ 1.39 | U+ E+ A+ P+  KEEP
+--- add-ons from the catalog
+44 dip sleeve, 15:50 read              U  22.9/-15.8/ 1.44 Sh 1.52 | H1  12.1/-15.8/ 0.76 | H2  34.7/-15.8/ 2.20 | E   6.4/-27.3/ 0.23 | A  23.4/-32.7/ 0.71 | P  39.8/-28.6/ 1.39 | U- E+ A+ P+
+   dip sleeve, final-close read (rd 2) U  22.0/-17.7/ 1.24 Sh 1.49 | H1  13.4/-12.5/ 1.07 | H2  31.0/-17.7/ 1.75 | E   5.4/-25.4/ 0.21 | A  21.0/-37.1/ 0.57 | P  39.8/-28.6/ 1.39 | U- E+ A+ P+
+45 month-end stock sleeve              U  18.5/-17.3/ 1.07 Sh 1.40 | H1  11.3/ -9.0/ 1.25 | H2  26.0/-17.3/ 1.51 | E   2.3/-29.3/ 0.08 | A  18.1/-40.6/ 0.45 | P  39.6/-28.6/ 1.39 | U+ E+ A+ P-
+46 month-end bond sleeve               U  18.8/-17.3/ 1.09 Sh 1.39 | H1  11.6/ -8.0/ 1.45 | H2  26.3/-17.3/ 1.52 | E   3.1/-26.4/ 0.12 | A  18.8/-39.2/ 0.48 | P  39.6/-28.6/ 1.39 | U+ E+ A+ P-
+47 coin crash-bounce sleeve            U  17.5/-17.5/ 1.00 Sh 1.31 | H1  10.7/ -9.1/ 1.17 | H2  24.5/-17.5/ 1.40 | E   1.1/-28.1/ 0.04 | A   7.4/-55.2/ 0.13 | P  38.9/-26.9/ 1.45 | U- A- P+
+sleeves alone (full / H1 / H2):
+  44 dip 15:50             5.0%/yr dd  -9.2% | H1   2.2%/yr dd  -9.2% | H2   7.9%/yr dd  -3.8%  n-days 592
+  dip final close          4.1%/yr dd  -7.6% | H1   3.4%/yr dd  -7.6% | H2   5.0%/yr dd  -3.8%  n-days 603
+  45 month-end stock       1.1%/yr dd  -3.8% | H1   1.4%/yr dd  -3.8% | H2   0.9%/yr dd  -2.9%  n-days 116
+  46 month-end bond        1.4%/yr dd  -4.7% | H1   1.7%/yr dd  -3.7% | H2   1.2%/yr dd  -4.7%  n-days 336
+  47 crash U               0.3%/yr dd  -4.7% | H1   0.9%/yr dd  -4.7% | H2  -0.2%/yr dd  -2.1%  n-days 152
+  47 crash A              -7.5%/yr dd -29.3% | H1  -5.5%/yr dd -23.0% | H2  -9.1%/yr dd -25.9%  n-days 432
+  47 crash P              -0.5%/yr dd -11.1%  n-days 254
+avg long exposure of SMC legs: stocks 0.26, gold/silver 0.18; shorts avg 0.16; coins 0.10
+48a coins SMC + static SPY/gold same avg size  U CAGR   12.5%  Sh  1.12  DD  -16.2%  Cal  0.77 | H1 CAGR    7.8%  Sh  0.76  DD  -16.2%  Cal  0.48 | H2 CAGR   17.2%  Sh  1.45  DD   -9.4%  Cal  1.83
+48b same with REGIME dial on SPY               U CAGR   12.5%  Sh  1.15  DD  -14.2%  Cal  0.88 | H1 CAGR    7.9%  Sh  0.81  DD  -14.2%  Cal  0.55 | H2 CAGR   17.2%  Sh  1.42  DD   -9.5%  Cal  1.81
+48c 48b at 2x the static size                  U CAGR   18.4%  Sh  1.20  DD  -18.6%  Cal  0.99 | H1 CAGR   11.2%  Sh  0.88  DD  -18.6%  Cal  0.60 | H2 CAGR   26.0%  Sh  1.45  DD  -15.0%  Cal  1.74
+   SMC stock/commodity legs alone              U CAGR   10.3%  Sh  1.30  DD  -16.3%  Cal  0.63 | H1 CAGR    5.2%  Sh  1.12  DD   -6.0%  Cal  0.86 | H2 CAGR   16.1%  Sh  1.54  DD  -16.3%  Cal  0.98
+   static SPY/gold same avg size alone         U CAGR    5.7%  Sh  1.15  DD   -8.4%  Cal  0.67
+   SMC coin legs alone (BTC, ETH long only)    U CAGR    6.6%  Sh  0.82  DD  -13.3%  Cal  0.50 | H1 CAGR    4.4%  Sh  0.58  DD  -13.3%  Cal  0.33 | H2 CAGR    8.5%  Sh  1.01  DD   -9.4%  Cal  0.91

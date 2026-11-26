@@ -1,0 +1,15 @@
+N  BASELINE                            U  17.1/-17.5/ 0.98 Sh 1.32 | H1   9.8/ -8.4/ 1.17 | H2  24.8/-17.5/ 1.42 | E   1.1/-28.1/ 0.04 | A  16.8/-40.9/ 0.41 | P  39.8/-28.6/ 1.39 | 
+F1 gap entry replaces zone entry       U  15.7/-22.8/ 0.69 Sh 1.08 | H1   5.9/-13.3/ 0.44 | H2  26.3/-22.8/ 1.16 | E  -0.7/-34.6/-0.02 | A  20.0/-45.0/ 0.45 | P  46.2/-65.2/ 0.71 | U- E- A+ P-
+      {'choch': {'n': 200, 'pnl': 1.04, 'R': 0.86}, 'fvg': {'n': 147, 'pnl': 0.17, 'R': 0.07}}
+   gap entry added to zone entry       U  15.9/-22.4/ 0.71 Sh 1.09 | H1   4.8/-14.8/ 0.33 | H2  28.3/-22.4/ 1.26 | E  -0.5/-33.0/-0.02 | A  20.1/-45.3/ 0.44 | P  45.5/-65.2/ 0.70 | U- E- A+ P-
+--- GUESS robustness reads (his 7): yearly return / worst drop / Calmar / Sharpe
+  dial target  8%: 24.4/-13.8/1.77/1.78 | 10%: 26.1/-15.0/1.74/1.74 | 12%: 27.2/-15.6/1.75/1.72 | 15%: 28.6/-16.4/1.75/1.71
+  risk/trade 0.35%: 22.2/-13.8/1.61/1.77 | 0.5%: 26.1/-15.0/1.74/1.74 | 0.75%: 30.8/-15.3/2.02/1.72 | 1.0%: 34.6/-17.6/1.97/1.68
+  stop 1.5 ATR: 26.1/-12.6/2.07/1.71 | 2: 26.1/-15.0/1.74/1.74 | 3: 25.8/-15.7/1.64/1.90
+  fib .50-.618: 17.3/-14.4/1.21/1.26 | .60-.70: 26.1/-15.0/1.74/1.74 | .618-.786: 23.1/-11.2/2.06/1.71
+  bootstrap N: worst drop median -15%, 1-in-4 -18%, 1-in-20 -25% | yearly return 5th-95th pct 7% to 29%
+  bootstrap GUESS: worst drop median -12%, 1-in-4 -15%, 1-in-20 -19% | yearly return 5th-95th pct 15% to 38%
+  his 7 + 9 more coins, N: CAGR   32.7%  Sh  0.97  DD  -35.5%  Cal  0.92 from 2022-03 | years 2022-26 [6, -19, 141, 118, 1, -10]
+  his 7 + 9 more coins, GUESS: CAGR   34.1%  Sh  1.22  DD  -25.4%  Cal  1.34 from 2022-03 | years 2022-26 [12, 1, 74, 90, 14, 7]
+  GUESS from 2022-03 for comparison: CAGR   30.1%  Sh  1.93  DD  -10.6%  Cal  2.84
+  SPY hold: CAGR   13.4%  Sh  1.00  DD  -24.5%  Cal  0.55 | monthly correlation of GUESS with SPY: 0.40
