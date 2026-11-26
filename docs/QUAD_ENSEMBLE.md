@@ -1,13 +1,15 @@
-# QuadEnsemble / TETRAD: four leveraged-fund strategies at 25% each (2026-11-25, in progress)
+# QuadEnsemble / TETRAD: four leveraged-fund strategies at 25% each (2026-11-25; QuantConnect backtest confirmed, cleared for paper trading)
 
 Blake brought a second QuantConnect file on 2026-11-25: four published leveraged-ETF strategies (T11 FeaverFrontrunner, T10 SimonsKMLM,
 S3 DailyRegimeRotation, S2 HolyGrail) at 25% each, daily bars, decided after the close, filled at the next open. Same two questions as
 STRUCTFLIP: is it real, and what cuts the drawdown. Proposed name for the repaired version: TETRAD.
 Ledger entry: `MECHANISM_MAP.md` -> "QUADENSEMBLE / TETRAD".
 Source: the chat write-ups in the Claude project, `claude/2026-11-25-quad-ensemble.md` and `claude/2026-11-25-quad-ensemble-v2-audit.md`
-(full tables, the test plan `PREREG_QUAD.md`, and the audit). Compiled here 2026-11-25 19:35 ET; numbers not re-run for this doc.
-STATUS: work was still going on in that chat when this was written. `quad_ensemble_v2.py` had not been run on QuantConnect.
-NOT in the repo: the QuantConnect files (v1 and `quad_ensemble_v2.py`) and the test scripts; they are in that chat.
+(full tables and the audit). Compiled here 2026-11-25 19:35 ET; updated the same evening from the chat that did the work, after
+Blake's QuantConnect backtest: result added, files added. Every script was re-run to write `logs/quad/`.
+STATUS: `qc/quad_ensemble_v2.py` backtested on QuantConnect and matches the tests (below). Cleared for paper trading; not yet started.
+In the repo: `qc/quad_ensemble_v1.py` (as Blake brought it), `qc/quad_ensemble_v2.py` (TETRAD), `scripts/quad/` (replication, every
+test, the stand-in for the QuantConnect API, the audit checks, the QuantConnect comparison), `prereg/QUAD_PREREG.md`, `logs/quad/`.
 Method: Python replication (not LEAN), Yahoo daily prices adjusted for splits and dividends, 2020-01 to 2026-11-24, 5 bp a side.
 
 ## Verdict
@@ -18,6 +20,36 @@ Method: Python replication (not LEAN), Yahoo daily prices adjusted for splits an
 - 2013-2019, before any of the four were written: 94% a year, -52%, Sharpe 1.62 (holding TQQQ: 52%, -58%, 1.12).
 - Returns are fading: 406, 230, 319, 232, 366, 102, 42 (% by year, 2020-26). Turnover 39x a year; at 30 bp a side 164% a year.
 - The four sleeves are not four bets: all four are long 3x tech on 43% of days. Each of the 12 worst days is the book at about 100% in 3x long funds.
+
+## QuantConnect backtest: CONFIRMED (2026-11-25, Blake's run "Logical Sky Blue Alligator", v2 as shipped, $10k)
+| | QuantConnect | The stand-in run on Yahoo data |
+|---|---|---|
+| Yearly return | 27.64% | 27.66% |
+| Worst drop | -9.3% (low on 2026-11-05) | -9.25% (same day) |
+| Value at the 2026-11-23 close | $53,906 | $54,217 |
+| By year 2020-26 | 24, 32, 16, 30, 61, 19, 13 | 24, 32, 16, 31, 62, 19, 13 |
+| Worst day | -5.49% | -5.47% |
+| Days with orders | 719 | 718 |
+| Orders ; fees | 4,251 ; $4,134 | 4,239 ; $4,355 |
+- Daily returns: correlation 0.9999 over 1,733 days, mean gap 0.005% a day; the two equity curves were never more than 0.66% apart.
+- Days with orders: 717 in common. QuantConnect only: 2022-12-20, 2022-12-23. Stand-in only: 2026-11-24 (QuantConnect's data ended 11-23).
+- 4,243 orders filled, 8 still open at the end (the last evening's), 0 invalid, 0 cancelled. Every fill is on the next trading day;
+  fill price against Yahoo's raw open: median gap 0.00 bp, 98.8% within 0.5%.
+- The share-rounding fault is gone: UVXY filled at $10.72-39.91 a share in 2020. No running position ever went negative. No runtime error.
+- Sharpe: QuantConnect reports 1.60 (it deducts the T-bill rate and samples weekends). On trading days above T-bills the same curve is
+  1.89. The 2.1 figures in this doc use a zero rate.
+- QuantConnect also reports beta 0.19 and capacity $26M (limited by SVIX).
+- To compare day by day: QuantConnect's equity-chart points at midnight carry the previous close (`scripts/quad/qc_compare.py`).
+So the file does on QuantConnect what it did in the tests, and the Python replication behind every number here behaves like QuantConnect.
+This confirms the code, not the edge.
+
+## Is the edge real (read on 2026-11-25)
+For: the luck test, 2013-19, the threshold shifts, and the dip-buying part agreeing with the signal catalog's finding A.
+Against: the four strategies were built on this same history; only 2025-26 is plausibly unseen (p 0.046); returns are fading; since 2024
+the 20 best days are 231 of the 306 points of summed daily return; much of the gain is 3x tech in years tech rose.
+Read: a real timing edge, mostly the dip-buying, smaller than the backtest. Plan on about 16% a year with a 10-13% worst drop at size 0.35
+(the 2013-19 and 2025-26 figures), not 28%. A drop past 15% at that size is outside anything in the tests: stop and re-examine.
+Paper trading is the only unseen data.
 
 ## Code fault in the original (v2 fixes it)
 QuantConnect's default prices are adjusted for later reverse splits, so in 2020 one UVXY share "costs" $30,325 (really $12) and SOXS $4.0M.
@@ -43,7 +75,7 @@ made 119% / -56% on 2024-26 against 149% / -37% for next-open fills; one day (20
 REGIME x throttle together: 97% / -24% against -44% for the same-return fixed size, but a tie in 2023-26 and in 2013-19, and a worse ulcer
 index: the whole edge over plain smaller size is March 2020.
 
-## v2 file (`quad_ensemble_v2.py`, in the chat; proposed name TETRAD)
+## v2 file (`qc/quad_ensemble_v2.py`; proposed name TETRAD)
 Signals unchanged. Raw prices for orders, indicators from adjusted history (fixes the zero-share fault). Size 0.35 x REGIME x throttle, rest in BIL.
 | v2 setting | 2020-26 | Sharpe | Worst day | Years 2020-26 |
 |---|---|---|---|---|
@@ -56,10 +88,13 @@ test engine on 1,734 of 1,734 days (2020-26) and 1,762 of 1,762 (2013-19). Five 
 once-per-bar guard, stale-history stop, sells before buys, missing-bar handling).
 
 ## Limits
-Not LEAN; v2 not yet run on QuantConnect. The four strategies were built by people looking at this same history (2022 especially); only
+The research numbers are from a Python replication, not LEAN (the v2 file itself has now been run on QuantConnect and matches). The four strategies were built by people looking at this same history (2022 especially); only
 2025-26 is plausibly unseen and it is the weakest stretch. Every fund is 3x or a volatility product: a one-day index fall of 33% takes a
 3x fund to zero. Size 0.35 and the combination were chosen after seeing the results. Not tested: correlation with CHIMERA (expected high).
 
-## Next (from the audit)
-1. On QuantConnect: size 1.0 with both dials off should show about 226% / -70% and 2020 near +398%; as shipped about 27.7% / -9.3%.
-2. The original, unchanged, should show 2020 near +146% (the zero-share fault), not +400%.
+## Next
+1. Paper trading on QuantConnect. A log line appears each time the book changes; a line starting `SKIPPED` means that evening's history
+   was a day behind and the file sat the day out (one is harmless, repeated ones are not).
+2. Before real money on an Interactive Brokers data feed: check that history requests come back adjusted the same way as in the backtest.
+3. Not tested: correlation with CHIMERA (expected high). The size 1.0 / dials-off QuantConnect run is no longer needed.
+4. Optional: the original, unchanged, should show 2020 near +146% on QuantConnect (the zero-share fault), not +400%.

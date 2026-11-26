@@ -1,0 +1,13 @@
+                                                             cagr    vol  sharpe  maxdd  calmar  worst_day  ulcer  underwater
+label                                                                                                                        
+QC as run: $10k, whole shares at adjusted prices, IB fees  194.03  59.72    2.11 -65.09    2.98     -37.74  12.41       24.34
+same, $1M                                                  229.85  63.47    2.20 -70.29    3.27     -40.01  13.19       24.28
+as intended: fractional, no cost                           233.95  63.59    2.22 -70.17    3.33     -39.94  13.11       23.70
+as intended, 5 bp a side  [BASE]                           221.07  63.64    2.16 -70.50    3.14     -40.05  13.31       25.14
+as intended, filled at the signal close                    380.64  62.29    2.83 -41.24    9.23     -20.45   7.83       15.97
+changes 674 fees QC $10k 217085 turnover x equity/yr (BASE)
+QC10k {2020: 146, 2021: 226, 2022: 324, 2023: 241, 2024: 379, 2025: 108, 2026: 46} final 1694.37
+QC1M {2020: 403, 2021: 243, 2022: 335, 2023: 242, 2024: 379, 2025: 108, 2026: 46} final 3743.08
+BASE {2020: 406, 2021: 230, 2022: 319, 2023: 232, 2024: 366, 2025: 102, 2026: 42} final 3107.5
+close {2020: 1953, 2021: 333, 2022: 510, 2023: 287, 2024: 409, 2025: 154, 2026: 84} final 50163.95
+days a wanted position rounds to 0 shares in the $10k QC run: {'UVXY': 57, 'SQQQ': 6, 'TECS': 49, 'SOXS': 112} of 1734

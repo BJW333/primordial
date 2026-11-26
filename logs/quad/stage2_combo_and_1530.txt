@@ -1,0 +1,29 @@
+COMBO full: 97% / -24%  sharpe 2.15 ulcer 8.1 worst day -14 | same-return fixed base: drop -44, ulcer 7.2, size 0.53
+COMBO H1: 98% / -23%  sharpe 2.36 ulcer 8.8 worst day -9 | same-return fixed base: drop -37, ulcer 7.8, size 0.43
+COMBO H2: 95% / -24%  sharpe 2.02 ulcer 7.5 worst day -14 | same-return fixed base: drop -25, ulcer 5.7, size 0.65
+COMBO 2013-19: 52% / -34% sharpe 1.37 | same-return fixed base drop -34
+COMBO years: {2020: 98, 2021: 135, 2022: 67, 2023: 94, 2024: 251, 2025: 47, 2026: 36}
+BASE years: {2020: 406, 2021: 230, 2022: 319, 2023: 232, 2024: 366, 2025: 102, 2026: 42}
+COMBO size: mean 0.61; share of days by size: {0.087: 4.0, 0.175: 2.0, 0.35: 27.0, 0.5: 1.0, 0.7: 52.0, 1.0: 14.0}
+REGIME now: 0.7  base drawdown now: -31%  size now: 0.175
+               cagr    vol  sharpe  maxdd  calmar  worst_day  ulcer  underwater H2 ret/drop 2013-19 ret/drop                                                                       yrs
+label                                                                                                                                                                                 
+COMBO x 1.0   96.51  34.25    2.15 -24.11    4.00     -14.28   8.06       21.05      95/-24           52/-34  {2020: 98, 2021: 135, 2022: 67, 2023: 94, 2024: 251, 2025: 47, 2026: 36}
+COMBO x 0.75  68.89  25.78    2.17 -18.45    3.73     -11.11   6.06       13.61      69/-18           39/-25   {2020: 70, 2021: 92, 2022: 48, 2023: 68, 2024: 164, 2025: 36, 2026: 28}
+COMBO x 0.5   44.09  17.26    2.21 -12.49    3.53      -7.69   4.02        3.81      45/-12           26/-17    {2020: 44, 2021: 55, 2022: 31, 2023: 45, 2024: 96, 2025: 25, 2026: 20}
+COMBO x 0.35  30.52  12.11    2.27  -8.76    3.48      -5.51   2.79        0.00       32/-9           18/-11    {2020: 30, 2021: 37, 2022: 21, 2023: 32, 2024: 64, 2025: 18, 2026: 15}
+COMBO x 0.25  22.01   8.67    2.34  -6.22    3.54      -4.00   1.96        0.00       23/-6            13/-8    {2020: 21, 2021: 25, 2022: 15, 2023: 24, 2024: 45, 2025: 14, 2026: 11}
+COMBO x 0.15  13.90   5.22    2.53  -3.65    3.81      -2.43   1.13        0.00       15/-4             8/-5      {2020: 12, 2021: 14, 2022: 9, 2023: 16, 2024: 27, 2025: 10, 2026: 8}
+
+15:30 price vs close, |move| median by fund (bp): {'UVIX': 87.0, 'SOXS': 76.0, 'SOXL': 75.0, 'UVXY': 66.0, 'LABU': 62.0, 'TECL': 47.0, 'TECS': 46.0, 'SVIX': 43.0}
+self-check (15:30 price := close): identical decisions on 722 of 722 days
+decisions at 15:30 equal the at-close decisions on 88% of days
+                                                                          cagr    vol  sharpe  maxdd  calmar  worst_day  ulcer  underwater                               yrs
+label                                                                                                                                                                       
+next open (the file as written)  [2024-01 to 2026-11]                   149.02  57.63    1.87 -36.99    4.03     -15.45   8.94       24.79  {2024: 380, 2025: 102, 2026: 42}
+decide at 15:30, fill at the close  [2024-01 to 2026-11]                119.09  64.38    1.55 -55.82    2.13     -35.88  10.95       24.10   {2024: 268, 2025: 98, 2026: 30}
+decide at 15:30, fill at the close, 10 bp a side  [2024-01 to 2026-11]  110.60  64.37    1.49 -56.25    1.97     -35.94  11.15       25.21   {2024: 255, 2025: 91, 2026: 25}
+ideal: read the close, fill at it  [2024-01 to 2026-11]                 208.48  60.89    2.16 -39.36    5.30     -20.45   8.84       20.64  {2024: 442, 2025: 154, 2026: 84}
+2024 next open: 400% / -15%   15:30->close: 280% / -16%
+2025 next open: 103% / -26%   15:30->close: 99% / -32%
+2026 next open: 47% / -37%   15:30->close: 35% / -56%

@@ -341,4 +341,7 @@ not in the repo (four zips sent in chat).
 
 ## QuadEnsemble / TETRAD (2026-11-25)
 
-No scripts in the repo yet: the QuantConnect files and test scripts are in the chat that did the work. Write-up `docs/QUAD_ENSEMBLE.md`.
+`scripts/quad/` -- Python replication of the four-sleeve QuantConnect file and every test behind TETRAD (baseline, worst days, sleeves
+and benchmarks, 2013-19, the 17 changes against the fixed-size yardstick, the 15:30 check), a stand-in for the QuantConnect API that
+executes the v2 file itself, the audit checks, and the comparison with the QuantConnect result; own README. They are the chat-workspace
+scripts as run (paths point at the chat sandbox). Write-up `docs/QUAD_ENSEMBLE.md`. QuantConnect files `qc/quad_ensemble_v2.py`, `qc/quad_ensemble_v1.py`.

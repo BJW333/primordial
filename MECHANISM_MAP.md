@@ -3183,10 +3183,10 @@ Continue only if mean net > 0 and worst marked drop <= 10% (S&P bot: mean net > 
 Not licensed: editing the forward rules (a change is a new registration); quoting the three-bot combination (+34%/yr, -18%, seen years,
 after the fact) as a forecast; sizing any of the three above the size its own worst drop allows.
 
-## QUADENSEMBLE / TETRAD (four published leveraged-fund strategies at 25% each: T11, T10, S3, S2) -- TIMING REAL, DRAWDOWN ONLY SIZED DOWN; v2 file not yet run on QuantConnect 2026-11-25 (off-ledger, no PRIMORDIAL trials, IN PROGRESS)
+## QUADENSEMBLE / TETRAD (four published leveraged-fund strategies at 25% each: T11, T10, S3, S2) -- TIMING REAL, DRAWDOWN ONLY SIZED DOWN; v2 CONFIRMED ON QUANTCONNECT 2026-11-25, CLEARED FOR PAPER TRADING (off-ledger, no PRIMORDIAL trials)
 
-Write-up: docs/QUAD_ENSEMBLE.md. The QuantConnect files (v1, quad_ensemble_v2.py) and the test scripts are NOT in this repo (they are in
-the chat that did the work, still open when this entry was written). Plan PREREG_QUAD.md written in chat before the improvement runs,
+Write-up: docs/QUAD_ENSEMBLE.md. Files: qc/quad_ensemble_v1.py, qc/quad_ensemble_v2.py, scripts/quad/, logs/quad/ (added the same
+evening from the chat that did the work). Plan prereg/QUAD_PREREG.md written in chat before the improvement runs,
 after stage 1 had been seen (so the changes are post-hoc ideas); not committed first (deviation, recorded).
 Python replication (not LEAN), Yahoo daily adjusted prices, 2020-01..2026-11-24, 5 bp a side; outside window 2013-2019.
 | cell | result |
@@ -3199,8 +3199,13 @@ Python replication (not LEAN), Yahoo daily adjusted prices, 2020-01..2026-11-24,
 | 17 changes vs the same-return fixed size | PASS: REGIME size dial (113% / -38% vs -49%), drawdown throttle (180% / -40% vs -64%). FAIL: the other 15 |
 | trade at the same close | ideal 381% / -41%; decided at 15:30 and filled at the close 119% / -56% vs 149% / -37% next open (2024-26). DEAD |
 | v2 as shipped (size 0.35 x REGIME x throttle, rest BIL) | 27.7% / -9.3%, Sharpe 2.12, worst day -5.5%; 2013-19 15.8% / -12.7% |
+| v2 audit before the QuantConnect run | 5 faults fixed (history mode, once-per-bar guard, stale-history stop, sells before buys, missing bars); sleeve decisions = test engine on 1,734 of 1,734 days; result unchanged by the fixes |
+| v2 ON QUANTCONNECT (Blake's backtest, 2026-11-25) | 27.64% / -9.3%, $53,906 at the 11-23 close (stand-in $54,217); years 24, 32, 16, 30, 61, 19, 13; daily-return correlation with the stand-in 0.9999, curves never more than 0.66% apart; 717 order days in common of 719 / 718; 0 invalid orders; UVXY filled at $10.72-39.91 in 2020. MATCH |
+| Sharpe convention | QuantConnect 1.60 (deducts the T-bill rate, samples weekends); same curve on trading days above T-bills 1.89; the 2.1 figures here use a zero rate |
 The four sleeves are one bet: all long 3x tech on 43% of days. REGIME x throttle's edge over plain smaller size is March 2020 (ties in
 2023-26 and 2013-19, worse ulcer index: it failed leg (a) of its own rule and was shipped for the worst-drop cut, and said so).
 Not licensed: re-tuning the two dials or size 0.35 (chosen after the results); reading 2020-24 returns as the expectation (fading: 102, 42);
 running it beside CHIMERA as if unrelated (correlation not tested, expected high).
-Open: first QuantConnect runs (size 1.0, dials off: expect ~226% / -70%; as shipped ~27.7% / -9.3%); then paper trading.
+The QuantConnect match confirms the code and the replication, not the edge. Read on the edge: real timing (mostly the dip-buying, as in
+signal-catalog finding A), smaller than the backtest; plan on ~16%/yr at a 10-13% worst drop at size 0.35 (2013-19 and 2025-26), not 28%.
+Open: paper trading on QuantConnect (not started). Stop and re-examine on a drop past 15% at size 0.35 (outside every test).

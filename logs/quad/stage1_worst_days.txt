@@ -1,0 +1,27 @@
+== 12 worst days (BASE): return, what was decided the night before, and the fund moves open->close / close->close
+2020-03-16 -40.1% new: {'TECL': 0.08, 'SOXL': 0.08, 'SVXY': 0.08, 'SQQQ': 0.5} old: {'TECL': 0.5, 'TQQQ': 0.25, 'SOXL': 0.25} {'TQQQ': '-8oc/-34cc', 'SOXL': '-11oc/-39cc', 'SQQQ': '+2oc/+33cc', 'TECL': '-3oc/-36cc', 'SVXY': '-7oc/-20cc'}
+2020-03-18 -22.0% new: {'LABU': 0.25, 'SQQQ': 0.38, 'BTAL': 0.12} old: {'TECL': 0.5, 'TQQQ': 0.25, 'SOXL': 0.25} {'LABU': '+7oc/-10cc', 'BTAL': '-1oc/-0cc', 'TQQQ': '+8oc/-9cc', 'SQQQ': '-8oc/+7cc', 'TECL': '+10oc/-9cc', 'SOXL': '-6oc/-26cc'}
+2020-06-12 -17.0% new: {'TECL': 0.17, 'SOXL': 0.29, 'SVXY': 0.08, 'TQQQ': 0.46} old: {'UVXY': 1.0} {'TQQQ': '-4oc/+2cc', 'UVXY': '+1oc/-11cc', 'SOXL': '-5oc/+4cc', 'TECL': '-5oc/+3cc', 'SVXY': '-0oc/+2cc'}
+2020-03-09 -15.6% new: {'TECL': 0.08, 'SOXL': 0.08, 'SVXY': 0.08, 'QQQ': 0.12, 'PSQ': 0.12, 'TQQQ': 0.25} old: {'TECL': 0.08, 'SOXL': 0.21, 'SVXY': 0.08, 'QQQ': 0.12, 'PSQ': 0.12, 'TQQQ': 0.38} {'PSQ': '-2oc/+7cc', 'TQQQ': '-0oc/-20cc', 'SVXY': '+7oc/-12cc', 'QQQ': '+0oc/-7cc', 'TECL': '+1oc/-22cc', 'SOXL': '-2oc/-25cc'}
+2026-10-30 -15.5% new: {'TECL': 0.17, 'SOXL': 0.29, 'SVIX': 0.08, 'TQQQ': 0.46} old: {'TECL': 0.17, 'SOXL': 0.29, 'SVIX': 0.08, 'TQQQ': 0.46} {'TQQQ': '-3oc/-10cc', 'SVIX': '-5oc/-10cc', 'TECL': '-5oc/-15cc', 'SOXL': '-6oc/-25cc'}
+2020-02-27 -15.2% new: {'TECL': 0.25, 'TQQQ': 0.62, 'SOXL': 0.12} old: {'TECL': 0.25, 'TQQQ': 0.62, 'SOXL': 0.12} {'TQQQ': '-8oc/-15cc', 'TECL': '-7oc/-16cc', 'SOXL': '-5oc/-14cc'}
+2026-11-20 -15.0% new: {'SPXL': 0.5, 'TECL': 0.25, 'SOXL': 0.25} old: {'SQQQ': 0.38, 'TLT': 0.12, 'TECL': 0.08, 'SOXL': 0.08, 'TQQQ': 0.08} {'TQQQ': '-13oc/-16cc', 'SQQQ': '+13oc/+17cc', 'SPXL': '-10oc/-11cc', 'TLT': '+1oc/+1cc', 'TECL': '-19oc/-21cc', 'SOXL': '-27oc/-32cc'}
+2026-06-23 -14.3% new: {'TECL': 0.17, 'SOXL': 0.29, 'SVIX': 0.08, 'TQQQ': 0.46} old: {'TECL': 0.17, 'SOXL': 0.29, 'SVIX': 0.08, 'TQQQ': 0.46} {'TQQQ': '-1oc/-10cc', 'SVIX': '-0oc/-5cc', 'TECL': '-0oc/-12cc', 'SOXL': '-2oc/-23cc'}
+2025-01-27 -13.9% new: {'TECL': 0.17, 'SOXL': 0.29, 'SVIX': 0.08, 'TQQQ': 0.46} old: {'TECL': 0.17, 'SOXL': 0.29, 'SVIX': 0.08, 'TQQQ': 0.46} {'TQQQ': '+2oc/-9cc', 'SVIX': '+6oc/-6cc', 'TECL': '-2oc/-15cc', 'SOXL': '-9oc/-23cc'}
+2026-11-05 -13.8% new: {'TECL': 0.17, 'SOXL': 0.17, 'SVIX': 0.08, 'TQQQ': 0.08, 'BSV': 0.25} old: {'SQQQ': 0.12, 'TLT': 0.12, 'TECL': 0.33, 'SOXL': 0.08, 'TQQQ': 0.08} {'TQQQ': '-16oc/-19cc', 'SQQQ': '+15oc/+19cc', 'BSV': '+0oc/+0cc', 'SVIX': '-29oc/-30cc', 'TLT': '+0oc/+0cc', 'TECL': '-18oc/-24cc', 'SOXL': '-28oc/-39cc'}
+2020-09-08 -12.9% new: {'TECL': 0.17, 'SOXL': 0.29, 'SVXY': 0.08, 'TQQQ': 0.46} old: {'TECL': 0.17, 'SOXL': 0.29, 'SVXY': 0.08, 'TQQQ': 0.46} {'TQQQ': '-3oc/-14cc', 'SVXY': '+5oc/+1cc', 'TECL': '-2oc/-13cc', 'SOXL': '-4oc/-14cc'}
+2020-02-24 -11.6% new: {'TECL': 0.17, 'SOXL': 0.29, 'SVXY': 0.08, 'TQQQ': 0.46} old: {'TECL': 0.17, 'SOXL': 0.29, 'SVXY': 0.08, 'TQQQ': 0.46} {'TQQQ': '-1oc/-12cc', 'SVXY': '-2oc/-9cc', 'TECL': '+3oc/-13cc', 'SOXL': '-0oc/-14cc'}
+
+== drawdown episodes deeper than 25%
+(datetime.date(2020, 2, 20), datetime.date(2020, 3, 18), datetime.date(2020, 7, 6), np.float64(-70.5))
+(datetime.date(2021, 12, 27), datetime.date(2022, 1, 27), datetime.date(2022, 2, 24), np.float64(-31.9))
+(datetime.date(2025, 10, 29), datetime.date(2025, 11, 20), datetime.date(2026, 2, 6), np.float64(-25.8))
+(datetime.date(2026, 10, 6), datetime.date(2026, 11, 5), 'open', np.float64(-37.0))
+
+== time in each fund (share of total target weight) and P&L contribution by fund (BASE, close-to-close attribution)
+{'TQQQ': 34.1, 'SOXL': 18.3, 'TECL': 10.6, 'SQQQ': 9.1, 'UVXY': 5.6, 'TLT': 3.6, 'SVIX': 2.7, 'TECS': 1.8, 'SOXS': 1.8, 'UVIX': 1.8, 'SVXY': 1.7, 'BSV': 0.9, 'QQQ': 0.8, 'PSQ': 0.8, 'BTAL': 0.5, 'SPXL': 0.4, 'QLD': 0.3, 'BIL': 0.2, 'LABU': 0.2} cash 4.7
+sum of daily weighted returns by fund (%): {'SOXL': 255.0, 'TQQQ': 215.0, 'UVXY': 187.0, 'TECL': 129.0, 'SQQQ': 102.0, 'SVIX': 22.0, 'LABU': 14.0, 'SPXL': 11.0, 'QLD': 11.0, 'TECS': 8.0, 'SOXS': 7.0, 'UVIX': 6.0, 'SVXY': 4.0, 'QQQ': 3.0, 'BTAL': 3.0, 'PSQ': 3.0, 'BSV': 0.0, 'BIL': 0.0, 'TLT': -2.0}
+by year, vol funds (UVXY+UVIX): {2020: 98.0, 2021: 38.0, 2022: 13.0, 2023: 2.0, 2024: 43.0, 2025: 2.0, 2026: -2.0}
+by year, short-vol (SVXY+SVIX): {2020: 3.0, 2021: 2.0, 2022: 4.0, 2023: 9.0, 2024: 6.0, 2025: 2.0, 2026: 2.0}
+by year, long equity: {2020: 127.0, 2021: 98.0, 2022: 69.0, 2023: 117.0, 2024: 105.0, 2025: 89.0, 2026: 35.0}
+by year, inverse: {2020: -9.0, 2021: -3.0, 2022: 88.0, 2023: 6.0, 2024: 12.0, 2025: 5.0, 2026: 20.0}

@@ -1,0 +1,23 @@
+QuantConnect's own statistics: {'Compounding Annual Return': '27.640%', 'Drawdown': '9.300%', 'End Equity': '53905.87', 'Sharpe Ratio': '1.603', 'Total Orders': '4251', 'Total Fees': '$4134.01', 'Beta': '0.192', 'Estimated Strategy Capacity': '$26000000.00', 'Lowest Capacity Asset': 'SVIX XX86EIYKAK4L'}
+state: {'Status': 'Completed', 'RuntimeError': '', 'LogCount': '733', 'OrderCount': '4251', 'Name': 'Logical Sky Blue Alligator'}
+common days: 1733 2020-01-02 -> 2026-11-23
+QC  : {'cagr': 27.69, 'vol': 11.92, 'sharpe': 2.12, 'maxdd': -9.35, 'worst_day': -5.49, 'ulcer': 2.84} final 53905.87 {2020: 24, 2021: 32, 2022: 16, 2023: 30, 2024: 61, 2025: 19, 2026: 13}
+mine: {'cagr': 27.8, 'vol': 11.9, 'sharpe': 2.13, 'maxdd': -9.25, 'worst_day': -5.47, 'ulcer': 2.84} final 54216.92 {2020: 24, 2021: 32, 2022: 16, 2023: 31, 2024: 62, 2025: 19, 2026: 13}
+daily return corr 0.9999 | mean abs gap 0.005% | largest 0.16% | equity ratio QC/mine 0.9940..1.0066
+worst drop: QC 2026-11-05 -9.35% | mine 2026-11-05 -9.25%
+Sharpe of the QC curve on trading days: 1.89 above T-bills, 2.12 at a zero rate (QC reports 1.603: it deducts the rate and samples weekends)
+orders 4251 (type [np.int64(4)]; 4 = market on open) | filled 4243 | open at the end 8 | invalid or cancelled 0
+fills dated the next trading day: 4243 of 4243
+fill price vs Yahoo raw open: median gap 0.00 bp, 95th pct 24.6 bp, within 0.5%: 98.8%, largest 1.27%
+UVXY fills in 2020: 35, at $10.72 to $39.91 a share
+days with orders: QC 719, mine 718, both 717 | QC only ['2022-12-20', '2022-12-23'] | mine only ['2026-11-24']
+order lines in both: 4162 (QC 4251, mine 4239); same direction 99.9%; quantity within 1 share 99.1%
+   BIL (no split in the window): lowest running position 81
+   SVIX (no split in the window): lowest running position 0
+   QQQ (no split in the window): lowest running position 0
+   BSV (no split in the window): lowest running position 0
+   TLT (no split in the window): lowest running position 0
+   BTAL (no split in the window): lowest running position 0
+   SPXL (no split in the window): lowest running position 0
+   QLD (no split in the window): lowest running position 0
+fees: QC $4134.01 vs mine $4355
