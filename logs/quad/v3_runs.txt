@@ -1,0 +1,48 @@
+== run_v3.py default
+[CHECK] deciding 2020-01-02 on bars to 2019-12-31 | history rows 927 | tickers with data 34 | SPY price 321.86
+[0001] 2020-01-02 on close of 2019-12-31 | size=0.35 regime=0.70 throttle=1.00 (ensemble dd 0%) | net=75%BIL+11%TQQQ+7%SOXL+4%TECL+2%SVXY
+[CHECK] deciding 2020-01-03 on bars to 2020-01-02 | history rows 423 | tickers with data 34 | SPY price 324.87
+[0002] 2020-01-03 on close of 2020-01-02 | size=0.35 regime=0.70 throttle=1.00 (ensemble dd 0%) | net=78%BIL+20%UVXY+2%BTAL
+[CHECK] deciding 2020-01-06 on bars to 2020-01-03 | history rows 423 | tickers with data 34 | SPY price 322.41
+[0003] 2020-01-06 on close of 2020-01-03 | size=0.35 regime=0.70 throttle=1.00 (ensemble dd -7%) | net=75%BIL+11%TQQQ+7%SOXL+4%TECL+2%SVXY
+[CHECK] deciding 2020-01-07 on bars to 2020-01-06 | history rows 423 | tickers with data 34 | SPY price 323.64
+...
+[0717] 2026-11-23 on close of 2026-11-20 | size=0.35 regime=0.70 throttle=0.25 (ensemble dd -37%) | net=94%BIL+3%TECL+2%TQQQ+2%SOXL
+[0718] 2026-11-24 on close of 2026-11-23 | size=0.35 regime=0.70 throttle=0.50 (ensemble dd -23%) | net=66%BIL+3%BSV+2%QQQ+2%PSQ+1%TECL+1%SOXL+1%SVIX
+Final NAV: $53,676.39 | state changes: 718
+                                                      cagr    vol  sharpe  maxdd  calmar  worst_day  ulcer  underwater                                                                     yrs  changes  orders  fees$  secs
+label                                                                                                                                                                                                                       
+v3 as shipped (SIZE 0.35 + REGIME + throttle), $10k  27.52  11.94     2.1  -9.26    2.97      -5.49   2.84         0.0  {2020: 23, 2021: 32, 2022: 17, 2023: 31, 2024: 62, 2025: 19, 2026: 12}      718    4249   4370   251
+
+== run_v3.py old
+[CHECK] deciding 2013-01-02 on bars to 2012-12-31 | history rows 927 | tickers with data 33 | SPY price 142.41
+[0001] 2013-01-02 on close of 2012-12-31 | size=0.35 regime=0.70 throttle=1.00 (ensemble dd -8%) | net=75%BIL+11%TQQQ+7%SOXL+4%TECL+2%SVXY
+[CHECK] deciding 2013-01-03 on bars to 2013-01-02 | history rows 423 | tickers with data 33 | SPY price 146.06
+[CHECK] deciding 2013-01-04 on bars to 2013-01-03 | history rows 423 | tickers with data 33 | SPY price 145.73
+[CHECK] deciding 2013-01-07 on bars to 2013-01-04 | history rows 423 | tickers with data 33 | SPY price 146.37
+[CHECK] deciding 2013-01-08 on bars to 2013-01-07 | history rows 423 | tickers with data 33 | SPY price 145.97
+[0002] 2013-01-18 on close of 2013-01-17 | size=0.35 regime=0.70 throttle=1.00 (ensemble dd -0%) | net=76%BIL+11%TQQQ+6%UVXY+5%SOXL+2%TECL
+...
+[0580] 2019-12-23 on close of 2019-12-20 | size=0.35 regime=1.00 throttle=1.00 (ensemble dd 0%) | net=65%BIL+35%UVXY
+[0581] 2019-12-31 on close of 2019-12-30 | size=0.35 regime=1.00 throttle=1.00 (ensemble dd 0%) | net=65%BIL+16%TQQQ+10%SOXL+6%TECL+3%SVXY
+Final NAV: $28,099.70 | state changes: 581
+                          cagr    vol  sharpe  maxdd  calmar  worst_day  ulcer  underwater                                                                    yrs  changes  orders  fees$  secs
+label                                                                                                                                                                                          
+v3 as shipped, 2013-2019  15.8  11.86     1.3 -12.84    1.23       -4.3   5.43       11.63  {2013: 44, 2014: 13, 2015: -7, 2016: 16, 2017: 30, 2018: 6, 2019: 16}      581    2819   2850   267
+
+== run_v3.py plain
+[CHECK] deciding 2020-01-02 on bars to 2019-12-31 | history rows 423 | tickers with data 34 | SPY price 321.86
+[0001] 2020-01-02 on close of 2019-12-31 | size=1.00 | net=46%TQQQ+29%SOXL+17%TECL+8%SVXY
+[CHECK] deciding 2020-01-03 on bars to 2020-01-02 | history rows 423 | tickers with data 34 | SPY price 324.87
+[0002] 2020-01-03 on close of 2020-01-02 | size=1.00 | net=83%UVXY+8%BIL+8%BTAL
+[CHECK] deciding 2020-01-06 on bars to 2020-01-03 | history rows 423 | tickers with data 34 | SPY price 322.41
+[0003] 2020-01-06 on close of 2020-01-03 | size=1.00 | net=46%TQQQ+29%SOXL+17%TECL+8%SVXY
+[CHECK] deciding 2020-01-07 on bars to 2020-01-06 | history rows 423 | tickers with data 34 | SPY price 323.64
+...
+[0673] 2026-11-23 on close of 2026-11-20 | size=1.00 | net=50%TECL+25%TQQQ+25%SOXL
+[0674] 2026-11-24 on close of 2026-11-23 | size=1.00 | net=25%BSV+12%QQQ+12%PSQ+8%TECL+8%SOXL+8%SVIX
+Final NAV: $34,237,091.88 | state changes: 674
+                                 cagr    vol  sharpe  maxdd  calmar  worst_day  ulcer  underwater                                                                           yrs  changes  orders   fees$  secs
+label                                                                                                                                                                                                         
+v3, SIZE 1.0, dials off, $10k  224.58  63.33    2.18 -69.56    3.23      -39.5  13.13       24.39  {2020: 380, 2021: 234, 2022: 334, 2023: 236, 2024: 373, 2025: 107, 2026: 46}      674    4030  762388   260
+

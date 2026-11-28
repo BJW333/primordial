@@ -1,0 +1,14 @@
+1. sessions with fills: v2 717, v3 718, in common 717 | v2 only [] | v3 only ['2020-01-02']
+   order lines in both 4158 of v2 4233 / v3 4249; same direction 100.0%; same quantity 81.3%; within 1 share 99.0%
+   daily returns v2 vs v3: correlation 0.99996, largest gap 0.186%; final NAV 53830.92 vs 53676.39
+2. bars stamped at midnight: NAV 9639.57 vs 9639.57, orders 231 vs 231
+3. history a day short at the first try on 10 mornings (live): NAV 9639.57 vs 9639.57; SKIPPED lines 10; orders 231 vs 231
+4. history short all morning on 3 days (live): NAV 9645.12 vs 9639.57; SKIPPED lines 6; throttle record 504 entries ending 2026-11-23 (last bar 2026-11-23)
+   throttle record equals the uninterrupted run's: max diff 0.0e+00
+5. stale history stops a backtest: history ends 2026-08-04, not at the session before 2026-08-06: decisions would be stale
+6. down for 4 sessions: NAV 9666.73 vs 9639.57; throttle record max diff vs uninterrupted 0.0e+00; changes 35 vs 36
+7. no prices on the first morning: first-day orders identical to normal: True (7 orders); NAV 9639.57 vs 9639.57
+8. split days in 2020-26 across the funds: 37; of those with an order in that fund the same morning: 5 [('2021-01-21', 'TQQQ', 2.0), ('2022-01-13', 'TQQQ', 2.0), ('2022-01-13', 'SQQQ', 0.2), ('2024-11-04', 'TECS', 0.1)]
+   2021-01-21 TQQQ: order 2 shares, prior raw close 197.96, open 100.25, order value $200 (account about $12223)
+   2022-01-13 TQQQ: order 5 shares, prior raw close 152.68, open 77.13, order value $386 (account about $15926)
+   2022-01-13 SQQQ: order -25 shares, prior raw close 6.34, open 31.42, order value $786 (account about $15926)

@@ -1,4 +1,4 @@
-# QuadEnsemble / TETRAD: four leveraged-fund strategies at 25% each (2026-11-25; QuantConnect backtest confirmed, cleared for paper trading)
+# QuadEnsemble / TETRAD: four leveraged-fund strategies at 25% each (2026-11-25; v3 paper trading on QuantConnect since 2026-11-28)
 
 Blake brought a second QuantConnect file on 2026-11-25: four published leveraged-ETF strategies (T11 FeaverFrontrunner, T10 SimonsKMLM,
 S3 DailyRegimeRotation, S2 HolyGrail) at 25% each, daily bars, decided after the close, filled at the next open. Same two questions as
@@ -7,7 +7,7 @@ Ledger entry: `MECHANISM_MAP.md` -> "QUADENSEMBLE / TETRAD".
 Source: the chat write-ups in the Claude project, `claude/2026-11-25-quad-ensemble.md` and `claude/2026-11-25-quad-ensemble-v2-audit.md`
 (full tables and the audit). Compiled here 2026-11-25 19:35 ET; updated the same evening from the chat that did the work, after
 Blake's QuantConnect backtest: result added, files added. Every script was re-run to write `logs/quad/`.
-STATUS: `qc/quad_ensemble_v2.py` backtested on QuantConnect and matches the tests (below). Cleared for paper trading; not yet started.
+STATUS: `qc/quad_ensemble_v3.py` paper trading on QuantConnect since 2026-11-28 (project TETRAD, $10,000). v2 (`qc/quad_ensemble_v2.py`) is right in a backtest and was replaced for live trading (section "v3 file"). How it sits beside the other strategies: `docs/STRATEGY_SET.md`.
 In the repo: `qc/quad_ensemble_v1.py` (as Blake brought it), `qc/quad_ensemble_v2.py` (TETRAD), `scripts/quad/` (replication, every
 test, the stand-in for the QuantConnect API, the audit checks, the QuantConnect comparison), `prereg/QUAD_PREREG.md`, `logs/quad/`.
 Method: Python replication (not LEAN), Yahoo daily prices adjusted for splits and dividends, 2020-01 to 2026-11-24, 5 bp a side.
@@ -87,6 +87,41 @@ Audit before the first QuantConnect run: executed end to end against a stand-in 
 test engine on 1,734 of 1,734 days (2020-26) and 1,762 of 1,762 (2013-19). Five faults fixed in the audit (history normalisation mode,
 once-per-bar guard, stale-history stop, sells before buys, missing-bar handling).
 
+## v3 file (`qc/quad_ensemble_v3.py`): the live version (2026-11-28)
+Why. v2 decides at the close on that day's bar. In a backtest the bar is there and final. Live, minutes after the close, it can be
+missing (v2 would log SKIPPED and lose the day: it marked the day done before doing the work) or present but not final (a QuantConnect
+forum report: a live 16:30 read of the day's bar showed less volume than the next-session read). The rules flip on small differences
+(SOXL RSI(10) 29.6 against 30.2 on 2026-11-04). Not observed live; removed instead of tested.
+What changed (signals, dials, settings, ticker list and history loader are unchanged; the order code differs only in the price lookup):
+1. Decision 30 minutes before the open, on the bars that closed the day before (scheduled event); a second try 10 minutes before the open.
+   Orders are still market-on-open, so the fill is the same open.
+2. The day is marked done only after the decision succeeds.
+3. The newest history bar must be the session before today's open. A missed session makes the throttle's drawdown record rebuild from prices.
+4. Each fund's last price is seeded when it is added (as CHIMERA's live file does), with the last raw daily close as fallback, so the first
+   morning after a deployment can size its orders.
+| | v2 | v3 |
+|---|---|---|
+| Stand-in, 2020-26, $10k | 27.66% / -9.25%, 718 changes | 27.52% / -9.26%, 718 changes |
+| Stand-in, 2013-19 | 15.8% / -12.7% | 15.8% / -12.8% |
+| Stand-in, size 1.0, dials off | 226.3% / -69.6% | 224.6% / -69.6% |
+| QuantConnect, to 2026-11-27 | 27.49% / 9.3% ("Adaptable Fluorescent Pink Dolphin") | 27.42% / 9.3% ("Alert Red Baboon") |
+v3 starts one session earlier (it trades on the first morning; v2 waited for the first close).
+- v2 against v3 on the stand-in: the same size, dials and book on 717 of 717 shared closes; order direction the same on 100%, size within
+  one share on 99.0%; daily-return correlation 0.99996.
+- v3 on QuantConnect against the stand-in: correlation 0.9998, never more than 0.7% apart, same low (2026-11-05). All 4,261 orders placed
+  at 09:00 and filled the same day at the open (median gap to Yahoo's raw open 0.00 bp); 0 invalid, 0 cancelled, 0 left open.
+  The five mornings a fund had split overnight were sized identically (2, -25, 5, 7, 2 shares): prices are already in post-split terms.
+- v3 against v2 on QuantConnect after the first week: correlation 0.99995, largest daily gap 0.18%.
+- Faults injected on the stand-in in live mode (`scripts/quad/harness3/audit_v3.py`, `logs/quad/audit_v3.txt`): history a day short at
+  09:00 on ten mornings -> the 09:20 try gives the identical result; short all morning on three days -> those days sat out, record rebuilt
+  exactly; four sessions down -> record matches an uninterrupted run; no prices on the first morning -> same orders; stale history in a
+  backtest -> the run stops with an error.
+Deployed 2026-11-28 15:19 ET: QuantConnect project TETRAD, Paper Trading, $10,000 (the file's `set_cash` was honoured), node L-MICRO
+(RAM 281 of 512 MB at start), automatic restart on. First decision due 2026-11-30 09:00 on the bars to 2026-11-27.
+Noted, not changed: (a) with the ensemble at the -30% line the throttle flips between half and quarter size day to day (2026-11-25 and
+11-27 sold and re-bought the same small positions; about $6 a flip in minimum commissions at $10k); (b) when S3 is in cash, that quarter
+of the book is uninvested cash, not BIL (as tested); (c) at $10k the $1 minimum commission costs about 4 points a year.
+
 ## Limits
 The research numbers are from a Python replication, not LEAN (the v2 file itself has now been run on QuantConnect and matches). The four strategies were built by people looking at this same history (2022 especially); only
 2025-26 is plausibly unseen and it is the weakest stretch. Every fund is 3x or a volatility product: a one-day index fall of 33% takes a
@@ -96,5 +131,6 @@ The research numbers are from a Python replication, not LEAN (the v2 file itself
 1. Paper trading on QuantConnect. A log line appears each time the book changes; a line starting `SKIPPED` means that evening's history
    was a day behind and the file sat the day out (one is harmless, repeated ones are not).
 2. Before real money on an Interactive Brokers data feed: check that history requests come back adjusted the same way as in the backtest.
-3. Not tested: correlation with CHIMERA (expected high). The size 1.0 / dials-off QuantConnect run is no longer needed.
+3. Correlation with CHIMERA: tested 2026-11-28, low (0.25 daily; the "expected high" guess was wrong), `docs/STRATEGY_SET.md`. The size 1.0 / dials-off QuantConnect run is no longer needed.
+5. First paper checks (2026-11-30): a `[CHECK] deciding 2026-11-30 on bars to 2026-11-27` line about 09:00, the book line, fills at the open, RAM under 512 MB.
 4. Optional: the original, unchanged, should show 2020 near +146% on QuantConnect (the zero-share fault), not +400%.

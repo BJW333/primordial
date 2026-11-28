@@ -1,0 +1,51 @@
+overlap: 2019-12-31 -> 2026-05-29 1609 days
+  TETRAD             {'ret': 31.0, 'vol': 11.1, 'sharpe': 2.5, 'maxdd': -7.3, 'worst_day': -3.7, 'worst_month': -4.7} {2020: 24, 2021: 32, 2022: 16, 2023: 30, 2024: 61, 2025: 19, 2026: 18}
+  STRUCTFLIP         {'ret': 27.0, 'vol': 15.3, 'sharpe': 1.6, 'maxdd': -17.0, 'worst_day': -6.0, 'worst_month': -9.4} {2020: 71, 2021: 7, 2022: -4, 2023: 33, 2024: 54, 2025: 27, 2026: 1}
+  CHIMERA            {'ret': 31.2, 'vol': 21.1, 'sharpe': 1.4, 'maxdd': -19.1, 'worst_day': -7.4, 'worst_month': -13.8} {2020: 36, 2021: 66, 2022: -6, 2023: 1, 2024: 41, 2025: 36, 2026: 38}
+  ROTATION           {'ret': 22.4, 'vol': 23.3, 'sharpe': 1.0, 'maxdd': -35.0, 'worst_day': -11.1, 'worst_month': -14.1} {2020: 24, 2021: 28, 2022: 8, 2023: 14, 2024: 21, 2025: 24, 2026: 26}
+  SPY                {'ret': 15.9, 'vol': 20.4, 'sharpe': 0.8, 'maxdd': -33.7, 'worst_day': -10.9, 'worst_month': -12.5} {2020: 18, 2021: 29, 2022: -18, 2023: 26, 2024: 25, 2025: 18, 2026: 11}
+
+daily correlation:
+             TETRAD  STRUCTFLIP  CHIMERA  ROTATION   SPY
+TETRAD        1.00        0.27     0.25      0.29  0.30
+STRUCTFLIP    0.27        1.00     0.35      0.49  0.53
+CHIMERA       0.25        0.35     1.00      0.57  0.47
+ROTATION      0.29        0.49     0.57      1.00  0.82
+SPY           0.30        0.53     0.47      0.82  1.00
+monthly correlation:
+             TETRAD  STRUCTFLIP  CHIMERA  ROTATION   SPY
+TETRAD        1.00        0.29     0.17      0.27  0.35
+STRUCTFLIP    0.29        1.00     0.18      0.45  0.56
+CHIMERA       0.17        0.18     1.00      0.57  0.39
+ROTATION      0.27        0.45     0.57      1.00  0.82
+SPY           0.35        0.56     0.39      0.82  1.00
+
+average return of each (columns) on the 30 worst days of the one in the row; normal day: {'TETRAD': 0.11, 'STRUCTFLIP': 0.1, 'CHIMERA': 0.12, 'ROTATION': 0.09, 'SPY': 0.07}
+            TETRAD  STRUCTFLIP  CHIMERA  ROTATION   SPY
+TETRAD       -2.01       -0.85    -1.52     -1.37 -1.38
+STRUCTFLIP    0.36       -3.02    -1.50     -2.41 -2.37
+CHIMERA      -0.23       -1.34    -4.21     -2.70 -2.14
+ROTATION      0.12       -1.41    -2.22     -4.77 -3.70
+SPY           0.22       -1.39    -1.99     -4.21 -4.44
+
+worst drop of each, and where the others stood that day:
+  TETRAD       2020-09-24  {'TETRAD': -7.3, 'STRUCTFLIP': -8.4, 'CHIMERA': -10.7, 'ROTATION': -7.9}
+  STRUCTFLIP   2022-07-12  {'TETRAD': -0.4, 'STRUCTFLIP': -17.0, 'CHIMERA': -8.8, 'ROTATION': -16.8}
+  CHIMERA      2022-01-27  {'TETRAD': -7.0, 'STRUCTFLIP': -9.2, 'CHIMERA': -19.1, 'ROTATION': -11.0}
+  ROTATION     2020-03-23  {'TETRAD': -6.7, 'STRUCTFLIP': -10.4, 'CHIMERA': -16.9, 'ROTATION': -35.0}
+share of days more than 5%% under water: {'TETRAD': 10.0, 'STRUCTFLIP': 36.0, 'CHIMERA': 41.0, 'ROTATION': 31.0} | all at once: 4%
+months all down together: 4 of 77; months at least one up: 73
+
+mixes, re-set monthly:
+  25% TETRAD + 25% STRUCTFLIP + 25% CHIMERA + 25% ROTATION  28.6% a year, worst drop -16.8%, Sharpe 1.97, worst day -4.2%, worst month -6.5% | {2020: 38, 2021: 32, 2022: 4, 2023: 20, 2024: 44, 2025: 27, 2026: 20}
+  100% TETRAD                                           31.1% a year, worst drop  -7.3%, Sharpe 2.49, worst day -3.7%, worst month -4.7% | {2020: 24, 2021: 32, 2022: 16, 2023: 30, 2024: 61, 2025: 19, 2026: 18}
+  100% STRUCTFLIP                                       26.8% a year, worst drop -17.0%, Sharpe 1.64, worst day -6.0%, worst month -9.4% | {2020: 69, 2021: 7, 2022: -4, 2023: 33, 2024: 54, 2025: 27, 2026: 1}
+  100% CHIMERA                                          31.2% a year, worst drop -19.1%, Sharpe 1.40, worst day -7.4%, worst month -13.8% | {2020: 36, 2021: 66, 2022: -6, 2023: 1, 2024: 41, 2025: 36, 2026: 38}
+  100% ROTATION                                         22.2% a year, worst drop -35.0%, Sharpe 0.98, worst day -11.1%, worst month -14.1% | {2020: 22, 2021: 28, 2022: 8, 2023: 14, 2024: 21, 2025: 24, 2026: 26}
+  50% TETRAD + 50% STRUCTFLIP                           29.3% a year, worst drop  -8.7%, Sharpe 2.48, worst day -3.4%, worst month -4.4% | {2020: 46, 2021: 19, 2022: 6, 2023: 32, 2024: 58, 2025: 23, 2026: 9}
+  50% TETRAD + 50% CHIMERA                              31.7% a year, worst drop -13.0%, Sharpe 2.18, worst day -4.0%, worst month -9.1% | {2020: 31, 2021: 49, 2022: 5, 2023: 15, 2024: 51, 2025: 28, 2026: 28}
+  50% TETRAD + 50% ROTATION                             27.1% a year, worst drop -21.2%, Sharpe 1.78, worst day -5.3%, worst month -7.5% | {2020: 24, 2021: 30, 2022: 13, 2023: 22, 2024: 40, 2025: 22, 2026: 22}
+  50% STRUCTFLIP + 50% CHIMERA                          29.7% a year, worst drop -13.2%, Sharpe 1.81, worst day -5.4%, worst month -8.4% | {2020: 53, 2021: 34, 2022: -4, 2023: 17, 2024: 47, 2025: 32, 2026: 18}
+  50% STRUCTFLIP + 50% ROTATION                         25.0% a year, worst drop -22.4%, Sharpe 1.43, worst day -6.2%, worst month -10.2% | {2020: 46, 2021: 17, 2022: 2, 2023: 24, 2024: 37, 2025: 25, 2026: 13}
+  50% CHIMERA + 50% ROTATION                            27.1% a year, worst drop -26.0%, Sharpe 1.33, worst day -7.6%, worst month -9.3% | {2020: 29, 2021: 46, 2022: 2, 2023: 8, 2024: 31, 2025: 30, 2026: 32}
+  37% TETRAD + 27% STRUCTFLIP + 19% CHIMERA + 18% ROTATION  29.1% a year, worst drop -14.1%, Sharpe 2.24, worst day -3.5%, worst month -5.9% | {2020: 38, 2021: 30, 2022: 5, 2023: 23, 2024: 48, 2025: 26, 2026: 18}

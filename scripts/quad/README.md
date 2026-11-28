@@ -26,3 +26,14 @@ Not in a script (run inline in chat; numbers in the write-up): the shifted-timin
 The luck test: weights from `s1.py`, returns = overnight gap on the book from two closes back plus open-to-close on yesterday's book,
 2,000 circular shifts of the weights by 60+ days, Sharpe of the real path against the shifted ones (seed 7).
 The QuantConnect result file itself (5.7 MB json, backtest "Logical Sky Blue Alligator") is not committed; `logs/quad/qc_compare.txt` holds what was read from it.
+
+## Added 2026-11-28: v3 and the strategy-set comparison
+| script | what it does | log |
+|---|---|---|
+| `harness3/AlgorithmImports.py` | stand-in for the QuantConnect API with scheduled events: midnight dividends and splits, events before the open (history ends the day before), market-on-open fills. Fault switches: late history, no prices, outage | |
+| `harness3/run_v3.py` | runs `qc/quad_ensemble_v3.py` end to end: `default`, `old` (2013-19), `plain` (size 1.0, dials off), `big` | `v3_runs.txt` |
+| `harness3/audit_v3.py` | v2 against v3 (sessions, order lines, daily returns) and the live-fault tests | `audit_v3.txt` |
+| `qc_compare_v3.py` | QuantConnect result of v3 against the stand-in and against QuantConnect's v2: same-day fills, split mornings, order lines | `qc_compare_v3.txt` |
+| `multi_compare.py`, `pair_compare.py` | how several QuantConnect result files move together: correlations, each one's worst days, mixes | `four_strategies.txt`, `three_strategies.txt` |
+The result files read (not committed): "Alert Red Baboon" (v3), "Adaptable Fluorescent Pink Dolphin" (v2 to 11-27), "Square Red Bat" (STRUCTFLIP),
+"Square Brown Alpaca" (CHIMERA), "Alert Fluorescent Orange Alligator" (industry_rotation). Write-up of the comparison: `docs/STRATEGY_SET.md`.

@@ -344,4 +344,6 @@ not in the repo (four zips sent in chat).
 `scripts/quad/` -- Python replication of the four-sleeve QuantConnect file and every test behind TETRAD (baseline, worst days, sleeves
 and benchmarks, 2013-19, the 17 changes against the fixed-size yardstick, the 15:30 check), a stand-in for the QuantConnect API that
 executes the v2 file itself, the audit checks, and the comparison with the QuantConnect result; own README. They are the chat-workspace
-scripts as run (paths point at the chat sandbox). Write-up `docs/QUAD_ENSEMBLE.md`. QuantConnect files `qc/quad_ensemble_v2.py`, `qc/quad_ensemble_v1.py`.
+scripts as run (paths point at the chat sandbox). Write-up `docs/QUAD_ENSEMBLE.md`. QuantConnect files `qc/quad_ensemble_v3.py` (live), `qc/quad_ensemble_v2.py`, `qc/quad_ensemble_v1.py`.
+Added 2026-11-28: `harness3/` (stand-in with scheduled events, v3 runs, v2-against-v3 and live-fault audit), `qc_compare_v3.py`, and
+`multi_compare.py` / `pair_compare.py` (how several QuantConnect result files move together; write-up `docs/STRATEGY_SET.md`).

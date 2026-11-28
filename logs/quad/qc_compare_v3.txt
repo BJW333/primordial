@@ -1,0 +1,24 @@
+QuantConnect's own statistics: {'Compounding Annual Return': '27.420%', 'Drawdown': '9.300%', 'End Equity': '53369.76', 'Sharpe Ratio': '1.588', 'Total Orders': '4261', 'Total Fees': '$4162.50', 'Beta': '0.192'}
+state: {'Status': 'Completed', 'RuntimeError': '', 'LogCount': '736', 'OrderCount': '4261', 'Name': 'Alert Red Baboon'} | end date 2026-11-27
+common days: 1734 2020-01-02 -> 2026-11-24
+QC  : {'cagr': 27.4, 'vol': 11.93, 'sharpe': 2.1, 'maxdd': -9.31, 'worst_day': -5.39, 'ulcer': 2.83} final 53307.07 {2020: 23, 2021: 32, 2022: 16, 2023: 30, 2024: 61, 2025: 19, 2026: 12}
+mine: {'cagr': 27.52, 'vol': 11.94, 'sharpe': 2.1, 'maxdd': -9.26, 'worst_day': -5.49, 'ulcer': 2.84} final 53676.39 {2020: 23, 2021: 32, 2022: 17, 2023: 31, 2024: 62, 2025: 19, 2026: 12}
+daily return corr 0.9998 | mean abs gap 0.006% | largest 0.15% on 2022-12-27 | equity ratio QC/mine 0.9931..1.0051
+worst drop: QC 2026-11-05 -9.31% | mine 2026-11-05 -9.26%
+orders 4261 (types [4]; 4 = market on open) | filled 4261 | open at the end 0 | invalid 0 | cancelled 0
+time of day orders were placed: {'09:00': 4261} | filled: {'16:00': 4235, '13:00': 26}
+POINT 1  fills on the SAME day as the order (that morning's open): 4261 of 4261
+   fill price vs Yahoo raw open that day: median gap 0.00 bp, within 0.5%: 98.5%, largest 1.27%
+days with orders: QC 722, mine 718, both 718 | QC only ['2022-12-21', '2022-12-27', '2026-11-25', '2026-11-27'] | mine only []
+order lines in both: 4187 (QC 4261, mine 4249); same direction 99.9%; same quantity 85.8%; within 1 share 98.7%
+POINT 2  orders placed on a morning when that fund split overnight:
+   2021-01-21 TQQQ  split 2: QC ordered 2 at $100.34 (value $201) | stand-in ordered 2 | prior raw close $197.96, account $12257
+   2022-01-13 SQQQ  split 0.2: QC ordered -25 at $31.36 (value $784) | stand-in ordered -25 | prior raw close $6.34, account $15961
+   2022-01-13 TQQQ  split 2: QC ordered 5 at $77.24 (value $386) | stand-in ordered 5 | prior raw close $152.68, account $15961
+   2024-11-04 TECS  split 0.1: QC ordered 7 at $54.25 (value $380) | stand-in ordered 7 | prior raw close $5.44, account $38266
+   2026-03-05 SOXS  split 0.05: QC ordered 2 at $39.59 (value $79) | stand-in ordered 2 | prior raw close $1.93, account $49533
+   split mornings with an order in the split fund: 5
+   BIL lowest running position 80 |   SVIX lowest running position 0 |   QQQ lowest running position 0 |   BSV lowest running position 0 |   TLT lowest running position 0 |   BTAL lowest running position 0 |   SPXL lowest running position 0 |   QLD lowest running position 0 |
+UVXY fills in 2020: 35 at $10.72 to $39.91 | fees: QC $4162.50 vs mine $4370
+v3 on QC vs v2 on QC: 1803 days, daily-return corr 0.99953, largest daily gap 0.90%, end 53271.71 vs 53479.61; years v3 {2019: 0, 2020: 24, 2021: 32, 2022: 16, 2023: 30, 2024: 61, 2025: 19, 2026: 12} | v2 {2019: 0, 2020: 24, 2021: 32, 2022: 16, 2023: 30, 2024: 61, 2025: 19, 2026: 12}
+   QC stats v2: {'Compounding Annual Return': '27.491%', 'Drawdown': '9.300%', 'End Equity': '53577.71', 'Total Orders': '4269'}

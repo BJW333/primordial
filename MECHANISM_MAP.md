@@ -3183,7 +3183,7 @@ Continue only if mean net > 0 and worst marked drop <= 10% (S&P bot: mean net > 
 Not licensed: editing the forward rules (a change is a new registration); quoting the three-bot combination (+34%/yr, -18%, seen years,
 after the fact) as a forecast; sizing any of the three above the size its own worst drop allows.
 
-## QUADENSEMBLE / TETRAD (four published leveraged-fund strategies at 25% each: T11, T10, S3, S2) -- TIMING REAL, DRAWDOWN ONLY SIZED DOWN; v2 CONFIRMED ON QUANTCONNECT 2026-11-25, CLEARED FOR PAPER TRADING (off-ledger, no PRIMORDIAL trials)
+## QUADENSEMBLE / TETRAD (four published leveraged-fund strategies at 25% each: T11, T10, S3, S2) -- TIMING REAL, DRAWDOWN ONLY SIZED DOWN; v2 AND v3 CONFIRMED ON QUANTCONNECT; v3 PAPER TRADING SINCE 2026-11-28 (off-ledger, no PRIMORDIAL trials)
 
 Write-up: docs/QUAD_ENSEMBLE.md. Files: qc/quad_ensemble_v1.py, qc/quad_ensemble_v2.py, scripts/quad/, logs/quad/ (added the same
 evening from the chat that did the work). Plan prereg/QUAD_PREREG.md written in chat before the improvement runs,
@@ -3208,4 +3208,28 @@ Not licensed: re-tuning the two dials or size 0.35 (chosen after the results); r
 running it beside CHIMERA as if unrelated (correlation not tested, expected high).
 The QuantConnect match confirms the code and the replication, not the edge. Read on the edge: real timing (mostly the dip-buying, as in
 signal-catalog finding A), smaller than the backtest; plan on ~16%/yr at a 10-13% worst drop at size 0.35 (2013-19 and 2025-26), not 28%.
-Open: paper trading on QuantConnect (not started). Stop and re-examine on a drop past 15% at size 0.35 (outside every test).
+v3 (qc/quad_ensemble_v3.py, 2026-11-28): the decision moved from the close to 30 minutes before the next open (second try at 10 minutes),
+because a live daily bar can be missing or not final at the close; same closes, same market-on-open fill. Stand-in 27.52% / -9.26%
+(v2 27.66% / -9.25%), same book on 717 of 717 shared closes. QuantConnect "Alert Red Baboon": 27.42% / 9.3%, all 4,261 orders filled the
+same day at the open, five split mornings sized identically, correlation with the stand-in 0.9998. Live-fault tests in logs/quad/audit_v3.txt.
+Deployed to QuantConnect paper 2026-11-28 15:19 ET ($10,000), in the slot freed by liquidating industry_rotation.
+Open: first paper decision 2026-11-30. Stop and re-examine on a drop past 15% at size 0.35 (outside every test).
+
+## STRATEGY SET (TETRAD, STRUCTFLIP, CHIMERA, industry_rotation): correlations and mixes from the four QuantConnect result files -- THREE WITHOUT ROTATION BEST ON THE BACKTESTS; ROTATION PAPER TEST STOPPED FOR A SLOT 2026-11-28 (off-ledger, no PRIMORDIAL trials)
+
+Write-up: docs/STRATEGY_SET.md. Script scripts/quad/multi_compare.py; logs/quad/four_strategies.txt. Shared window 2020-01..2026-05-29
+(CHIMERA's file ends 2026-06-01, so the October-November 2026 selloff is not in it). Not pre-registered: a read of four finished backtests.
+| cell | result |
+|---|---|
+| daily correlation | TETRAD-STRUCTFLIP 0.27, TETRAD-CHIMERA 0.25, STRUCTFLIP-CHIMERA 0.35; Rotation with CHIMERA 0.57, with SPY 0.82 |
+| with SPY (beta) | TETRAD 0.30 (0.16), STRUCTFLIP 0.53 (0.40), CHIMERA 0.47 (0.49), Rotation 0.82 (0.94); three-way mix 0.61 (0.35) |
+| alone | TETRAD 31.1% / -7.3%; STRUCTFLIP 27.0% / -17.0%; CHIMERA 31.2% / -19.1%; Rotation 22.4% / -35.0%; SPY 15.9% / -33.7% |
+| a quarter each | 28.6% / -16.8% |
+| a third each without Rotation | 30.4% / -11.1%, no losing year (43, 34, 2, 21, 52, 28, 18) |
+| a third each without TETRAD / STRUCTFLIP / CHIMERA | 27.5% / -20.2% ; 28.8% / -19.6% ; 27.3% / -17.0% |
+The guess in the TETRAD entry that it would fall with CHIMERA was wrong. Rotation adds market exposure, not a separate return.
+Blake, 2026-11-28: industry_rotation's QuantConnect paper deployment liquidated to free a slot (ran 2026-08-13..2026-11-28; its
+24-rebalance test not completed, NOT graded, not a failure; final paper equity not recorded); TETRAD v3 deployed in the slot.
+Not licensed: reading 30% / -11% as the expectation (all backtests on this history; plan on a 15-20% worst drop); picking a split other than
+a third each from this table; calling the set uncorrelated with the market (0.61). Open: a fourth strategy that is not long US stocks;
+STRUCTFLIP paper when a slot opens; re-run CHIMERA to today for the three-way read through the selloff.
